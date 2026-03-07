@@ -1,0 +1,50 @@
+import Link from "next/link";
+
+interface ReadinessCardProps {
+	title: string;
+	status: "ready" | "caution" | "unavailable";
+	conclusion: string;
+	ctaText: string;
+	ctaHref: string;
+}
+
+const statusDotColor = {
+	ready: "bg-status-green",
+	caution: "bg-status-amber",
+	unavailable: "bg-status-red",
+} as const;
+
+export function ReadinessCard({
+	title,
+	status,
+	conclusion,
+	ctaText,
+	ctaHref,
+}: ReadinessCardProps) {
+	return (
+		<div className="rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
+			{/* Row 1: Status dot + Title */}
+			<div className="flex items-center">
+				<span
+					className={`inline-block h-2.5 w-2.5 rounded-full ${statusDotColor[status]}`}
+				/>
+				<span className="ml-2 text-base font-semibold text-text-primary sm:text-lg">
+					{title}
+				</span>
+			</div>
+
+			{/* Row 2: Conclusion */}
+			<p className="mt-2 text-[13px] text-text-secondary sm:text-sm">
+				{conclusion}
+			</p>
+
+			{/* Row 3: CTA */}
+			<Link
+				href={ctaHref}
+				className="mt-3 inline-block text-[13px] text-primary-600 hover:underline sm:text-sm"
+			>
+				{ctaText}
+			</Link>
+		</div>
+	);
+}

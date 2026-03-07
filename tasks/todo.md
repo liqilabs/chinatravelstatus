@@ -1,8 +1,9 @@
-# Phase 1 实现计划：首页首屏最小闭环
+# Phase 1 实现计划：首页首屏最小闭环 ✅ COMPLETED
 
 > 目标：首页首屏可切国家、可变签证状态的最小闭环
 > 技术栈：Next.js 16 + Tailwind CSS 4 + OpenNext + Cloudflare Workers
 > 依赖文档：`docs/ui-design-system.md` v1.1 (Frozen) / `docs/wireframe-homepage.md` v1.1 (Frozen) / `docs/visa-schema.md` v1.1
+> 完成时间：2026-03-07
 
 ---
 
