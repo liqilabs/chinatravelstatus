@@ -7,199 +7,84 @@
 
 ---
 
-## Step 0: 项目基础配置
+## Step 0: 项目基础配置 ✅
 
-- [ ] 安装依赖 (`npm install`)
-- [ ] 替换字体：Geist → Inter (via `next/font/google`)
-- [ ] 配置 `globals.css`：写入设计系统的 CSS 变量（颜色 tokens）
-- [ ] 删除 dark mode 默认配置（本项目不做 dark mode）
-- [ ] 更新 `layout.tsx`：metadata（title/description）、lang="en"、Inter 字体
-- [ ] 清空 `page.tsx` 模板内容
-- [ ] 验证：`npm run dev` 能跑起来，空白页面 + 正确字体 + 正确背景色
-
-### CSS 变量清单（来自设计系统 v1.1）
-
-```css
-:root {
-  --primary-600: #4F46E5;
-  --primary-700: #4338CA;
-  --primary-50: #EEF2FF;
-  --primary-900: #312E81;
-  --accent-500: #14B8A6;
-  --accent-50: #F0FDFA;
-  --status-green: #22C55E;
-  --status-amber: #F59E0B;
-  --status-red: #EF4444;
-  --status-gray: #9CA3AF;
-  --bg-page: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --text-primary: #1E293B;
-  --text-secondary: #64748B;
-  --border: #E2E8F0;
-}
-```
+- [x] 安装依赖 (`npm install`)
+- [x] 替换字体：Geist → Inter (via `next/font/google`)
+- [x] 配置 `globals.css`：写入设计系统的 CSS 变量（颜色 tokens）
+- [x] 删除 dark mode 默认配置（本项目不做 dark mode）
+- [x] 更新 `layout.tsx`：metadata（title/description）、lang="en"、Inter 字体
+- [x] 清空 `page.tsx` 模板内容
+- [x] 验证：`npm run dev` 能跑起来，空白页面 + 正确字体 + 正确背景色
 
 ---
 
-## Step 1: UI Shell — 假数据渲染首屏 4 个 Block
+## Step 1: UI Shell — 假数据渲染首屏 4 个 Block ✅
 
-按 wireframe 从上到下实现，每个 block 一个组件。
-
-### 1.1 页面布局容器
-
-- [ ] `src/app/page.tsx` — 首页容器
-  - max-width: 768px, 居中
-  - padding: 16px (mobile) / 24px (desktop)
-  - background: `--bg-page`
-  - 断点：640px
-
-### 1.2 Block 1 — Headline
-
-- [ ] 直接在 page.tsx 中渲染
-  - 文案: "Your guide to visiting China, right now."
-  - H1: 24px mobile / 32px desktop, 700, `--text-primary`
-  - 无 subtitle，无 logo
-
-### 1.3 Block 2 — Country Detector
-
-- [ ] `src/components/CountryDetector.tsx`
-  - 静态展示：显示 `🇺🇸 United States [Change]`
-  - 样式：48px 高，白色背景，12px 圆角，1px border
-  - 暂不实现 combobox 下拉和 IP 检测（Step 3 做）
-  - 先用硬编码的假数据
-
-### 1.4 Block 3 — Visa Summary Card (Primary Card)
-
-- [ ] `src/components/VisaSummaryCard.tsx`
-  - Props 接收：verdict, badge, badgeColor, method, supportingDetail, ctaHref
-  - 左侧 4px 状态色边条
-  - Row 1: Verdict + Badge (inline)
-  - Row 2: "Best entry method" label + method 描述
-  - Row 3: Supporting detail
-  - Row 4: CTA link "View full guide →"
-  - 先渲染 Easy 状态假数据
-
-### 1.5 Block 4 — Readiness Cards
-
-- [ ] `src/components/ReadinessCard.tsx`
-  - Props: title, status, statusColor, conclusion, ctaText, ctaHref
-  - 状态圆点 + 标题同行
-  - 一行结论
-  - CTA link
-- [ ] 在 page.tsx 中渲染 Payment + Internet 两张卡
-  - 默认双列布局，container query 或 min-width 控制 fallback 单列
-  - 假数据：Payment "Foreign cards work on Alipay" / Internet "Roaming eSIM keeps your apps working"
-
-### 1.6 验证
-
-- [ ] Mobile 视口 (375px)：4 块在一屏内，垂直间距 16px
-- [ ] Desktop 视口 (768px+)：居中，间距 24px，Readiness cards 并排
-- [ ] 切换 Visa Summary 的 props → 能展示 Easy / Medium / Hard 三种状态
-- [ ] 所有颜色、字号、间距与设计系统一致
+- [x] `src/app/page.tsx` — 首页容器 (max-width 768px, 居中, 响应式 padding)
+- [x] Block 1 — Headline: "Your guide to visiting China, right now."
+- [x] `src/components/CountryDetector.tsx` — 静态展示
+- [x] `src/components/VisaSummaryCard.tsx` — 左侧状态边条 + Verdict + Badge + Method + CTA
+- [x] `src/components/ReadinessCard.tsx` — 状态圆点 + 结论 + CTA
+- [x] Payment + Internet 双列布局
+- [x] 验证：Mobile/Desktop 布局正确，三种状态可展示
 
 ---
 
-## Step 2: Visa 数据层 + Rules Engine
+## Step 2: Visa 数据层 + Rules Engine ✅
 
-### 2.1 TypeScript 类型定义
-
-- [ ] `src/data/types.ts`
-  - 从 `docs/visa-schema.md` 搬入 `CountryVisaData` 等核心类型
-  - 导出 `EntryDifficulty`, `EntryMethod`, `VisaDashboard` 等类型
-
-### 2.2 国家签证数据
-
-- [ ] `src/data/countries.ts`
-  - 先写 3 个代表国家的完整数据：
-    - US (Easy — unilateral visa-free 30d)
-    - Mexico (Medium — 240h transit visa-free only)
-    - Nigeria (Hard — regular visa required)
-  - 数据来源标注 authority + url + lastVerified
-
-### 2.3 Decision Rules Engine
-
-- [ ] `src/data/rules.ts`
-  - `getEntryDifficulty(country)` → Easy / Medium / Hard
-  - `getBestEntryMethod(country)` → { priority, method, description }
-  - `generateDashboard(country)` → VisaDashboard (verdict + badge + method + supportingDetail)
-  - 纯函数，不依赖 React
-
-### 2.4 验证
-
-- [ ] 单元验证：手动调用 3 个国家的 generateDashboard，确认输出正确
-  - US → Easy, visa-free 30d
-  - Mexico → Medium, 240h transit
-  - Nigeria → Hard, L visa required
+- [x] `src/data/types.ts` — CountryVisaData, EntryDifficulty, EntryMethod, VisaDashboard
+- [x] `src/data/countries.ts` — US (Easy), Mexico (Medium), Nigeria (Hard) 三国数据
+- [x] `src/data/rules.ts` — getEntryDifficulty, getBestEntryMethod, generateDashboard
+- [x] 验证：3 国 generateDashboard 输出正确
 
 ---
 
-## Step 3: Country Switching 联动
+## Step 3: Country Switching 联动 ✅
 
-### 3.1 Country Selector 实现
-
-- [ ] 升级 `CountryDetector.tsx`
-  - 实现 searchable combobox（可用 headless UI 或手写）
-  - 支持 emoji + country name + keyboard search
-  - 国家列表来自 `countries.ts`
-  - 选中后触发 callback
-
-### 3.2 首页状态联动
-
-- [ ] `page.tsx` 引入 state management
-  - 用 `useState` 管理 selectedCountry
-  - 选中国家 → 调用 `generateDashboard(country)` → 更新 Visa Summary Card
-  - 默认选中 US
-
-### 3.3 验证
-
-- [ ] 切换 US → Mexico → Nigeria
-  - Visa Summary Card 正确切换三种状态（颜色 + badge + 文案）
-  - 左侧边条颜色跟随变化
-  - 无页面刷新，即时切换
+- [x] 升级 CountryDetector 为 searchable combobox（键盘导航 + 搜索过滤）
+- [x] `src/components/HomePage.tsx` — useState 管理选中国家
+- [x] 选中国家 → generateDashboard → Visa Summary Card 联动
+- [x] 验证：US/MX/NG 切换，三态正确变化
 
 ---
 
-## Step 4: Payment / Internet 动态文案
+## Step 4: Payment / Internet 动态文案 ✅
 
-### 4.1 数据结构
-
-- [ ] `src/data/readiness.ts`
-  - 为 3 个国家定义 Payment / Internet 的状态和结论文案
-  - 最简结构：`{ status: 'ready' | 'caution' | 'unavailable', conclusion: string }`
-
-### 4.2 联动
-
-- [ ] Readiness cards 根据 selectedCountry 动态渲染
-  - 颜色和文案跟随国家切换
-
-### 4.3 验证
-
-- [ ] 切换国家后 Payment / Internet 卡片状态和文案正确变化
-- [ ] 所有 3 个国家的首屏完整闭环可演示
+- [x] `src/data/readiness.ts` — 3 国 Payment/Internet 状态数据
+- [x] Readiness cards 根据 selectedCountry 动态渲染
+- [x] 验证：NG 的 Payment 变为 caution 状态
 
 ---
 
-## 完成标准
+## Codex 代码审查 ✅
 
-首屏最小闭环跑通 = 以下全部通过：
+- [x] Critical #1: Visa 数据与 frozen 文档对齐 (policyEnd, regions, passportValidity, sources)
+- [x] Critical #2: CTA 改为不可跳转（detail pages 不存在时）
+- [x] Non-Critical #1: lint 脚本修复 (next lint → eslint src/)
+- [x] Non-Critical #2: availableTypes 改为对象数组对齐 schema
+- [x] Overengineering: 删除 methodLabel 死字段、统一 country code 小写、未知国家兜底
 
-1. 首页渲染 4 个 block，布局符合 wireframe
-2. 3 个国家可切换，Visa Summary 正确展示 Easy / Medium / Hard
-3. Payment / Internet 卡片跟随国家变化
-4. Mobile (375px) 和 Desktop (768px+) 布局均正确
-5. 所有颜色、字号、间距与设计系统 v1.1 一致
-6. `npm run dev` 无报错，`npm run build` 通过
+### 审查遗留项（Non-blocking，后续处理）
+
+- [ ] Country search 扩展支持 emoji + code 搜索
+- [ ] country code 规范化注释（小写 vs ISO alpha-2 大写）
+- [ ] sample-country validation 自动化测试
 
 ---
 
-## 不做的事（Phase 1 明确排除）
+## 完成标准 ✅
 
-- ❌ IP 自动检测（后续用 Cloudflare CF-IPCountry header）
-- ❌ Detail pages（/visa/[country]、/payment、/internet）
-- ❌ SEO 页面生成
-- ❌ Below the fold 内容
-- ❌ Nav bar / Footer
-- ❌ 全部 200+ 国家数据（先做 3 个）
-- ❌ Affiliate 链接
-- ❌ Dark mode
-- ❌ 动画 / 过渡效果（除 hover 150ms）
+1. ✅ 首页渲染 4 个 block，布局符合 wireframe
+2. ✅ 3 个国家可切换，Visa Summary 正确展示 Easy / Medium / Hard
+3. ✅ Payment / Internet 卡片跟随国家变化
+4. ✅ Mobile (375px) 和 Desktop (768px+) 布局均正确
+5. ✅ 所有颜色、字号、间距与设计系统 v1.1 一致
+6. ✅ `npm run build` 通过，`npm run lint` 通过
+
+---
+
+## Git 记录
+
+- `30ef3d4` feat(homepage): implement phase-1 dashboard shell and country switching
+- `e565a7d` fix(visa): correct sample data, align types with frozen schema, disable broken CTAs
