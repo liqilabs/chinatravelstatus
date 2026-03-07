@@ -1,0 +1,753 @@
+# ChinaTravelStatus — Product Requirements Document
+
+> The guide for foreigners visiting China
+
+**Version:** 1.1
+**Date:** 2026-03-07
+**Status:** Draft
+
+---
+
+## 1. Product Overview
+
+### 1.1 Problem
+
+Foreign tourists visiting China face significant uncertainty around entry requirements, payment methods, internet access, and daily transportation. This information is scattered across outdated blog posts, Reddit threads, and individual YouTube videos. There is no single, structured, up-to-date source of truth.
+
+### 1.2 Solution
+
+ChinaTravelStatus is a **real-time travel status dashboard** that gives foreign visitors an instant, at-a-glance overview of everything they need to know before and during their trip to China. Unlike traditional travel blogs, the product uses **status indicators and structured data** instead of long-form articles.
+
+### 1.3 Target Users
+
+- Foreign tourists planning a trip to China
+- Business travelers visiting China
+- Digital nomads considering China
+- Travel content creators covering China
+
+### 1.4 Core Value Proposition
+
+> Open the site → see your country's status instantly → know exactly what to prepare
+
+Zero reading required. Status lights tell you what works, what doesn't, and what to watch out for.
+
+---
+
+## 2. Information Architecture
+
+```
+Homepage (Dashboard)
+├── Country Detector (Hero)          ← IP-based personalization
+├── Entry Status Panel
+├── Flights Panel                    ← NEW
+├── Hotels Panel                     ← NEW
+├── Payment Readiness Panel
+├── Internet Access Panel
+├── Transport Status Panel
+└── Live Updates Feed
+
+Detail Pages (SEO)
+├── /visa/:country-slug              ← per-country visa info
+├── /flights                         ← flight info for foreigners
+├── /hotels                          ← hotel booking guide
+├── /payment                         ← full payment guide
+├── /internet                        ← full internet guide
+├── /transport                       ← full transport guide
+└── /updates                         ← policy changelog
+```
+
+---
+
+## 3. Feature Specifications
+
+### 3.1 Country Detector (Hero Section)
+
+**Priority:** P0
+**Position:** Top of homepage, above the fold
+
+#### Behavior
+
+1. On page load, detect user's country via deployment platform headers (Vercel `request.geo.country` or Cloudflare `CF-IPCountry`)
+2. Display personalized entry summary for detected country
+3. Allow manual country selection via dropdown
+4. Persist user's country choice in localStorage for return visits
+
+#### Display
+
+```
+┌────────────────────────────────────────────────┐
+│                                                │
+│  🇺🇸 Looks like you're from the United States  │
+│                                                │
+│  ✅ Visa-free entry: 30 days                   │
+│  ✅ Alipay: Works with Visa/Mastercard          │
+│  📅 Best time to visit: Mar–May, Sep–Nov        │
+│                                                │
+│  [Not from US? Change country ▾]               │
+│                                                │
+└────────────────────────────────────────────────┘
+```
+
+#### Key Details
+
+- Use "Looks like you're from..." phrasing (IP detects location, not nationality)
+- Always show manual override — IP detection is not 100% accurate
+- Country selection updates all panels on the page (visa, payment tips, etc.)
+- Support all countries with China visa policies (~200 countries)
+- For Southern Hemisphere countries (e.g., Australia, New Zealand, Brazil, South Africa), display a seasonal note: "Note: China's winter (Dec–Feb) is opposite to your summer"
+
+---
+
+### 3.2 Entry / Visa Status Panel
+
+**Priority:** P0
+**This is the most critical panel in the entire dashboard.**
+
+#### Visa Policy Categories
+
+China currently has 4 distinct entry pathways. The dashboard must clearly distinguish between them:
+
+| Category | Duration | Countries | Policy Type |
+|----------|----------|-----------|-------------|
+| **Unilateral 30-day visa-free** | 30 days | ~50 countries | Temporary (until 2026-12-31, subject to extension) |
+| **Bilateral mutual visa-free** | 30 days | ~30 countries | Permanent or long-term agreements |
+| **240-hour transit visa-free** | 10 days (240h) | 55 countries | Permanent policy, requires onward ticket to third country |
+| **Visa required** | Varies | All other countries | Must apply at Chinese embassy/consulate |
+
+##### Category 1: Unilateral 30-Day Visa-Free (Until 2026-12-31)
+
+~50 countries. Ordinary passport holders can enter China without a visa for up to 30 days for tourism, business, visiting relatives, or transit.
+
+Eligible countries include: Andorra, Argentina, Australia, Austria, Bahrain, Belgium, Brazil, Bulgaria, Canada (from 2026-02-17), Chile, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Japan, Kuwait, Latvia, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands, New Zealand, North Macedonia, Norway, Oman, Peru, Poland, Portugal, Romania, Saudi Arabia, Slovakia, Slovenia, South Korea, Spain, Sweden, Switzerland, UK (from 2026-02-17), Uruguay.
+
+Key rules:
+- Passport must be valid for at least 6 months from date of entry
+- Maximum 30 days per entry — cannot be extended in-country
+- Purposes: tourism, business, visiting relatives, exchange visits, transit
+- This is a temporary policy subject to renewal by the Chinese government
+
+##### Category 2: Bilateral Mutual Visa-Free (Permanent/Long-Term)
+
+~30 countries with mutual agreements. Same 30-day stay per visit.
+
+Includes: Singapore, Malaysia, Thailand, Brunei, UAE, Maldives, Kazakhstan, Albania, Armenia, Azerbaijan, Barbados, Bahamas, Belarus, Bosnia and Herzegovina, Ecuador, Fiji, Georgia, Grenada, Mauritius, Qatar, San Marino, Serbia, Seychelles, Suriname, Tonga, Uzbekistan, and others.
+
+##### Category 3: 240-Hour Transit Visa-Free
+
+55 countries eligible. Travelers transiting through China can stay up to 240 hours (10 days) without a visa.
+
+Key requirements:
+- Must hold valid passport (3+ months validity) AND confirmed onward ticket to a **third country** (not the country you came from)
+- Must enter and exit through one of 65 designated ports
+- Stay limited to designated areas (24 provinces/regions)
+- Cannot be used for round-trip travel (A → China → A)
+
+Available at 65+ ports across 24 provinces including: Beijing, Shanghai, Guangzhou, Shenzhen, Chengdu, Xi'an, Kunming, Xiamen, Qingdao, Wuhan, Zhengzhou, Tianjin, Dalian, Shenyang, Chongqing, and more.
+
+##### Category 4: Visa Required
+
+All countries not covered by the above policies must apply for a visa at a Chinese embassy or consulate before travel.
+
+Common visa types:
+- L visa (tourist)
+- M visa (business)
+- F visa (exchange/visit)
+- S visa (family visit)
+
+#### Dashboard Display
+
+The panel leads with a **Quick Verdict** — a 2-second answer to the user's core question, followed by a **Best Entry Method** recommendation and details.
+
+**For a visa-free country (e.g., United States):**
+
+```
+┌──────────────────────────────────────────────────────┐
+│  🛂 Entry Status                                     │
+│                                                      │
+│  Can you visit China?                                │
+│  🇺🇸 United States → ✅ Yes, visa-free (30 days)     │
+│  Entry difficulty: Easy                              │
+│                                                      │
+│  ── Best Entry Method ──                             │
+│  Use 30-day visa-free entry.                         │
+│  No visa application needed.                         │
+│                                                      │
+│  📋 Policy: Unilateral visa-free (temporary)         │
+│  📅 Valid until: December 31, 2026                   │
+│  🪪 Passport validity: 6+ months required            │
+│                                                      │
+│  Also eligible for:                                  │
+│  ✅ 240-hour transit visa-free (at 65 ports)         │
+│                                                      │
+│  ⚠️ Policy updated: 2026-02-17                       │
+│  Source: Chinese Ministry of Foreign Affairs          │
+│  [View full details for your country →]              │
+│                                                      │
+└──────────────────────────────────────────────────────┘
+```
+
+**For a transit-only country (not visa-free, but eligible for 240h transit):**
+
+```
+┌──────────────────────────────────────────────────────┐
+│  🛂 Entry Status                                     │
+│                                                      │
+│  Can you visit China?                                │
+│  🇲🇽 Mexico → ⚠️ Transit visa-free only (240h)       │
+│  Entry difficulty: Medium                            │
+│                                                      │
+│  ── Best Entry Method ──                             │
+│  Use 240-hour transit visa-free via Shanghai/Beijing. │
+│  Requires onward ticket to a third country.          │
+│                                                      │
+│  📋 Policy: 240-hour transit visa-free               │
+│  🪪 Passport validity: 3+ months required            │
+│  📍 Available at 65 ports across 24 provinces        │
+│                                                      │
+│  ⚠️ Cannot be used for round-trip (A → China → A)    │
+│  Source: National Immigration Administration          │
+│  [View full entry guide →]                           │
+│                                                      │
+└──────────────────────────────────────────────────────┘
+```
+
+**For a visa-required country:**
+
+```
+┌──────────────────────────────────────────────────────┐
+│  🛂 Entry Status                                     │
+│                                                      │
+│  Can you visit China?                                │
+│  🇳🇬 Nigeria → ❌ Visa required                       │
+│  Entry difficulty: Hard                              │
+│                                                      │
+│  ── Best Entry Method ──                             │
+│  Apply for L visa (tourist) at Chinese embassy.      │
+│  Processing time: 4–7 business days.                 │
+│                                                      │
+│  📋 Required documents:                              │
+│  • Valid passport (6+ months)                        │
+│  • Completed visa application form                   │
+│  • Passport photo                                    │
+│  • Flight itinerary + hotel booking                  │
+│                                                      │
+│  Alternative:                                        │
+│  ❌ Not eligible for transit visa-free                │
+│                                                      │
+│  Source: Chinese Ministry of Foreign Affairs          │
+│  [View full visa application guide →]                │
+│                                                      │
+└──────────────────────────────────────────────────────┘
+```
+
+#### Quick Verdict Design
+
+The "Can you visit China?" block is designed to be:
+- **Instantly scannable** — user gets the answer in 2 seconds
+- **SEO snippet-friendly** — structured for Google featured snippets
+- **Shareable** — clean format for social media screenshots
+
+Entry difficulty scale:
+| Level | Meaning | Rule |
+|-------|---------|------|
+| Easy | Visa-free entry, no application needed | Country is in unilateral 30-day OR bilateral mutual visa-free list |
+| Medium | Transit visa-free available, some conditions apply | Country is eligible for 240-hour transit visa-free only (not in visa-free list) |
+| Hard | Must apply for visa at embassy before travel | Country is not in any visa-free or transit visa-free list |
+
+#### Best Entry Method Priority
+
+The system must recommend exactly one "Best Entry Method" per country, determined by this fixed priority (highest first):
+
+```
+Priority 1: Unilateral 30-day visa-free
+Priority 2: Bilateral mutual visa-free (30 days)
+Priority 3: 240-hour transit visa-free
+Priority 4: Regular visa application (L/M/F/S)
+```
+
+Rules:
+- Always recommend the highest-priority option available for the user's country
+- If Priority 1 and Priority 2 both apply, use Priority 1 (temporary policy is more relevant to display)
+- If only Priority 3 applies, clearly state the third-country requirement in the recommendation
+- If only Priority 4 applies, recommend L visa (tourist) as default, mention others in "All Visa Options" section
+- Never show multiple "Best" options — the recommendation must be singular and decisive
+
+#### Data Source Attribution
+
+All visa data must include source attribution:
+- **Source**: Chinese Ministry of Foreign Affairs / National Immigration Administration
+- **Last verified**: YYYY-MM-DD (date of last manual verification)
+- Display source and verification date on both Dashboard panel and detail pages
+- This builds trust and makes maintenance accountable
+
+#### Data Points Per Country
+
+| Field | Type | Example |
+|-------|------|---------|
+| Primary entry pathway | Status | ✅ Visa-free / ⚠️ Transit only / ❌ Visa required |
+| Visa category | Tag | Unilateral / Bilateral / Transit / Required |
+| Maximum stay duration | Text | 30 days / 240 hours |
+| Policy validity period | Date | Until 2026-12-31 (for temporary policies) |
+| Policy type | Tag | Temporary / Permanent |
+| Passport validity requirement | Text | 6+ months / 3+ months |
+| Transit visa-free eligibility | Status | ✅ Eligible / ❌ Not eligible |
+| Transit stay limit | Text | 240 hours (10 days) |
+| Number of available transit ports | Number | 65 ports across 24 provinces |
+| Required documents | List | Varies by category |
+| Visa application info (if needed) | Text | Embassy link, processing time, common visa types |
+| Last policy update date | Date | 2026-02-17 |
+
+#### Detail Page: `/visa/:country-slug`
+
+Each country gets a dedicated page with 6 fixed sections. Content adapts by visa category:
+
+**Section 1: Entry Summary (Quick Verdict)**
+```
+Can you visit China visa-free?
+🇺🇸 United States → ✅ Yes, 30 days
+Entry difficulty: Easy
+Source: Ministry of Foreign Affairs | Verified: 2026-03-01
+```
+
+**Section 2: Best Entry Method**
+- Clear recommendation of the optimal entry pathway
+- Example: "Use 30-day visa-free entry. No visa application needed."
+- For countries with multiple options, explain which is simplest
+
+**Section 3: All Visa Options**
+- Full list of available entry pathways for this country
+- Visa-free (if eligible), transit visa-free (if eligible), regular visa
+- Comparison table when multiple options exist
+
+**Section 4: Requirements**
+- Documents needed for the recommended entry method
+- Passport validity requirements
+- Other requirements (return ticket, hotel booking, etc.)
+
+**Section 5: Entry Ports** (for transit visa-free)
+- List of available ports relevant to this country's common routes
+- Designated stay areas and regional restrictions
+- Map or visual if possible
+
+**Section 6: Visa Application Guide** (for visa-required countries)
+- How to find the nearest Chinese embassy/consulate
+- Application process step-by-step
+- Processing time and fees
+- Common rejection reasons and how to avoid them
+
+**Every page also includes:**
+- FAQ section (for SEO featured snippets)
+- Source attribution with verification date
+- "Is this still accurate?" feedback button (Phase 3)
+- Internal links to Payment, Internet, and other panels
+
+**SEO Target Keywords:**
+- `china visa requirements for [country] citizens`
+- `china visa free countries 2026`
+- `china transit visa free [hours]`
+- `do [country] citizens need a visa for china`
+- `china visa free policy [year]`
+- `china 240 hour transit visa free`
+
+---
+
+### 3.3 Flights Panel
+
+**Priority:** P1
+**Type:** Platform navigation (no flight data)
+
+#### Display
+
+The Flights panel is a **platform entry guide**, not a data dashboard. It recommends 3 trusted booking platforms with brief descriptions:
+
+```
+┌─────────────────────────────────────────────┐
+│  ✈️ Booking Flights to China                │
+│                                             │
+│  Google Flights    → Best for searching     │
+│  Skyscanner        → Best for comparing     │
+│  Trip.com          → Best for China routes   │
+│                                             │
+└─────────────────────────────────────────────┘
+```
+
+Each platform entry links directly to the platform's website.
+
+#### Detail Page: `/flights`
+
+Full guide covering:
+- Which platform to use and when (comparison)
+- Tips for finding cheap flights to China
+- Direct flight routes from major countries
+- Airline overview (major carriers vs budget)
+- Airport arrival guide (immigration, customs)
+
+**SEO Target Keywords:**
+- `flights to china`
+- `cheapest flights to china`
+- `direct flights to china from [country]`
+
+---
+
+### 3.4 Hotels Panel
+
+**Priority:** P1
+**Type:** Platform navigation (no hotel data)
+
+#### Display
+
+The Hotels panel is a **platform entry guide** with a key warning about foreigner acceptance. It recommends 3 trusted booking platforms:
+
+```
+┌─────────────────────────────────────────────┐
+│  🏨 Booking Hotels in China                 │
+│                                             │
+│  ⚠️ Not all hotels accept foreign guests    │
+│                                             │
+│  Booking.com       → Most popular globally  │
+│  Agoda             → Often cheaper in Asia  │
+│  Trip.com          → Best for China hotels   │
+│                                             │
+└─────────────────────────────────────────────┘
+```
+
+Each platform entry links directly to the platform's website.
+
+#### Important Note
+
+In China, not all hotels are licensed to accept foreign guests. This warning must be prominently displayed in the panel — it is the most common accommodation issue for foreign tourists.
+
+#### Detail Page: `/hotels`
+
+Full guide covering:
+- Which hotels accept foreign guests (and how to verify)
+- Platform comparison (Booking.com vs Agoda vs Trip.com)
+- Budget accommodation options (hostels, guesthouses)
+- Airbnb status in China
+- Hotel check-in process with foreign passport
+- Tipping culture (not expected in China)
+
+**SEO Target Keywords:**
+- `hotels in china for foreigners`
+- `can foreigners stay in any hotel in china`
+- `best hotel booking app for china`
+
+---
+
+### 3.5 Payment Readiness Panel
+
+**Priority:** P0
+
+#### Data Points
+
+| Field | Type | Example |
+|-------|------|---------|
+| Alipay (foreign cards) | Status | ✅ Working |
+| Alipay supported cards | List | Visa ✅, Mastercard ✅, Amex ⚠️ |
+| Alipay daily limit | Text | ¥5,000 |
+| WeChat Pay (foreign cards) | Status | ✅ Working |
+| WeChat Pay supported cards | List | Visa ✅, Mastercard ✅ |
+| WeChat Pay daily limit | Text | ¥5,000 |
+| Cash acceptance | Status | ✅ Widely accepted |
+| Foreign credit cards (by scene) | Status list | Hotels ✅, Malls ✅, Convenience stores ⚠️, Street vendors ❌ |
+| Live exchange rate | Number | 1 USD = ¥7.23 |
+| Rate update time | Timestamp | Updated 5 min ago |
+
+#### Data Sources
+
+- Exchange rate: Free API (ExchangeRate-API or similar)
+- Payment status: Manual maintenance (changes infrequently)
+- Card support: Manual maintenance
+
+#### Detail Page: `/payment`
+
+Full guide covering:
+- How to set up Alipay as a foreigner (step-by-step with screenshots)
+- How to set up WeChat Pay as a foreigner
+- Where cash is still needed
+- ATM withdrawal tips
+- Common payment scenarios and solutions
+
+**SEO Target Keywords:**
+- `can foreigners use alipay`
+- `how to pay in china as a tourist`
+- `china payment methods for foreigners`
+
+---
+
+### 3.6 Internet Access Panel
+
+**Priority:** P1
+
+#### Data Points
+
+| Field | Type | Example |
+|-------|------|---------|
+| Blocked services | Status list | Google ❌, WhatsApp ❌, Instagram ❌, YouTube ❌, ChatGPT ❌ |
+| Working alternatives | Status list | Baidu Maps ✅, Amap ✅, DiDi ✅ |
+| eSIM comparison table | Table | Provider / Data / Duration / Price / Rating |
+| Top recommendation | Highlight card | "Best Value: Airalo 5GB/7d — $11" |
+
+#### eSIM Comparison Table
+
+| Provider | Data | Duration | Price |
+|----------|------|----------|-------|
+| Airalo | 5GB | 7 days | $11 |
+| Holafly | Unlimited | 5 days | $19 |
+| Nomad | 3GB | 7 days | $8 |
+
+- eSIM data should be manually maintained (update monthly)
+
+#### Important Note
+
+Do NOT include VPN recommendations. Instead, frame the solution as:
+- "With a roaming eSIM, you can access all your apps normally without any extra setup"
+- Roaming eSIMs require no extra configuration and work immediately on arrival
+
+#### Detail Page: `/internet`
+
+Full guide covering:
+- What's blocked and what's not
+- Why eSIM roaming solves the problem
+- eSIM setup guide (step-by-step)
+- Essential China apps every tourist should download
+- Offline tips (downloading maps, translation packs)
+
+**SEO Target Keywords:**
+- `internet in china for tourists`
+- `best esim for china`
+- `what apps are blocked in china`
+
+---
+
+### 3.7 Transport Status Panel
+
+**Priority:** P1
+
+#### Data Points
+
+| Field | Type | Example |
+|-------|------|---------|
+| High-speed rail (foreign passport booking) | Status | ✅ Available via 12306 or Trip.com |
+| Metro (foreign card support) | Status | ✅ Major cities support Alipay QR |
+| DiDi (foreigner support) | Status | ✅ English interface available |
+| Taxi (hailing tips) | Status + text | ⚠️ Cash or Alipay only |
+| Domestic flights (foreign passport) | Status | ✅ Bookable via Trip.com |
+
+#### Detail Page: `/transport`
+
+Full guide covering:
+- How to book high-speed rail as a foreigner
+- City metro guides (Beijing, Shanghai, Guangzhou, etc.)
+- Using DiDi (Chinese Uber)
+- Airport transportation options
+- Practical tips for getting around
+
+**SEO Target Keywords:**
+- `china high speed rail foreigner`
+- `how to use metro in china`
+- `didi app china foreigner`
+
+---
+
+### 3.8 Live Updates Feed
+
+**Priority:** P2
+
+#### Behavior
+
+- Chronological feed of policy changes and travel-relevant updates
+- Each entry has: date, title, category tag, brief description
+- Categories: Visa, Payment, Internet, Transport
+- Show last 30 days on homepage, full archive on `/updates`
+
+#### Examples
+
+```
+2026-03-01 [Visa]
+China extends visa-free policy to 2027 for 38 countries
+
+2026-02-20 [Payment]
+Alipay increases daily limit for foreign cards to ¥10,000
+
+2026-02-10 [Transport]
+12306 app adds English language support
+```
+
+#### Data Source
+
+Manual curation from official Chinese government announcements and verified news sources.
+
+---
+
+## 4. Status Indicator System
+
+All panels use a unified status system:
+
+| Indicator | Meaning | Usage |
+|-----------|---------|-------|
+| ✅ / 🟢 Green | Working / Available / No issues | Default positive state |
+| ⚠️ / 🟡 Yellow | Limited / Restrictions apply / Needs action | Partial availability |
+| ❌ / 🔴 Red | Not available / Blocked / Not supported | Negative state |
+| 🕐 / ⚪ Gray | Unconfirmed / Pending update | Data not yet verified |
+
+Each status indicator is clickable and leads to a detailed explanation.
+
+---
+
+## 5. Content & SEO Strategy
+
+### 5.1 Page Structure for SEO
+
+Each dashboard panel has a corresponding detail page:
+
+| Dashboard Panel | Detail Page | Target Keywords |
+|----------------|-------------|-----------------|
+| Entry Status | `/visa/:country` | china visa [country] |
+| Flights | `/flights` | flights to china, cheap flights china |
+| Hotels | `/hotels` | hotels china foreigners, hotel booking china |
+| Payment | `/payment` | alipay foreigners, pay in china |
+| Internet | `/internet` | esim china, internet china |
+| Transport | `/transport` | china train foreigner |
+| Updates | `/updates` | china travel policy update |
+
+### 5.2 Content Depth
+
+Detail pages should contain:
+- 1500–2500 words of structured content
+- Step-by-step guides with visual aids
+- FAQ sections (for featured snippets)
+- Internal links between related pages
+
+---
+
+## 6. Data Architecture
+
+### 6.1 Data Categories
+
+**Static Data (Manual Maintenance)**
+- Visa policies per country
+- Payment method status
+- Blocked/available apps list
+- Transport availability
+- eSIM provider details and pricing
+- Flight route information
+- Hotel foreigner acceptance policies
+
+**Dynamic Data (API-Driven)**
+- Exchange rates (ExchangeRate-API, free tier)
+
+**User-Generated Signals (Future)**
+- Community-reported status updates
+- "Is this still accurate?" feedback buttons
+
+### 6.2 Data Update Frequency
+
+| Data Type | Update Frequency | Method |
+|-----------|-----------------|--------|
+| Visa policies | On policy change (monthly check) | Manual |
+| Payment status | Monthly | Manual |
+| App block status | Quarterly | Manual |
+| eSIM prices | Monthly | Manual |
+| Exchange rates | Real-time | API |
+| Transport status | On disruption | Manual |
+| Flight routes | Quarterly | Manual |
+| Hotel policies | Monthly | Manual |
+| Live updates feed | As events occur | Manual |
+
+---
+
+## 7. Technical Requirements
+
+### 7.1 Performance
+
+- First Contentful Paint < 1.5s
+- Time to Interactive < 3s
+- Lighthouse score > 90
+- Core Web Vitals: all green
+
+### 7.2 SEO
+
+- Server-side rendering or static generation for all pages
+- Proper meta tags, Open Graph, and structured data (JSON-LD)
+- Sitemap and robots.txt
+- Multi-language ready (English first, expandable)
+
+### 7.3 Analytics
+
+- Page views and unique visitors per page
+- Country distribution of visitors
+- Country selector usage patterns
+
+### 7.4 Deployment
+
+- Platform: Vercel or Cloudflare Pages (for built-in geo detection)
+- CDN: Included with platform
+- Domain: chinatravelstatus.com (or similar)
+
+---
+
+## 8. MVP Scope
+
+### Phase 1 — MVP (Launch)
+
+- [x] Country detector with IP-based geo detection + seasonal hints
+- [x] Entry Status panel + `/visa/:country` pages (top 30 countries)
+- [x] Payment Readiness panel + `/payment` detail page
+- [x] Internet Access panel + `/internet` detail page + eSIM comparison
+- [x] Basic responsive design (mobile-first)
+- [x] Exchange rate API integration
+
+### Phase 2 — Expansion
+
+- [ ] Flights panel + `/flights` detail page
+- [ ] Hotels panel + `/hotels` detail page
+- [ ] Transport Status panel + `/transport` detail page
+- [ ] Live Updates feed + `/updates` archive
+- [ ] All countries visa data (~200 countries)
+
+### Phase 3 — Growth
+
+- [ ] Community feedback system ("Is this still accurate?")
+- [ ] Email newsletter for policy updates
+- [ ] Multi-language support (Japanese, Korean, etc.)
+- [ ] City-specific guides
+- [ ] Trip planning checklist generator
+- [ ] `/china-travel-guide` SEO aggregation page
+
+---
+
+## Appendix A: Country Detector — Supported Countries (MVP)
+
+Top 30 countries by China inbound tourism volume:
+
+1. United States
+2. United Kingdom
+3. Japan
+4. South Korea
+5. Germany
+6. France
+7. Australia
+8. Canada
+9. Thailand
+10. Singapore
+11. Malaysia
+12. Indonesia
+13. Philippines
+14. India
+15. Russia
+16. Italy
+17. Spain
+18. Netherlands
+19. Switzerland
+20. Sweden
+21. New Zealand
+22. Brazil
+23. Mexico
+24. UAE
+25. Saudi Arabia
+26. South Africa
+27. Turkey
+28. Poland
+29. Ireland
+30. Austria
