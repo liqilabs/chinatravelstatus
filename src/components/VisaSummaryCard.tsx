@@ -1,0 +1,76 @@
+import Link from "next/link";
+
+interface VisaSummaryProps {
+	verdict: string;
+	badge: string;
+	difficulty: "easy" | "medium" | "hard";
+	methodLabel: string;
+	methodDescription: string;
+	supportingDetail: string;
+	ctaText: string;
+	ctaHref: string;
+}
+
+const difficultyBorderColor = {
+	easy: "border-l-status-green",
+	medium: "border-l-status-amber",
+	hard: "border-l-status-red",
+} as const;
+
+const difficultyBadgeBg = {
+	easy: "bg-status-green",
+	medium: "bg-status-amber",
+	hard: "bg-status-red",
+} as const;
+
+export function VisaSummaryCard({
+	verdict,
+	badge,
+	difficulty,
+	methodLabel,
+	methodDescription,
+	supportingDetail,
+	ctaText,
+	ctaHref,
+}: VisaSummaryProps) {
+	return (
+		<div
+			className={`rounded-xl border border-border border-l-4 ${difficultyBorderColor[difficulty]} bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6`}
+		>
+			{/* Row 1: Verdict + Badge */}
+			<div className="flex items-center">
+				<span className="text-lg font-semibold text-text-primary sm:text-xl">
+					{verdict}
+				</span>
+				<span
+					className={`ml-2 inline-block rounded px-2 py-0.5 text-xs font-semibold text-white ${difficultyBadgeBg[difficulty]}`}
+				>
+					{badge}
+				</span>
+			</div>
+
+			{/* Row 2: Method */}
+			<div className="mt-3">
+				<p className="text-[13px] text-text-secondary sm:text-sm">
+					{methodLabel}
+				</p>
+				<p className="mt-0.5 text-[15px] text-text-primary sm:text-base">
+					{methodDescription}
+				</p>
+			</div>
+
+			{/* Row 3: Supporting detail */}
+			<p className="mt-3 text-[13px] text-text-secondary sm:text-sm">
+				{supportingDetail}
+			</p>
+
+			{/* Row 4: CTA */}
+			<Link
+				href={ctaHref}
+				className="mt-4 inline-block text-[15px] text-primary-600 hover:underline sm:text-base"
+			>
+				{ctaText}
+			</Link>
+		</div>
+	);
+}
