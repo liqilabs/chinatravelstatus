@@ -4,11 +4,10 @@ interface VisaSummaryProps {
 	verdict: string;
 	badge: string;
 	difficulty: "easy" | "medium" | "hard";
-	methodLabel: string;
 	methodDescription: string;
 	supportingDetail: string;
 	ctaText: string;
-	ctaHref: string;
+	ctaHref?: string;
 }
 
 const difficultyBorderColor = {
@@ -27,7 +26,6 @@ export function VisaSummaryCard({
 	verdict,
 	badge,
 	difficulty,
-	methodLabel,
 	methodDescription,
 	supportingDetail,
 	ctaText,
@@ -52,7 +50,7 @@ export function VisaSummaryCard({
 			{/* Row 2: Method */}
 			<div className="mt-3">
 				<p className="text-[13px] text-text-secondary sm:text-sm">
-					{methodLabel}
+					Best entry method
 				</p>
 				<p className="mt-0.5 text-[15px] text-text-primary sm:text-base">
 					{methodDescription}
@@ -65,12 +63,18 @@ export function VisaSummaryCard({
 			</p>
 
 			{/* Row 4: CTA */}
-			<Link
-				href={ctaHref}
-				className="mt-4 inline-block text-[15px] text-primary-600 hover:underline sm:text-base"
-			>
-				{ctaText}
-			</Link>
+			{ctaHref ? (
+				<Link
+					href={ctaHref}
+					className="mt-4 inline-block text-[15px] text-primary-600 hover:underline sm:text-base"
+				>
+					{ctaText}
+				</Link>
+			) : (
+				<span className="mt-4 inline-block text-[15px] text-primary-600 sm:text-base opacity-50 cursor-default">
+					{ctaText}
+				</span>
+			)}
 		</div>
 	);
 }

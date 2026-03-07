@@ -1,16 +1,14 @@
 // ── Visa Types ──
+// Matches frozen schema: each visa type is an object with code, name, description.
 
-export type VisaType =
-  | "L"
-  | "M"
-  | "F"
-  | "S"
-  | "X1"
-  | "X2"
-  | "Z"
-  | "Q1"
-  | "Q2"
-  | "R";
+export interface VisaType {
+  code: string; // "L", "M", "F", "S", etc.
+  name: string; // "Tourist", "Business", etc.
+  description: string;
+}
+
+// String-literal type for recommendedType field (kept separate for brevity)
+export type VisaTypeCode = "L" | "M" | "F" | "S" | "X1" | "X2" | "Z" | "Q1" | "Q2" | "R";
 
 // ── Entry Difficulty ──
 
@@ -52,7 +50,7 @@ export interface CountryVisaData {
 
   regularVisa: {
     available: boolean;
-    recommendedType: VisaType | null;
+    recommendedType: VisaTypeCode | null;
     processingDays: [number, number] | null;
     passportValidity: number;
     availableTypes: VisaType[];
@@ -75,7 +73,6 @@ export interface VisaDashboard {
   verdict: string;
   badge: string;
   difficulty: EntryDifficulty;
-  methodLabel: string;
   methodDescription: string;
   supportingDetail: string;
   passportValidity: number;
