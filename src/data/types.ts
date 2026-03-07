@@ -25,7 +25,10 @@ export type EntryMethodPriority = 1 | 2 | 3 | 4;
 // ── Country Visa Data ──
 
 export interface CountryVisaData {
-  code: string; // ISO 3166-1 alpha-2
+  /** ISO 3166-1 alpha-2 code in UPPERCASE (e.g. "US", "MX", "NG").
+   *  Internal record keys use lowercase for convenience,
+   *  but the canonical data form is uppercase. */
+  code: string;
   name: string;
   emoji: string;
 

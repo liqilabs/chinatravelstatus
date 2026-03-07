@@ -19,7 +19,7 @@ const transitPorts = [
 // ── US: Easy (unilateral visa-free 30 days) ──
 
 const us: CountryVisaData = {
-  code: "us",
+  code: "US",
   name: "United States",
   emoji: "\u{1F1FA}\u{1F1F8}",
   visaFree: {
@@ -66,7 +66,7 @@ const us: CountryVisaData = {
 // ── Mexico: Medium (transit visa-free only) ──
 
 const mx: CountryVisaData = {
-  code: "mx",
+  code: "MX",
   name: "Mexico",
   emoji: "\u{1F1F2}\u{1F1FD}",
   visaFree: {
@@ -114,7 +114,7 @@ const mx: CountryVisaData = {
 // ── Nigeria: Hard (regular visa only) ──
 
 const ng: CountryVisaData = {
-  code: "ng",
+  code: "NG",
   name: "Nigeria",
   emoji: "\u{1F1F3}\u{1F1EC}",
   visaFree: {
@@ -168,7 +168,12 @@ export const countries: Record<string, CountryVisaData> = {
 };
 
 export const countryList: { code: string; name: string; emoji: string }[] = [
-  { code: "us", name: us.name, emoji: us.emoji },
-  { code: "mx", name: mx.name, emoji: mx.emoji },
-  { code: "ng", name: ng.name, emoji: ng.emoji },
+  { code: "US", name: us.name, emoji: us.emoji },
+  { code: "MX", name: mx.name, emoji: mx.emoji },
+  { code: "NG", name: ng.name, emoji: ng.emoji },
 ];
+
+/** Convert any country code format to the lowercase key used for record lookup */
+export function normalizeCountryCode(code: string): string {
+  return code.toLowerCase();
+}

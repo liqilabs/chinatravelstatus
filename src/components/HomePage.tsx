@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { countries, countryList } from "@/data/countries";
+import { countries, countryList, normalizeCountryCode } from "@/data/countries";
 import { generateDashboard } from "@/data/rules";
 import { getReadiness } from "@/data/readiness";
 import { CountryDetector } from "@/components/CountryDetector";
@@ -15,6 +15,10 @@ export function HomePage() {
 	const dashboard = generateDashboard(countryData);
 	const readiness = getReadiness(selectedCountryCode);
 
+	const handleCountrySelect = (code: string) => {
+		setSelectedCountryCode(normalizeCountryCode(code));
+	};
+
 	return (
 		<main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-12">
 			{/* Block 1: Headline */}
@@ -26,8 +30,8 @@ export function HomePage() {
 			<div className="mt-4 sm:mt-6">
 				<CountryDetector
 					countries={countryList}
-					selectedCode={selectedCountryCode}
-					onSelect={setSelectedCountryCode}
+					selectedCode={selectedCountryCode.toUpperCase()}
+					onSelect={handleCountrySelect}
 				/>
 			</div>
 

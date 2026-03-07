@@ -29,9 +29,14 @@ export function CountryDetector({
 
 	const selected = countries.find((c) => c.code === selectedCode);
 
-	const filtered = countries.filter((c) =>
-		c.name.toLowerCase().includes(search.toLowerCase()),
-	);
+	const filtered = countries.filter((c) => {
+		const q = search.toLowerCase();
+		return (
+			c.name.toLowerCase().includes(q) ||
+			c.code.toLowerCase().includes(q) ||
+			c.emoji.includes(search)
+		);
+	});
 
 	// Reset highlight when filter changes
 	useEffect(() => {
