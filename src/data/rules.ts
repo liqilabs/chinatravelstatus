@@ -29,19 +29,21 @@ export function getEntryDifficulty(country: CountryVisaData): EntryDifficulty {
 export function getBestEntryMethod(country: CountryVisaData): EntryMethod {
   // P1: Unilateral visa-free
   if (country.visaFree.eligible && country.visaFree.type === "unilateral") {
+    const stay = country.visaFree.maxStay ?? 30;
     return {
       priority: 1,
       method: "30-day visa-free entry",
-      description: `Use ${country.visaFree.maxStay}-day visa-free entry. No visa application needed.`,
+      description: `Use ${stay}-day visa-free entry. No visa application needed.`,
     };
   }
 
   // P2: Bilateral mutual visa-free
   if (country.visaFree.eligible && country.visaFree.type === "bilateral") {
+    const stay = country.visaFree.maxStay ?? 30;
     return {
       priority: 2,
       method: "Mutual visa-free entry",
-      description: `Use ${country.visaFree.maxStay}-day mutual visa-free entry. No visa application needed.`,
+      description: `Use ${stay}-day mutual visa-free entry. No visa application needed.`,
     };
   }
 
@@ -80,11 +82,11 @@ export function generateDashboard(country: CountryVisaData): VisaDashboard {
 
   switch (difficulty) {
     case "easy":
-      verdict = `\u2705 Yes, visa-free (${country.visaFree.maxStay} days)`;
+      verdict = `\u2705 Yes, visa-free (${country.visaFree.maxStay ?? "?"} days)`;
       badge = "Easy";
       break;
     case "medium":
-      verdict = `\u26A0\uFE0F Transit visa-free only (${country.transitVisaFree.maxStay}h)`;
+      verdict = `\u26A0\uFE0F Transit visa-free only (${country.transitVisaFree.maxStay ?? "?"}h)`;
       badge = "Transit only";
       break;
     case "hard":
@@ -132,7 +134,6 @@ export function generateDashboard(country: CountryVisaData): VisaDashboard {
     verdict,
     badge,
     difficulty,
-    methodLabel: bestMethod.method,
     methodDescription: bestMethod.description,
     supportingDetail,
     passportValidity,

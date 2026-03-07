@@ -11,15 +11,9 @@ import { ReadinessCard } from "@/components/ReadinessCard";
 export function HomePage() {
 	const [selectedCountryCode, setSelectedCountryCode] = useState("us");
 
-	const countryData = countries[selectedCountryCode];
+	const countryData = countries[selectedCountryCode] ?? countries["us"];
 	const dashboard = generateDashboard(countryData);
 	const readiness = getReadiness(selectedCountryCode);
-
-	// Map countryList codes to lowercase to match countries record keys
-	const countryOptions = countryList.map((c) => ({
-		...c,
-		code: c.code.toLowerCase(),
-	}));
 
 	return (
 		<main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-12">
@@ -31,7 +25,7 @@ export function HomePage() {
 			{/* Block 2: Country Detector */}
 			<div className="mt-4 sm:mt-6">
 				<CountryDetector
-					countries={countryOptions}
+					countries={countryList}
 					selectedCode={selectedCountryCode}
 					onSelect={setSelectedCountryCode}
 				/>
@@ -43,11 +37,9 @@ export function HomePage() {
 					verdict={dashboard.verdict}
 					badge={dashboard.badge}
 					difficulty={dashboard.difficulty}
-					methodLabel="Best entry method"
 					methodDescription={dashboard.methodDescription}
 					supportingDetail={dashboard.supportingDetail}
 					ctaText="View full guide →"
-					ctaHref={`/visa/${selectedCountryCode}`}
 				/>
 			</div>
 
@@ -58,14 +50,12 @@ export function HomePage() {
 					status={readiness.payment.status}
 					conclusion={readiness.payment.conclusion}
 					ctaText="Learn more →"
-					ctaHref="/payment"
 				/>
 				<ReadinessCard
 					title="Internet"
 					status={readiness.internet.status}
 					conclusion={readiness.internet.conclusion}
 					ctaText="Learn more →"
-					ctaHref="/internet"
 				/>
 			</div>
 		</main>

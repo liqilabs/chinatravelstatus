@@ -5,7 +5,7 @@ interface ReadinessCardProps {
 	status: "ready" | "caution" | "unavailable";
 	conclusion: string;
 	ctaText: string;
-	ctaHref: string;
+	ctaHref?: string;
 }
 
 const statusDotColor = {
@@ -39,12 +39,18 @@ export function ReadinessCard({
 			</p>
 
 			{/* Row 3: CTA */}
-			<Link
-				href={ctaHref}
-				className="mt-3 inline-block text-[13px] text-primary-600 hover:underline sm:text-sm"
-			>
-				{ctaText}
-			</Link>
+			{ctaHref ? (
+				<Link
+					href={ctaHref}
+					className="mt-3 inline-block text-[13px] text-primary-600 hover:underline sm:text-sm"
+				>
+					{ctaText}
+				</Link>
+			) : (
+				<span className="mt-3 inline-block text-[13px] text-primary-600 sm:text-sm opacity-50 cursor-default">
+					{ctaText}
+				</span>
+			)}
 		</div>
 	);
 }
