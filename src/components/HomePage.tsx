@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { countries, countryList, normalizeCountryCode } from "@/data/countries";
 import { generateDashboard } from "@/data/rules";
 import { getReadiness } from "@/data/readiness";
@@ -8,15 +8,32 @@ import { CountryDetector } from "@/components/CountryDetector";
 import { VisaSummaryCard } from "@/components/VisaSummaryCard";
 import { ReadinessCard } from "@/components/ReadinessCard";
 
-export function HomePage() {
-	const [selectedCountryCode, setSelectedCountryCode] = useState("us");
+const STORAGE_KEY = "cts-country";
 
-	const countryData = countries[selectedCountryCode] ?? countries["us"];
+export function HomePage({ detectedCountry }: { detectedCountry: string | null }) {
+	// detectedCountry is already validated as a supported country (or null)
+	const [selectedCountryCode, setSelectedCountryCode] = useState(
+		detectedCountry ?? "us"
+	);
+
+	// On mount, check localStorage (higher priority than geo)
+	useEffect(() => {
+		const stored = localStorage.getItem(STORAGE_KEY);
+		if (stored && countries[stored]) {
+			setSelectedCountryCode(stored);
+		}
+	}, []);
+
+	// Resolve to a guaranteed-supported country for all rendering
+	const resolvedCode = countries[selectedCountryCode] ? selectedCountryCode : "us";
+	const countryData = countries[resolvedCode];
 	const dashboard = generateDashboard(countryData);
-	const readiness = getReadiness(selectedCountryCode);
+	const readiness = getReadiness(resolvedCode);
 
 	const handleCountrySelect = (code: string) => {
-		setSelectedCountryCode(normalizeCountryCode(code));
+		const normalized = normalizeCountryCode(code);
+		setSelectedCountryCode(normalized);
+		localStorage.setItem(STORAGE_KEY, normalized);
 	};
 
 	return (
@@ -30,7 +47,7 @@ export function HomePage() {
 			<div className="mt-4 sm:mt-6">
 				<CountryDetector
 					countries={countryList}
-					selectedCode={selectedCountryCode.toUpperCase()}
+					selectedCode={resolvedCode.toUpperCase()}
 					onSelect={handleCountrySelect}
 				/>
 			</div>
@@ -44,7 +61,7 @@ export function HomePage() {
 					methodDescription={dashboard.methodDescription}
 					supportingDetail={dashboard.supportingDetail}
 					ctaText="View full guide →"
-					ctaHref={`/visa/${selectedCountryCode}`}
+					ctaHref={`/visa/${resolvedCode}`}
 				/>
 			</div>
 

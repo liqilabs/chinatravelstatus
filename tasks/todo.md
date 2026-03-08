@@ -67,9 +67,9 @@
 
 ### 审查遗留项（Non-blocking，后续处理）
 
-- [ ] Country search 扩展支持 emoji + code 搜索
-- [ ] country code 规范化注释（小写 vs ISO alpha-2 大写）
-- [ ] sample-country validation 自动化测试
+- [x] Country search 扩展支持 emoji + code 搜索（Phase 1 已实现 CountryDetector.tsx:32-38）
+- [x] country code 规范化注释（小写 vs ISO alpha-2 大写）
+- [x] sample-country validation 自动化测试（31 国 generateDashboard + generateVisaDetail 回归测试）
 
 ---
 
@@ -165,12 +165,12 @@
 
 ## 验证汇总
 
-- ✅ `npm run test` — 28 tests pass (0 fail)
-- ✅ `npm run build` — 40 static pages generated
+- ✅ `npm run test` — 30 tests pass (0 fail)
+- ✅ `npm run build` — 40 pages generated (首页为动态路由 ƒ，其余 39 页静态)
 - ✅ `npm run lint` — 0 errors
-- ✅ 路由: /, /payment, /internet, /flights, /hotels, /sitemap.xml, /robots.txt, /visa/[31国]
+- ✅ 路由: / (dynamic), /payment, /internet, /flights, /hotels, /sitemap.xml, /robots.txt, /visa/[31国]
 
 ## 已知 Spec Gap（未阻断 Phase 2 交付，但未满足 PRD）
 
-- [ ] **Country Detector geo 检测**：PRD.md:68 要求 header-based geo detection + localStorage persistence，当前实现为硬编码 `useState("us")`。需在后续 Phase 明确实现或修改 PRD scope。
-- [ ] **Source URL 精确度**：部分国家的 source 指向 embassy/ministry landing page 而非具体 visa-policy 页面，可追溯性偏弱。
+- [x] **Country Detector geo 检测**：已实现 CF-IPCountry header 检测 + localStorage 持久化，优先级 localStorage > geo > fallback "us"。未支持国家不会进入首页状态。
+- [x] **Source URL 精确度**：14 国 source URL 已替换为具体 travel-advice / entry-requirements 页面，高优先国家已精确化。部分国家仍保留 embassy landing page（无更好的官方替代页面）。
