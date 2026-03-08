@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Requirements"
+  short_description: "Review PRD and docs for scope, clarity, and consistency"
+  default_prompt: "Use $review-requirements to audit the ChinaTravelStatus docs for consistency, clarity, and MVP discipline."

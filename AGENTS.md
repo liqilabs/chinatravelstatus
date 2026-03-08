@@ -1,0 +1,99 @@
+# ChinaTravelStatus Agent Guide
+
+## Project Identity
+
+ChinaTravelStatus is a structured travel information dashboard for foreigners visiting China.
+
+It is not:
+- a travel blog
+- a generic CMS site
+- a booking engine
+- a heavy SaaS dashboard
+- a government bulletin site
+
+The product should help users answer:
+- Can I enter China?
+- How should I enter?
+- Can I pay?
+- Can I stay connected?
+- How do I book flights and hotels?
+- How do I move around?
+
+## Product Priorities
+
+Optimize for:
+- clarity
+- trust
+- speed
+- mobile-first presentation
+- structured cards
+- decision support instead of long-form reading
+
+Implementation style should stay:
+- MVP-first
+- explicit over clever
+- data-first and rules-driven
+- simple over extensible
+- non-speculative
+
+## Source Of Truth Docs
+
+Use these docs as the primary project references:
+
+- `docs/PRD.md`
+- `docs/wireframe-homepage.md`
+- `docs/ui-design-system.md`
+- `docs/visa-schema.md`
+- `tasks/todo.md` when current implementation phase matters
+
+Interpret them like this:
+
+- `docs/PRD.md`: product scope, feature behavior, routes, MVP phases
+- `docs/wireframe-homepage.md`: homepage first-screen structure and layout rules
+- `docs/ui-design-system.md`: visual direction, card rules, typography, color system
+- `docs/visa-schema.md`: visa data shape, decision rules, validation expectations
+
+## Frozen Product Constraints
+
+Unless the docs themselves change, preserve these constraints:
+
+- The product is a structured dashboard, not a blog or generic comparison site.
+- Visa and entry status are the highest-priority logic and rendering area.
+- Homepage first-screen structure is:
+  headline, country detector, visa summary card, payment card, internet card.
+- Quick Verdict and Best Entry Method stay together inside the visa summary card.
+- First-screen cards should only surface verdicts and key conditions, not long guides or detailed reference content.
+- UI direction stays calm, trustworthy, minimal, and mobile-first.
+- Deployment direction stays Next.js + OpenNext + Cloudflare unless there is a concrete technical reason to change it.
+
+## Current Codebase Conventions
+
+Preserve these codebase conventions unless the docs change:
+
+- visa summary is the primary card
+- homepage first-screen constraints remain governed by the wireframe and design system, even as below-the-fold and detail-page scope expands
+- canonical country data `code` is uppercase ISO alpha-2
+- internal record keys may remain lowercase
+- `normalizeCountryCode()` is the lookup normalization boundary helper
+- visa sample validation tests protect against schema and rules drift
+
+## Data And Logic Boundaries
+
+Keep these boundaries clear:
+
+- facts and derived logic should stay separate
+- visa source data should not store derived recommendations as raw facts
+- best entry method should remain deterministic
+- entry difficulty should remain deterministic
+- source attribution should stay traceable
+- copy should follow the rules output instead of hiding business logic in UI text
+
+## Working Expectations
+
+When changing the project:
+
+- read the relevant docs before editing
+- prefer small, local, explicit changes
+- avoid speculative abstractions and future-proofing
+- preserve unrelated user changes
+- do not silently change product behavior that is frozen in the docs

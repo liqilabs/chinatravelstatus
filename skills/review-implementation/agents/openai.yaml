@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Implementation"
+  short_description: "Strict review for ChinaTravelStatus code changes"
+  default_prompt: "Use $review-implementation to audit the latest diff against the ChinaTravelStatus review contract."
