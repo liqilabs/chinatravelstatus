@@ -1,0 +1,44 @@
+export function EntryPortsSection({
+	entryPorts,
+}: {
+	entryPorts: {
+		available: boolean;
+		ports: string[];
+		regionCount: number | null;
+		restriction: string | null;
+	};
+}) {
+	if (!entryPorts.available) return null;
+
+	return (
+		<section>
+			<h2 className="text-xl font-semibold text-text-primary sm:text-2xl">
+				Entry Ports
+			</h2>
+
+			{entryPorts.regionCount && (
+				<p className="mt-2 text-sm text-text-secondary">
+					Available across {entryPorts.regionCount} regions in China
+				</p>
+			)}
+
+			<div className="mt-4 flex flex-wrap gap-2">
+				{entryPorts.ports.map((port) => (
+					<span
+						key={port}
+						className="rounded-full border border-border bg-bg-card px-3 py-1 text-sm text-text-primary"
+					>
+						{port}
+					</span>
+				))}
+			</div>
+
+			{entryPorts.restriction && (
+				<p className="mt-3 flex gap-2 text-sm text-status-amber">
+					<span className="shrink-0">!</span>
+					{entryPorts.restriction}
+				</p>
+			)}
+		</section>
+	);
+}

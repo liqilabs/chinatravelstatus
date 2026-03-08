@@ -88,3 +88,89 @@
 
 - `30ef3d4` feat(homepage): implement phase-1 dashboard shell and country switching
 - `e565a7d` fix(visa): correct sample data, align types with frozen schema, disable broken CTAs
+
+---
+
+# Phase 2 实现计划：MVP 完整闭环 ✅ COMPLETED
+
+> 目标：把 demo 变成"能上线拿流量的产品"
+> 完成时间：2026-03-07
+
+---
+
+## Step 1: Visa Detail Page（3国跑通）✅
+
+- [x] `src/data/types.ts` — +VisaDetailData, +VisaOptionRow 类型
+- [x] `src/data/rules.ts` — +generateVisaDetail() 函数 + generateFaq() helper
+- [x] `src/app/visa/[country]/page.tsx` — Server component, generateStaticParams, generateMetadata
+- [x] `src/components/DetailPageLayout.tsx` — 共用 detail page 容器
+- [x] 8 个 visa section 组件:
+  - EntrySection, BestMethodSection, AllOptionsTable, RequirementsSection
+  - EntryPortsSection, ApplicationGuideSection, FaqSection, SourceAttribution
+- [x] 条件渲染正确: US 显示 EntryPorts 不显示 ApplicationGuide; NG 相反
+- [x] 测试: 7 个新测试覆盖 generateVisaDetail
+- [x] 验证: build 输出 /visa/us, /visa/mx, /visa/ng
+
+## Step 2: 扩展到 8 个高流量国家 ✅
+
+- [x] 新增 5 国: GB, JP, SG (bilateral), TH (bilateral, no transit), AU
+- [x] readiness.ts 新增对应条目
+- [x] 测试: SG=P2, TH=P2+no transit, bilateral Permanent
+- [x] 验证: build 输出 8 个 /visa/[country] 页面
+
+## Step 3: Payment + Internet Detail Pages ✅
+
+- [x] 4 个共用内容组件: SectionCard, StepList, StatusGrid, ComparisonTable
+- [x] `src/data/payment-content.ts` — Alipay, WeChat Pay, cash, card acceptance, tips, FAQ
+- [x] `src/data/internet-content.ts` — blocked services, eSIM, apps, offline prep, FAQ
+- [x] `src/app/payment/page.tsx` — 6 section 完整内容页
+- [x] `src/app/internet/page.tsx` — 5 section 完整内容页
+- [x] 验证: build 输出 /payment, /internet
+
+## Step 4: Flights + Hotels Panels + Detail Pages ✅
+
+- [x] 首页 Block 5: Flights (ready) + Hotels (caution) 卡片
+- [x] `src/data/flights-content.ts` — 平台, 订票 tips, 机场, FAQ
+- [x] `src/data/hotels-content.ts` — 外宾警告, 平台, 酒店类型, 入住指南, FAQ
+- [x] `src/app/flights/page.tsx` + `src/app/hotels/page.tsx`
+- [x] 验证: build 输出 /flights, /hotels
+
+## Step 5: 扩展到 Top 30 国家 ✅
+
+- [x] 新增 22 国 + AT = 23 国 (总计 31 国)
+- [x] 使用 makeUnilateralP1 helper 减少 boilerplate
+- [x] 分类: 18 unilateral P1, 3 bilateral P2, 3 medium (transit only), 4 hard (visa required)
+- [x] 每国有 sources[].url + lastVerified
+- [x] readiness.ts 新增所有条目 (RU/ID/PH/IN/NG/ZA 标记 caution)
+- [x] 验证: build 输出 31 个 /visa/[country] 页面
+
+## Step 6: SEO 基础设施 ✅
+
+- [x] `src/app/sitemap.ts` — 自动生成, 含首页 + 4 detail pages + 31 国家页
+- [x] `src/app/robots.ts` — 允许全站抓取
+- [x] `src/lib/jsonld.ts` — faqPageJsonLd() 工具函数
+- [x] JSON-LD 注入: visa detail, payment, internet, flights, hotels
+- [x] Per-page metadata: 所有页面导出正确的 title/description
+- [x] 验证: /sitemap.xml 和 /robots.txt 正确生成
+
+## Step 7: 恢复所有 CTA ✅
+
+- [x] VisaSummaryCard CTA → `/visa/${selectedCountryCode}` (动态)
+- [x] Payment card CTA → `/payment`
+- [x] Internet card CTA → `/internet`
+- [x] Flights card CTA → `/flights` (Step 4 已接)
+- [x] Hotels card CTA → `/hotels` (Step 4 已接)
+- [x] Visa detail pages 底部交叉链接: payment, internet, flights, hotels
+- [x] 验证: 所有 CTA 可点击, 无 404
+
+## 验证汇总
+
+- ✅ `npm run test` — 28 tests pass (0 fail)
+- ✅ `npm run build` — 40 static pages generated
+- ✅ `npm run lint` — 0 errors
+- ✅ 路由: /, /payment, /internet, /flights, /hotels, /sitemap.xml, /robots.txt, /visa/[31国]
+
+## 已知 Spec Gap（未阻断 Phase 2 交付，但未满足 PRD）
+
+- [ ] **Country Detector geo 检测**：PRD.md:68 要求 header-based geo detection + localStorage persistence，当前实现为硬编码 `useState("us")`。需在后续 Phase 明确实现或修改 PRD scope。
+- [ ] **Source URL 精确度**：部分国家的 source 指向 embassy/ministry landing page 而非具体 visa-policy 页面，可追溯性偏弱。
