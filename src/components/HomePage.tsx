@@ -44,6 +44,7 @@ export function HomePage() {
 					methodDescription={dashboard.methodDescription}
 					supportingDetail={dashboard.supportingDetail}
 					ctaText="View full guide →"
+					ctaHref={`/visa/${selectedCountryCode}`}
 				/>
 			</div>
 
@@ -54,12 +55,32 @@ export function HomePage() {
 					status={readiness.payment.status}
 					conclusion={readiness.payment.conclusion}
 					ctaText="Learn more →"
+					ctaHref="/payment"
 				/>
 				<ReadinessCard
 					title="Internet"
 					status={readiness.internet.status}
 					conclusion={readiness.internet.conclusion}
 					ctaText="Learn more →"
+					ctaHref="/internet"
+				/>
+			</div>
+
+			{/* Block 5: Platform Navigation Cards */}
+			<div className="mt-4 sm:mt-6 grid grid-cols-1 min-[320px]:grid-cols-2 gap-4">
+				<ReadinessCard
+					title="Flights"
+					status="ready"
+					conclusion="Compare on Google Flights, Skyscanner, Trip.com"
+					ctaText="Learn more →"
+					ctaHref="/flights"
+				/>
+				<ReadinessCard
+					title="Hotels"
+					status="caution"
+					conclusion="Not all hotels accept foreign guests"
+					ctaText="Learn more →"
+					ctaHref="/hotels"
 				/>
 			</div>
 		</main>

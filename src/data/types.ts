@@ -80,3 +80,46 @@ export interface VisaDashboard {
   supportingDetail: string;
   passportValidity: number;
 }
+
+// ── Detail Page Types ──
+
+export interface VisaOptionRow {
+  method: string;
+  eligible: boolean;
+  maxStay: string;
+  conditions: string;
+  recommendation: boolean;
+}
+
+export interface VisaDetailData {
+  dashboard: VisaDashboard;
+  countryName: string;
+  countryEmoji: string;
+  countryCode: string;
+  bestMethod: EntryMethod & {
+    details: string[];
+    restrictions: string[];
+  };
+  allOptions: VisaOptionRow[];
+  requirements: {
+    passport: string;
+    documents: string[];
+    other: string[];
+  };
+  entryPorts: {
+    available: boolean;
+    ports: string[];
+    regionCount: number | null;
+    restriction: string | null;
+  };
+  applicationGuide: {
+    needed: boolean;
+    steps: string[];
+    processingDays: [number, number] | null;
+    fees: string | null;
+    embassyNote: string | null;
+  };
+  faq: { question: string; answer: string }[];
+  sources: { authority: string; url?: string }[];
+  lastVerified: string;
+}

@@ -1,0 +1,53 @@
+export const hotelsContent = {
+	foreignGuestWarning:
+		"Not all hotels in China are licensed to accept foreign guests. Budget hostels and small guesthouses may refuse foreign passport holders. Always confirm before booking.",
+	platforms: [
+		{
+			name: "Trip.com / Ctrip",
+			url: "https://www.trip.com",
+			description: "Best overall for China hotels. Clearly marks foreign-guest-friendly properties. Book with international card.",
+		},
+		{
+			name: "Booking.com",
+			url: "https://www.booking.com",
+			description: "Good selection in major cities. Properties listed here generally accept foreigners. Free cancellation options available.",
+		},
+		{
+			name: "Agoda",
+			url: "https://www.agoda.com",
+			description: "Strong in Asia-Pacific. Competitive prices for mid-range hotels. Accepts international cards.",
+		},
+	],
+	checkInGuide: [
+		"Bring your passport — it's required for hotel check-in (Chinese law requires registration)",
+		"Hotels will photocopy your passport and register you with local police (normal procedure)",
+		"Check-in time is typically 2:00 PM, check-out by 12:00 PM",
+		"Most international-standard hotels have English-speaking staff",
+		"A refundable deposit may be required (cash or card hold)",
+	],
+	hotelTypes: [
+		{ type: "International chains", foreignFriendly: "Always", priceRange: "$$–$$$", notes: "Hilton, Marriott, IHG — reliable for foreigners" },
+		{ type: "Chinese chain hotels", foreignFriendly: "Usually", priceRange: "$–$$", notes: "Hanting, Home Inn, JI Hotel — verify before booking" },
+		{ type: "Boutique hotels", foreignFriendly: "Usually", priceRange: "$$–$$$", notes: "Check reviews from foreign travelers" },
+		{ type: "Budget hostels", foreignFriendly: "Sometimes", priceRange: "$", notes: "Must verify foreign guest license" },
+		{ type: "Airbnb / Short rentals", foreignFriendly: "Varies", priceRange: "$–$$", notes: "Host must register you — many don't" },
+	],
+	faq: [
+		{
+			question: "Why can't I stay at any hotel in China?",
+			answer: "Chinese law requires hotels to have a specific license to accommodate foreign guests. Budget and rural properties often lack this license. Book through Trip.com or Booking.com to filter for foreign-guest-friendly hotels.",
+		},
+		{
+			question: "Do I need to register with police?",
+			answer: "Yes, but hotels do this automatically at check-in. If you stay with friends or in a private residence, your host must register you at the local police station within 24 hours.",
+		},
+		{
+			question: "Can I use Airbnb in China?",
+			answer: "Airbnb exited China in 2022. Local alternatives exist, but hosts must register foreign guests with police. Many hosts won't do this. Hotels are recommended for most tourists.",
+		},
+		{
+			question: "How much do hotels cost in China?",
+			answer: "Budget hotels start around $20–30/night, mid-range $50–100/night, and international chains $100–200+/night. Prices are lower outside tier-1 cities (Beijing, Shanghai, Guangzhou, Shenzhen).",
+		},
+	],
+};
