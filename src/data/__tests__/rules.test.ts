@@ -240,3 +240,26 @@ describe("visa detail factual accuracy", () => {
 		);
 	});
 });
+
+// ── All countries validation (regression guard) ──
+
+describe("all countries validation", () => {
+	test("generateDashboard succeeds for every country", () => {
+		for (const [code, country] of Object.entries(countries)) {
+			const dashboard = generateDashboard(country);
+			assert.ok(dashboard.verdict, `${code}: missing verdict`);
+			assert.ok(dashboard.badge, `${code}: missing badge`);
+			assert.ok(["easy", "medium", "hard"].includes(dashboard.difficulty), `${code}: invalid difficulty`);
+			assert.ok(dashboard.methodDescription, `${code}: missing methodDescription`);
+		}
+	});
+
+	test("generateVisaDetail succeeds for every country", () => {
+		for (const [code, country] of Object.entries(countries)) {
+			const detail = generateVisaDetail(country);
+			assert.ok(detail.faq.length > 0, `${code}: no FAQ generated`);
+			assert.ok(detail.allOptions.length >= 2, `${code}: too few options`);
+			assert.ok(detail.sources.length > 0, `${code}: no sources`);
+		}
+	});
+});

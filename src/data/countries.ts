@@ -460,12 +460,12 @@ const kr = makeUnilateralP1("KR", "South Korea", "\u{1F1F0}\u{1F1F7}", {
 
 const de = makeUnilateralP1("DE", "Germany", "\u{1F1E9}\u{1F1EA}", {
   authority: "German Federal Foreign Office",
-  url: "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/china-node/china/228916",
+  url: "https://www.auswaertiges-amt.de/de/reiseundsicherheit/chinasicherheit/200466",
 });
 
 const fr = makeUnilateralP1("FR", "France", "\u{1F1EB}\u{1F1F7}", {
   authority: "France Diplomatie",
-  url: "https://www.diplomatie.gouv.fr/en/country-files/china/",
+  url: "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/",
 });
 
 const ca = makeUnilateralP1("CA", "Canada", "\u{1F1E8}\u{1F1E6}", {
@@ -475,52 +475,52 @@ const ca = makeUnilateralP1("CA", "Canada", "\u{1F1E8}\u{1F1E6}", {
 
 const it = makeUnilateralP1("IT", "Italy", "\u{1F1EE}\u{1F1F9}", {
   authority: "Farnesina - Italian Ministry of Foreign Affairs",
-  url: "https://www.viaggiaresicuri.it/country/CHN",
+  url: "https://www.viaggiaresicuri.it/find-country/country/CHN",
 });
 
 const es = makeUnilateralP1("ES", "Spain", "\u{1F1EA}\u{1F1F8}", {
   authority: "Spanish Ministry of Foreign Affairs",
-  url: "https://www.exteriores.gob.es/Embajadas/pekin/en/Paginas/index.aspx",
+  url: "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=china",
 });
 
 const nl = makeUnilateralP1("NL", "Netherlands", "\u{1F1F3}\u{1F1F1}", {
   authority: "Netherlands Ministry of Foreign Affairs",
-  url: "https://www.netherlandsandyou.nl/your-country-and-the-netherlands/china",
+  url: "https://www.nederlandwereldwijd.nl/reisadvies/china",
 });
 
 const ch = makeUnilateralP1("CH", "Switzerland", "\u{1F1E8}\u{1F1ED}", {
   authority: "Swiss Federal Department of Foreign Affairs",
-  url: "https://www.eda.admin.ch/eda/en/fdfa/representations-and-travel-advice/china.html",
+  url: "https://www.eda.admin.ch/en/travel-advice-for-china",
 });
 
 const se = makeUnilateralP1("SE", "Sweden", "\u{1F1F8}\u{1F1EA}", {
   authority: "Swedish Ministry of Foreign Affairs",
-  url: "https://www.swedenabroad.se/en/embassies/china-beijing/",
+  url: "https://www.swedenabroad.se/sv/om-utlandet-f%C3%B6r-svenska-medborgare/kina/reseinformation/",
 });
 
 const nz = makeUnilateralP1("NZ", "New Zealand", "\u{1F1F3}\u{1F1FF}", {
   authority: "New Zealand Government SafeTravel",
-  url: "https://www.safetravel.govt.nz/china",
+  url: "https://www.safetravel.govt.nz/destinations/china",
 });
 
 const br = makeUnilateralP1("BR", "Brazil", "\u{1F1E7}\u{1F1F7}", {
   authority: "Brazilian Ministry of Foreign Affairs",
-  url: "https://www.gov.br/mre/pt-br/assuntos/representacoes/representacoes-do-brasil-no-exterior",
+  url: "https://www.portalconsular.itamaraty.gov.br/guias-de-paises/china",
 });
 
 const ae = makeUnilateralP1("AE", "United Arab Emirates", "\u{1F1E6}\u{1F1EA}", {
   authority: "UAE Ministry of Foreign Affairs",
-  url: "https://www.mofaic.gov.ae/en/the-ministry/uae-embassies/china",
+  url: "https://www.mofaic.gov.ae/en/Missions/Beijing/UAE-Relationships/Visit--Country",
 });
 
 const sa = makeUnilateralP1("SA", "Saudi Arabia", "\u{1F1F8}\u{1F1E6}", {
   authority: "Saudi Ministry of Foreign Affairs",
-  url: "https://www.mofa.gov.sa/en/KingdomForeignPolicy/Pages/default.aspx",
+  url: "https://embassies.mofa.gov.sa/sites/China/EN/AboutHostingCountry/RulesAndRegulations/Pages/default.aspx",
 });
 
 const tr = makeUnilateralP1("TR", "Turkey", "\u{1F1F9}\u{1F1F7}", {
   authority: "Turkish Ministry of Foreign Affairs",
-  url: "https://www.mfa.gov.tr/sub.en.mfay_82e3b8e2-fd4e-4ae5-94b1-6a44e80d1a6b.html",
+  url: "https://www.mfa.gov.tr/cin-halk-cumhuriyeti-seyahat-edecek-turk-vatandaslarinin-dikkatine.tr.mfa",
 });
 
 const pl = makeUnilateralP1("PL", "Poland", "\u{1F1F5}\u{1F1F1}", {
@@ -530,12 +530,12 @@ const pl = makeUnilateralP1("PL", "Poland", "\u{1F1F5}\u{1F1F1}", {
 
 const ie = makeUnilateralP1("IE", "Ireland", "\u{1F1EE}\u{1F1EA}", {
   authority: "Department of Foreign Affairs Ireland",
-  url: "https://www.ireland.ie/en/china/beijing/",
+  url: "https://www.dfa.ie/irish-embassy/china/our-services/travel-advice-china/",
 });
 
 const at = makeUnilateralP1("AT", "Austria", "\u{1F1E6}\u{1F1F9}", {
   authority: "Austrian Federal Ministry for European and International Affairs",
-  url: "https://www.bmeia.gv.at/en/travel-stay/travel-advice/country/china",
+  url: "https://www.bmeia.gv.at/reise-services/reiseinformation/land/china/",
 });
 
 // Russia: temporary unilateral visa-free (Sept 2025 – Sept 2026)
@@ -855,7 +855,11 @@ export const countryList: { code: string; name: string; emoji: string }[] = [
   { code: "ZA", name: za.name, emoji: za.emoji },
 ];
 
-/** Convert any country code format to the lowercase key used for record lookup */
+/**
+ * Canonical format: UPPERCASE ISO alpha-2 (e.g. "US", "MX") — used in countryList, CountryVisaData.code.
+ * Lookup key: lowercase (e.g. "us", "mx") — used as keys in the `countries` record.
+ * This function converts any format to the lowercase lookup key.
+ */
 export function normalizeCountryCode(code: string): string {
   return code.toLowerCase();
 }
