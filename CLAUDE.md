@@ -24,7 +24,7 @@
 src/
 ├── app/
 │   ├── page.tsx                    # 首页（动态路由，读 CF-IPCountry header）
-│   ├── visa/[country]/page.tsx     # 签证 detail page（静态生成 31 国）
+│   ├── visa/[country]/page.tsx     # 签证 detail page（静态生成，支持多国）
 │   ├── payment/page.tsx            # 支付指南（静态）
 │   ├── internet/page.tsx           # 网络指南（静态）
 │   ├── flights/page.tsx            # 机票指南（静态）
@@ -41,7 +41,7 @@ src/
 │   └── content/                    # 4 个共用内容组件
 ├── data/
 │   ├── types.ts                    # 类型定义（CountryVisaData, VisaDetailData）
-│   ├── countries.ts                # 31 国数据（makeUnilateralP1 helper）
+│   ├── countries.ts                # 国家数据（makeUnilateralP1 helper）
 │   ├── rules.ts                    # 业务逻辑（generateDashboard, generateVisaDetail）
 │   ├── readiness.ts                # Payment/Internet 状态数据
 │   ├── payment-content.ts          # 支付页面内容
@@ -55,7 +55,7 @@ src/
 ### 数据层核心逻辑
 
 **签证入境方式优先级**（Priority 1-4）：
-1. **P1 Unilateral visa-free** — 单方面免签（如 US, GB, JP, AU 等 18 国）
+1. **P1 Unilateral visa-free** — 单方面免签（如 US, GB, JP, AU 等）
 2. **P2 Bilateral visa-free** — 双边互免（如 SG, TH, MY）
 3. **P3 Transit visa-free** — 240 小时过境免签（如 MX, ID, ZA）
 4. **P4 Regular visa** — 需要签证（如 NG, PH, IN）
@@ -103,14 +103,6 @@ src/
 - 服务端：`src/app/page.tsx` 读取 CF-IPCountry header
 - 客户端：`src/components/HomePage.tsx` 管理 localStorage + state
 - 关键变量：`detectedCountry` (server) → `selectedCountryCode` (client state) → `resolvedCode` (guaranteed valid)
-
-## 参考文档
-
-- **PRD**：`docs/PRD.md` — 产品需求和功能规格
-- **Visa Schema**：`docs/visa-schema.md` — 签证数据结构定义
-- **UI Design System**：`docs/ui-design-system.md` — 设计规范
-- **Wireframe**：`docs/wireframe-homepage.md` — 首页布局规范
-- **完成记录**：`tasks/todo.md` — Phase 1/2 实现清单
 
 ## 验证命令
 
