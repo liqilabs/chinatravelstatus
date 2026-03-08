@@ -1,10 +1,11 @@
-# ChinaTravelStatus Agent Guide
+# AGENTS.md
 
 ## Project Identity
 
 ChinaTravelStatus is a structured travel information dashboard for foreigners visiting China.
 
 It is not:
+
 - a travel blog
 - a generic CMS site
 - a booking engine
@@ -12,6 +13,7 @@ It is not:
 - a government bulletin site
 
 The product should help users answer:
+
 - Can I enter China?
 - How should I enter?
 - Can I pay?
@@ -22,6 +24,7 @@ The product should help users answer:
 ## Product Priorities
 
 Optimize for:
+
 - clarity
 - trust
 - speed
@@ -30,6 +33,7 @@ Optimize for:
 - decision support instead of long-form reading
 
 Implementation style should stay:
+
 - MVP-first
 - explicit over clever
 - data-first and rules-driven

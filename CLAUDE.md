@@ -1,4 +1,4 @@
-# ChinaTravelStatus — 项目上下文
+# CLAUDE.md
 
 > 为外国游客访华提供结构化旅行状态仪表板
 
@@ -55,17 +55,20 @@ src/
 ### 数据层核心逻辑
 
 **签证入境方式优先级**（Priority 1-4）：
+
 1. **P1 Unilateral visa-free** — 单方面免签（如 US, GB, JP, AU 等）
 2. **P2 Bilateral visa-free** — 双边互免（如 SG, TH, MY）
 3. **P3 Transit visa-free** — 240 小时过境免签（如 MX, ID, ZA）
 4. **P4 Regular visa** — 需要签证（如 NG, PH, IN）
 
 **Entry Difficulty**：
+
 - `easy` — visaFree.eligible = true
 - `medium` — transitVisaFree.eligible = true（但 visaFree = false）
 - `hard` — 两者都 false
 
 **Country Resolution**（首页状态解析）：
+
 1. localStorage 中的选择（最高优先级）
 2. CF-IPCountry header 检测（仅传 supported country）
 3. Fallback 到 "us"
@@ -73,12 +76,15 @@ src/
 ## 关键约束
 
 ### 强约束文档（默认冻结）
+
 以下文档默认视为 frozen / strong constraints，除非用户明确要求修订或 requirements review 认定需要调整：
+
 - `docs/ui-design-system.md` — 颜色、字体、间距规范
 - `docs/wireframe-homepage.md` — 首页布局规范
 - `docs/visa-schema.md` — 签证数据 schema
 
 ### 代码规范
+
 - **Country code**：canonical = 大写 ISO alpha-2（如 "US"），lookup key = 小写（如 "us"）
 - **Source attribution**：每国必须有 `sources[].url` + `lastVerified`
 - **测试要求**：新增国家必须通过 generateDashboard + generateVisaDetail 回归测试
@@ -87,12 +93,14 @@ src/
 ## 常见任务
 
 ### 新增国家
+
 1. 在 `src/data/countries.ts` 中添加数据（使用 `makeUnilateralP1` helper 或手动定义）
 2. 在 `src/data/readiness.ts` 中添加 payment/internet 状态
 3. 运行 `npm run test` 确保回归测试通过（自动覆盖所有国家）
 4. 运行 `npm run build` 验证静态页面生成
 
 ### 修改签证逻辑
+
 - 核心函数在 `src/data/rules.ts`：
   - `getEntryDifficulty()` — 判断 easy/medium/hard
   - `getBestEntryMethod()` — 返回 P1-P4 优先级
@@ -100,6 +108,7 @@ src/
   - `generateVisaDetail()` — 生成 detail page 完整数据
 
 ### 调试首页状态
+
 - 服务端：`src/app/page.tsx` 读取 CF-IPCountry header
 - 客户端：`src/components/HomePage.tsx` 管理 localStorage + state
 - 关键变量：`detectedCountry` (server) → `selectedCountryCode` (client state) → `resolvedCode` (guaranteed valid)
