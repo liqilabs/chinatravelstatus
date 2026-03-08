@@ -1,7 +1,7 @@
 # Frozen Decisions
 
 Use this reference as the current decision layer when auditing the docs.
-Keep this file aligned with `skills/review-implementation/references/frozen-decisions.md` when shared decisions change.
+Keep this file aligned with `.codex/skills/review-implementation/references/frozen-decisions.md` when shared decisions change.
 
 Only recommend changing these decisions when the docs prove they are contradictory, unimplementable, or harmful to the product direction.
 

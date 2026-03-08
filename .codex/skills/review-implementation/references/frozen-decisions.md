@@ -1,7 +1,7 @@
 # Frozen Decisions
 
 Use this reference for accepted implementation decisions that should not be casually reopened during code review.
-Keep this file aligned with `skills/review-requirements/references/frozen-decisions.md` when shared decisions change.
+Keep this file aligned with `.codex/skills/review-requirements/references/frozen-decisions.md` when shared decisions change.
 
 ## Current Decisions
 
