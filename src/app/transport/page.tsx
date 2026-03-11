@@ -47,11 +47,15 @@ export default function TransportPage() {
 			</SectionCard>
 
 			<SectionCard title="Metro in Major Cities">
+				<p className="mb-3 text-sm text-text-secondary">
+					Payment and ticket options vary by city. Check the local metro system
+					for the most current foreign-card, QR, or ticket-machine support.
+				</p>
 				<ComparisonTable
-					headers={["City", "Best option", "Notes"]}
+					headers={["City", "Common options", "Notes"]}
 					rows={transportContent.metroCities.map((city) => [
 						city.city,
-						city.bestOption,
+						city.commonOptions,
 						city.notes,
 					])}
 				/>
