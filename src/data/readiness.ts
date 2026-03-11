@@ -8,140 +8,142 @@ export interface CountryReadiness {
 	internet: ReadinessData;
 }
 
+const internetSetupRequired: ReadinessData = {
+	status: "caution",
+	conclusion: "Roaming eSIM works well, but set it up before arrival",
+};
+
 // key 是小写 country code
 const readinessData: Record<string, CountryReadiness> = {
 	us: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	mx: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ng: {
 		payment: { status: "caution", conclusion: "Card support may be limited — set up Alipay before arrival" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	gb: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	jp: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	sg: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	th: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	au: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	kr: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	de: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	fr: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ca: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	my: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	id: {
 		payment: { status: "caution", conclusion: "Card support may be limited — set up Alipay before arrival" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ph: {
 		payment: { status: "caution", conclusion: "Card support may be limited — set up Alipay before arrival" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	in: {
 		payment: { status: "caution", conclusion: "Card support may be limited — set up Alipay before arrival" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ru: {
 		payment: { status: "caution", conclusion: "International card support limited — bring cash and set up Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	it: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	es: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	nl: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ch: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	se: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	nz: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	br: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ae: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	sa: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	za: {
 		payment: { status: "caution", conclusion: "Card support may be limited — set up Alipay before arrival" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	tr: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	pl: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	ie: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 	at: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-		internet: { status: "ready", conclusion: "Roaming eSIM keeps your apps working" },
+		internet: internetSetupRequired,
 	},
 };
 
 const defaultReadiness: CountryReadiness = {
 	payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
-	internet: {
-		status: "ready",
-		conclusion: "Roaming eSIM keeps your apps working",
-	},
+	internet: internetSetupRequired,
 };
 
 /** 获取指定国家的 readiness 数据，找不到则返回默认 */
