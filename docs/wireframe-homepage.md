@@ -2,10 +2,10 @@
 
 > Detailed layout specification for the homepage first screen, based on the frozen skeleton and design system.
 
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 2026-03-11
 **Status:** Frozen
-**Dependencies:** `ui-design-system.md` v1.2 (Frozen)
+**Dependencies:** `ui-design-system.md` v1.3 (Frozen)
 
 ---
 
@@ -402,10 +402,11 @@ Before moving to implementation, verify:
 ### A.1 Header Principles
 
 - Header sits above the homepage first-screen and above detail-page content
-- Brand stays compact: product name + one short supporting line maximum
+- Brand stays compact: product name plus optional one-line supporting copy only when space allows
 - Header must feel lighter than the homepage H1
 - Navigation should prefer text links over large pills or button-like treatments
 - No detector state, no visa verdicts, no promotional subheadings
+- Primary links should reflect common traveler tasks first; `Updates` is a secondary/support destination
 
 ### A.2 Header Reference Layouts
 
@@ -413,24 +414,24 @@ Before moving to implementation, verify:
 Mobile
 ┌─────────────────────────────────┐
 │ China Travel Status             │
-│ Structured travel status ...    │
-│ Payment  Internet  Transport    │
-│ Updates  Flights  Hotels        │
+│ Payment Internet Transport ...  │  ← light horizontal nav row
 └─────────────────────────────────┘
 
 Desktop
 ┌─────────────────────────────────────────────────────┐
-│ China Travel Status          Payment  Internet      │
-│ Structured travel status ... Transport  Updates     │
-│                            Flights  Hotels          │
+│ China Travel Status        Payment ... Flights ...  │
 └─────────────────────────────────────────────────────┘
 ```
 
 Rules:
-- A second nav row is acceptable when needed
-- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
+- First shell iteration targets 5 primary links in the header
 - Keep the total shell width aligned to the same 768px centered content frame
 - Active state should rely on subtle text emphasis, underline, or border cue, not large filled controls
+- If supporting copy makes the header feel crowded, remove it before reducing navigation clarity
+- On mobile, prefer one intentional nav component over scattered wraps; a single horizontal task-nav row is acceptable and preferred when it reads more clearly
+- Keep the header composition balanced within the same content frame on both desktop and mobile; exact alignment may vary if the overall result is cleaner
+- Keep the mobile nav as a light text-link row; avoid capsule containers or button-bar treatments that feel detached from the content flow
+- Keep nav link type size and spacing visually balanced across breakpoints; prefer scrolling and spacing first, but allow modest adjustments when they improve the result
 
 ### A.3 Footer Reference Layouts
 
@@ -439,11 +440,13 @@ Rules:
 │ China Travel Status                                 │
 │ Short about line                                    │
 │                                                     │
-│ ABOUT                                               │
-│ About  Data sources  Contact                        │
+│ TRUST & SUPPORT                                     │
+│ About  Data sources  Contact  Updates archive       │
 │                                                     │
 │ Disclaimer: Travel rules and payment support can    │
 │ change. Check official sources before booking.      │
+│                                                     │
+│ © 2026 China Travel Status                          │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -451,7 +454,11 @@ Rules:
 - Footer content priority is trust first, navigation second
 - Footer may contain a few trust/support links, but should not mirror the full header nav
 - Disclaimer text is required in the first footer iteration
-- About / Data sources / Contact must each resolve to an actual destination or an explicit temporary trust destination allowed by the PRD
+- About / Data sources / Contact / Updates archive must each resolve to an actual destination or an explicit temporary trust destination allowed by the PRD
+- Footer should read as two levels: content block first, legal row second
+- The upper content block may rely on spacing and grid structure alone; avoid unnecessary card wrappers or heavy background treatment
+- Trust links may stack on desktop and wrap on mobile if that improves clarity
+- Keep copyright copy short; on narrow screens it may sit on its own line rather than forcing a single crowded row
 - Language selector remains future scope only
 
 ### A.4 Shell Checklist
@@ -460,7 +467,9 @@ Rules:
 - [ ] Header links remain readable on mobile without a hamburger menu
 - [ ] Active state is subtle and consistent
 - [ ] Footer includes About / Data sources / Contact
+- [ ] Footer includes Updates archive
 - [ ] Footer includes disclaimer text
+- [ ] Footer includes short copyright text that stays readable on mobile
 - [ ] Footer does not become a duplicate sitemap
 
 ---

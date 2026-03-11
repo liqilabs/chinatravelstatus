@@ -2,7 +2,7 @@
 
 > Iteration brief for the first documented header/footer pass.
 
-**Version:** 0.1
+**Version:** 0.2
 **Date:** 2026-03-11
 **Status:** Draft
 
@@ -61,16 +61,18 @@ This iteration exists to define the first acceptable product shell before more U
 ### Header
 
 - Brand: `China Travel Status`
-- Supporting line: one short descriptive sentence only
+- Supporting line: optional one short descriptive sentence only
 - Primary links:
   - Payment
   - Internet
   - Transport
-  - Updates
-- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
-- Secondary links if space or wrapping is needed:
   - Flights
   - Hotels
+- First shell iteration targets 5 primary links in the header
+- On mobile, prefer a single horizontal scroll row over loose multi-line wrapping
+- Keep brand and nav cleanly aligned within the content frame; exact alignment may vary by breakpoint if the result is more balanced
+- Keep the mobile task-nav light and text-led; avoid capsule bars or other self-contained control groups that visually detach from the page content
+- Keep nav link size readable across breakpoints; use spacing and overflow behavior first, and allow modest type adjustments when they clearly improve clarity and overall balance
 
 ### Footer
 
@@ -80,7 +82,10 @@ This iteration exists to define the first acceptable product shell before more U
   - About
   - Data sources
   - Contact
+  - Updates archive
+- Trust-group label may use `Trust & Support`
 - Disclaimer text
+- Short copyright line
 
 Preferred temporary destination order:
 1. dedicated placeholder page
@@ -106,6 +111,10 @@ Not allowed:
 - Prefer text emphasis and subtle border cues for active state
 - Do not use filled chip-style navigation as the default shell pattern
 - The shell must feel lighter than the page content it wraps
+- Remove supporting copy before compressing or demoting primary task links
+- Footer should have a clearer top content area and a separate lower legal row
+- Secondary nav should read as support navigation, not a second primary row
+- The footer top block should not rely on a card wrapper or tinted panel by default; spacing and alignment should carry the structure
 - Recommended short shell copy: `Structured, regularly maintained travel status for foreign visitors to China.`
 
 ---
