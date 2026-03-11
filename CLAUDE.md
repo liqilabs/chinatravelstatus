@@ -47,7 +47,7 @@ src/
 │   ├── sitemap.ts                  # 自动生成 sitemap
 │   └── robots.ts                   # robots.txt
 ├── components/
-│   ├── HomePage.tsx                # 首页主组件（localStorage > geo > "us"）
+│   ├── HomePage.tsx                # 首页主组件（localStorage > supported geo > neutral state）
 │   ├── CountryDetector.tsx         # 国家选择器（searchable combobox）
 │   ├── VisaSummaryCard.tsx         # 签证状态卡片
 │   ├── ReadinessCard.tsx           # Payment/Internet/Flights/Hotels 卡片
@@ -87,7 +87,7 @@ src/
 
 1. localStorage 中的选择（最高优先级）
 2. CF-IPCountry header 检测（仅传 supported country）
-3. Fallback 到 "us"
+3. 否则进入 neutral choose-country state
 
 ## 关键约束
 
@@ -145,7 +145,7 @@ npm run dev     # 本地开发服务器
 
 ## 已知限制
 
-- **国家覆盖**：当前支持部分国家，未支持国家会 fallback 到 "us"
+- **国家覆盖**：当前支持部分国家；未支持国家应进入 neutral choose-country / unsupported state，而不是借用其他国家结果
 - **Source URL**：部分国家仍使用 embassy landing page（无更好的官方替代）
 - **测试覆盖**：缺少 HomePage 组件级测试（localStorage/geo resolution 逻辑）
 

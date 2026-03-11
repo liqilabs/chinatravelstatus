@@ -390,7 +390,7 @@ Before moving to implementation, verify:
 - [ ] Readiness cards default to 2-column, gracefully stack to 1-column if needed
 - [ ] Country Detector combobox is searchable, not native select
 - [ ] No Layer 3 content (tables, steps, sources) appears in any first-screen card
-- [ ] All colors match design system v1.1 tokens
+- [ ] All colors match design system v1.3 tokens
 - [ ] All font sizes match the type scale
 - [ ] CTA links use text link style, not buttons
 
@@ -487,7 +487,7 @@ Section A: Visa Detail Preview
 
 Section B: Live Updates Feed (Phase 2)
   - Latest policy changes
-  - 3–5 recent items
+  - 3–5 recent items from the last 30 days
 
 Section C: Footer
   - About / Data Sources / Contact

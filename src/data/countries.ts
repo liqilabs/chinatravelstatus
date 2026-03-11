@@ -115,13 +115,11 @@ function makeTransitVisaFree(eligible: boolean): CountryVisaData["transitVisaFre
 }
 
 function makeRegularVisa(
-  recommendedType: CountryVisaData["regularVisa"]["recommendedType"],
   processingDays: [number, number] | null,
   availableTypes: CountryVisaData["regularVisa"]["availableTypes"],
 ): CountryVisaData["regularVisa"] {
   return {
     available: true,
-    recommendedType,
     processingDays,
     passportValidity: 6,
     availableTypes: [...availableTypes],
@@ -162,7 +160,7 @@ function makeUnilateralCountry({
       stayLimitNote: null,
     },
     transitVisaFree: makeTransitVisaFree(transitEligible),
-    regularVisa: makeRegularVisa(null, null, easyVisaTypes),
+    regularVisa: makeRegularVisa(null, easyVisaTypes),
     sources,
     lastVerified: LAST_VERIFIED,
     notes,
@@ -203,7 +201,7 @@ function makeBilateralCountry({
       stayLimitNote,
     },
     transitVisaFree: makeTransitVisaFree(transitEligible),
-    regularVisa: makeRegularVisa(null, null, easyVisaTypes),
+    regularVisa: makeRegularVisa(null, easyVisaTypes),
     sources,
     lastVerified: LAST_VERIFIED,
     notes,
@@ -236,7 +234,7 @@ function makeTransitOnlyCountry({
       stayLimitNote: null,
     },
     transitVisaFree: makeTransitVisaFree(true),
-    regularVisa: makeRegularVisa("L", null, standardVisaTypes),
+    regularVisa: makeRegularVisa(null, standardVisaTypes),
     sources: [sourceTransitPolicy, sourceTransitPorts, sourceRegularVisaGuide],
     lastVerified: LAST_VERIFIED,
     notes,
@@ -267,7 +265,7 @@ function makeVisaRequiredCountry({
       stayLimitNote: null,
     },
     transitVisaFree: makeTransitVisaFree(false),
-    regularVisa: makeRegularVisa("L", null, standardVisaTypes),
+    regularVisa: makeRegularVisa(null, standardVisaTypes),
     sources: [sourceUnilateral2025Faq, sourceMutualVisaExemption, sourceTransitPolicy, sourceRegularVisaGuide],
     lastVerified: LAST_VERIFIED,
     notes: null,

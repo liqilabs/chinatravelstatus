@@ -41,10 +41,11 @@ Homepage (Dashboard)
 │   ├── Header navigation
 │   └── Footer trust block
 ├── First screen
+│   ├── Headline
 │   ├── Country Detector (Hero)      ← IP-based personalization
-│   ├── Entry Status Panel
-│   ├── Payment Readiness Panel
-│   └── Internet Access Panel
+│   ├── Visa Summary Card
+│   ├── Payment Readiness Card
+│   └── Internet Access Card
 └── Below the fold
     ├── Flights Panel                ← NEW
     ├── Hotels Panel                 ← NEW
@@ -144,7 +145,7 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 
 #### Behavior
 
-1. On page load, detect user's country via deployment platform headers (Vercel `request.geo.country` or Cloudflare `CF-IPCountry`)
+1. On page load, detect user's country via the deployment platform's geo headers (for the current stack, `CF-IPCountry` on Cloudflare)
 2. Use the detected country to personalize the homepage panels
 3. Allow manual country selection via dropdown
 4. Persist user's country choice in localStorage for return visits
@@ -168,6 +169,7 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 - Country selection updates all panels on the page (visa, payment tips, etc.)
 - The selector control itself remains a single-row country picker; visa/payment summaries belong to the homepage cards, not inside the detector row
 - If geo detection is missing or unsupported, show a neutral "choose your country" state; do not default to another country
+- If a detected or manually selected country is not yet supported by the visa dataset, keep the detector usable and show an explicit neutral unsupported-country state rather than falling back to another country's result
 - MVP supports the top 30 countries first; expand toward all countries with China visa policies over time
 - For Southern Hemisphere countries (e.g., Australia, New Zealand, Brazil, South Africa), display a seasonal note: "Note: China's winter (Dec–Feb) is opposite to your summer"
 
@@ -188,6 +190,8 @@ China currently has 4 distinct entry pathways. The dashboard must clearly distin
 | **Bilateral mutual visa-free** | 30 days | ~30 countries | Permanent or long-term agreements |
 | **240-hour transit visa-free** | 10 days (240h) | 55 countries | Permanent policy, requires onward ticket to third country |
 | **Visa required** | Varies | All other countries | Must apply at Chinese embassy/consulate |
+
+The country examples below are illustrative product copy, not the canonical policy dataset. The authoritative per-country eligibility data lives in the structured visa records and decision rules.
 
 ##### Category 1: Unilateral 30-Day Visa-Free (Until 2026-12-31)
 
@@ -251,11 +255,6 @@ The panel leads with a **Quick Verdict** — a 2-second answer to the user's cor
 │  📅 Valid until: December 31, 2026                   │
 │  🪪 Passport validity: 6+ months required            │
 │                                                      │
-│  Also eligible for:                                  │
-│  ✅ 240-hour transit visa-free (at 65 ports)         │
-│                                                      │
-│  ⚠️ Policy updated: 2026-02-17                       │
-│  Source: Chinese Ministry of Foreign Affairs          │
 │  [View full details for your country →]              │
 │                                                      │
 └──────────────────────────────────────────────────────┘
@@ -277,10 +276,6 @@ The panel leads with a **Quick Verdict** — a 2-second answer to the user's cor
 │                                                      │
 │  📋 Policy: 240-hour transit visa-free               │
 │  🪪 Passport validity: 3+ months required            │
-│  📍 Available at 65 ports across 24 provinces        │
-│                                                      │
-│  ⚠️ Cannot be used for round-trip (A → China → A)    │
-│  Source: National Immigration Administration          │
 │  [View full entry guide →]                           │
 │                                                      │
 └──────────────────────────────────────────────────────┘
@@ -300,16 +295,6 @@ The panel leads with a **Quick Verdict** — a 2-second answer to the user's cor
 │  Apply for L visa (tourist) at Chinese embassy.      │
 │  Processing time: 4–7 business days.                 │
 │                                                      │
-│  📋 Required documents:                              │
-│  • Valid passport (6+ months)                        │
-│  • Completed visa application form                   │
-│  • Passport photo                                    │
-│  • Flight itinerary + hotel booking                  │
-│                                                      │
-│  Alternative:                                        │
-│  ❌ Not eligible for transit visa-free                │
-│                                                      │
-│  Source: Chinese Ministry of Foreign Affairs          │
 │  [View full visa application guide →]                │
 │                                                      │
 └──────────────────────────────────────────────────────┘
@@ -344,7 +329,7 @@ Rules:
 - Always recommend the highest-priority option available for the user's country
 - If Priority 1 and Priority 2 both apply, use Priority 1 (temporary policy is more relevant to display)
 - If only Priority 3 applies, clearly state the third-country requirement in the recommendation
-- If only Priority 4 applies, recommend L visa (tourist) as default, mention others in "All Visa Options" section
+- If only Priority 4 applies, recommend L visa (tourist) as the default because the homepage has no trip-purpose input; mention other types in "All Visa Options" / detail-page content
 - Never show multiple "Best" options — the recommendation must be singular and decisive
 
 #### Data Source Attribution
@@ -374,7 +359,7 @@ All visa data must include source attribution:
 
 #### Detail Page: `/visa/:country-slug`
 
-Each country gets a dedicated page with 6 fixed sections. Content adapts by visa category:
+Each country gets a dedicated page with 6 core content sections. FAQ and source/support blocks sit below these sections and are not counted as extra content sections. Content adapts by visa category:
 
 **Section 1: Entry Summary (Quick Verdict)**
 ```
@@ -634,7 +619,7 @@ Full guide covering:
 - Chronological feed of policy changes and travel-relevant updates
 - Each entry has: date, title, category tag, brief description
 - Categories: Visa, Payment, Internet, Transport
-- Show last 30 days on homepage, full archive on `/updates`
+- Show a compact homepage slice of 3–5 recent items drawn from the last 30 days, with the full archive on `/updates`
 
 #### Examples
 
@@ -746,7 +731,7 @@ Detail pages should contain:
 - Server-side rendering or static generation for all pages
 - Proper meta tags, Open Graph, and structured data (JSON-LD)
 - Sitemap and robots.txt
-- Multi-language ready (English first, expandable)
+- English-first for launch; future multi-language support must not force speculative architecture into the current MVP
 
 ### 7.3 Analytics
 
@@ -756,7 +741,7 @@ Detail pages should contain:
 
 ### 7.4 Deployment
 
-- Platform: Vercel or Cloudflare Pages (for built-in geo detection)
+- Platform: Next.js + OpenNext + Cloudflare
 - CDN: Included with platform
 - Domain: chinatravelstatus.com (or similar)
 
@@ -782,7 +767,7 @@ This section defines scope buckets and phase boundaries for the product.
 - [ ] Transport Status panel + `/transport` detail page
 - [ ] Live Updates feed + `/updates` archive
 - [ ] Global shell alignment: shared header/footer with trust-oriented footer content
-- [ ] All countries visa data (~200 countries)
+- [ ] All countries visa data (~200 countries) with minimum per-country completeness: deterministic verdict, deterministic best method, source attribution, lastVerified, and category-appropriate detail-page coverage
 
 ### Phase 3 — Growth
 
@@ -798,6 +783,8 @@ This section defines scope buckets and phase boundaries for the product.
 ## Appendix A: Country Detector — Supported Countries (MVP)
 
 Top 30 countries by China inbound tourism volume:
+
+This appendix is an illustrative launch cohort for MVP prioritization, not the authoritative policy dataset.
 
 1. United States
 2. United Kingdom

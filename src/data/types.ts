@@ -7,9 +7,6 @@ export interface VisaType {
   description: string;
 }
 
-// String-literal type for recommendedType field (kept separate for brevity)
-export type VisaTypeCode = "L" | "M" | "F" | "S" | "X1" | "X2" | "Z" | "Q1" | "Q2" | "R";
-
 // ── Entry Difficulty ──
 
 export type EntryDifficulty = "easy" | "medium" | "hard";
@@ -55,7 +52,6 @@ export interface CountryVisaData {
 
   regularVisa: {
     available: boolean;
-    recommendedType: VisaTypeCode | null;
     processingDays: [number, number] | null;
     passportValidity: number;
     availableTypes: VisaType[];
