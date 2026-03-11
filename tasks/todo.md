@@ -12,12 +12,14 @@
 
 # Phase 2：MVP 完整闭环 ✅
 
-> 完成时间：2026-03-07
+> 完成时间：2026-03-11
 
 - [x] `/visa/[country]` Detail Page — 8 个 section 组件，条件渲染（EntryPorts 仅 transit eligible，ApplicationGuide 仅 hard）
 - [x] 扩展到 8 国（+GB, JP, SG, TH, AU），覆盖 bilateral P2 类别
 - [x] `/payment` + `/internet` 静态内容页（共用组件：SectionCard, StepList, StatusGrid, ComparisonTable）
 - [x] `/flights` + `/hotels` Detail Pages + 首页 Block 5 卡片
+- [x] `/transport` Detail Page + 首页 Transport Block
+- [x] Live Updates feed + `/updates` archive
 - [x] 扩展到 31 国（makeUnilateralP1 helper，每国有 sources + lastVerified）
 - [x] SEO：sitemap.xml, robots.txt, FAQ JSON-LD, per-page metadata
 - [x] 所有 CTA 链接恢复 + detail pages 交叉导航
@@ -39,10 +41,10 @@
 
 ## 当前状态
 
-- `npm run test` — 30 tests pass
-- `npm run build` — 40 pages（首页 ƒ dynamic，其余 39 页静态）
+- `npm run test` — 24 tests pass
+- `npm run build` — 42 routes（首页 `ƒ` dynamic，`/visa/[country]` 为 SSG，其余静态）
 - `npm run lint` — 0 errors
-- 路由：`/` (dynamic), `/payment`, `/internet`, `/flights`, `/hotels`, `/sitemap.xml`, `/robots.txt`, `/visa/[31国]`
+- 路由：`/` (dynamic), `/payment`, `/internet`, `/flights`, `/hotels`, `/transport`, `/updates`, `/sitemap.xml`, `/robots.txt`, `/visa/[31国]`
 
 ## Git 记录
 

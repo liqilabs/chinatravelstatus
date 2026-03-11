@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { countries, countryList, normalizeCountryCode } from "@/data/countries";
 import { generateDashboard } from "@/data/rules";
 import { getReadiness } from "@/data/readiness";
+import type { TravelUpdate } from "@/data/updates-content";
 import { CountryDetector } from "@/components/CountryDetector";
 import { VisaSummaryCard } from "@/components/VisaSummaryCard";
 import { ReadinessCard } from "@/components/ReadinessCard";
+import { UpdatesFeed } from "@/components/UpdatesFeed";
 
 const STORAGE_KEY = "cts-country";
 const BEST_TIME_TO_VISIT = "Mar–May, Sep–Nov";
@@ -47,7 +50,13 @@ function getDetectorDetail(source: DetectorSource): string {
 	}
 }
 
-export function HomePage({ detectedCountry }: { detectedCountry: string | null }) {
+export function HomePage({
+	detectedCountry,
+	recentUpdates,
+}: {
+	detectedCountry: string | null;
+	recentUpdates: TravelUpdate[];
+}) {
 	// detectedCountry is already validated as a supported country (or null)
 	const [selectedCountryCode, setSelectedCountryCode] = useState<string | null>(
 		detectedCountry
@@ -164,7 +173,7 @@ export function HomePage({ detectedCountry }: { detectedCountry: string | null }
 				<p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
 					More Planning
 				</p>
-				<div className="grid grid-cols-1 min-[320px]:grid-cols-2 gap-4">
+				<div className="grid grid-cols-1 min-[320px]:grid-cols-2 lg:grid-cols-3 gap-4">
 					<ReadinessCard
 						title="Flights"
 						status="ready"
@@ -179,7 +188,30 @@ export function HomePage({ detectedCountry }: { detectedCountry: string | null }
 						ctaText="Learn more →"
 						ctaHref="/hotels"
 					/>
+					<ReadinessCard
+						title="Transport"
+						status="ready"
+						conclusion="12306, metro QR, and DiDi work well for most foreign visitors"
+						ctaText="Learn more →"
+						ctaHref="/transport"
+					/>
 				</div>
+			</div>
+
+			<div className="mt-6 sm:mt-8">
+				<div className="mb-3 flex items-center justify-between gap-3">
+					<p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
+						Recent Updates
+					</p>
+					<Link href="/updates" className="text-sm text-primary-600 hover:underline">
+						View archive →
+					</Link>
+				</div>
+				<UpdatesFeed
+					items={recentUpdates}
+					showRelatedLink={false}
+					emptyMessage="No major travel updates were added in the last 30 days."
+				/>
 			</div>
 		</main>
 	);
