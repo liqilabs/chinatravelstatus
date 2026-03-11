@@ -2,8 +2,8 @@ import Link from "next/link";
 
 interface VisaSummaryProps {
 	verdict: string;
-	badge: string;
-	difficulty: "easy" | "medium" | "hard";
+	badge?: string | null;
+	difficulty: "easy" | "medium" | "hard" | "neutral";
 	methodDescription: string;
 	supportingDetail: string;
 	ctaText: string;
@@ -14,12 +14,14 @@ const difficultyBorderColor = {
 	easy: "border-l-status-green",
 	medium: "border-l-status-amber",
 	hard: "border-l-status-red",
+	neutral: "border-l-status-gray",
 } as const;
 
 const difficultyBadgeBg = {
 	easy: "bg-status-green",
 	medium: "bg-status-amber",
 	hard: "bg-status-red",
+	neutral: "bg-status-gray",
 } as const;
 
 export function VisaSummaryCard({
@@ -40,11 +42,13 @@ export function VisaSummaryCard({
 				<span className="text-lg font-semibold text-text-primary sm:text-xl">
 					{verdict}
 				</span>
-				<span
-					className={`ml-2 inline-block rounded px-2 py-0.5 text-xs font-semibold text-white ${difficultyBadgeBg[difficulty]}`}
-				>
-					{badge}
-				</span>
+				{badge ? (
+					<span
+						className={`ml-2 inline-block rounded px-2 py-0.5 text-xs font-semibold text-white ${difficultyBadgeBg[difficulty]}`}
+					>
+						{badge}
+					</span>
+				) : null}
 			</div>
 
 			{/* Row 2: Method */}
