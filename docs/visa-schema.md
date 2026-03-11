@@ -114,14 +114,20 @@ interface SeasonalHint {
   },
   "sources": [
     {
-      "authority": "Chinese Ministry of Foreign Affairs",
-      "url": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html"
+      "authority": "National Immigration Administration",
+      "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+    },
+    {
+      "authority": "China Consular Service visa application guidance",
+      "url": "https://cs.mfa.gov.cn/wgrlh/lhqz/"
     }
   ],
   "lastVerified": "2026-03-11",
   "notes": "No current unilateral or bilateral visa-free policy for ordinary passport holders; 240-hour transit is the simplified option."
 }
 ```
+
+`samplePorts` is representative, not exhaustive. Use `totalPorts` as the authoritative count.
 
 ---
 

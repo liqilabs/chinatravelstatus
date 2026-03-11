@@ -16,7 +16,7 @@ Foreign tourists visiting China face significant uncertainty around entry requir
 
 ### 1.2 Solution
 
-ChinaTravelStatus is a **real-time travel status dashboard** that gives foreign visitors an instant, at-a-glance overview of everything they need to know before and during their trip to China. Unlike traditional travel blogs, the product uses **status indicators and structured data** instead of long-form articles.
+ChinaTravelStatus is a **structured, regularly maintained travel status dashboard** that gives foreign visitors an instant, at-a-glance overview of everything they need to know before and during their trip to China. Unlike traditional travel blogs, the product uses **status indicators and structured data** instead of long-form articles.
 
 ### 1.3 Target Users
 
@@ -37,14 +37,16 @@ Zero reading required. Status lights tell you what works, what doesn't, and what
 
 ```
 Homepage (Dashboard)
-├── Country Detector (Hero)          ← IP-based personalization
-├── Entry Status Panel
-├── Flights Panel                    ← NEW
-├── Hotels Panel                     ← NEW
-├── Payment Readiness Panel
-├── Internet Access Panel
-├── Transport Status Panel
-└── Live Updates Feed
+├── First screen
+│   ├── Country Detector (Hero)      ← IP-based personalization
+│   ├── Entry Status Panel
+│   ├── Payment Readiness Panel
+│   └── Internet Access Panel
+└── Below the fold
+    ├── Flights Panel                ← NEW
+    ├── Hotels Panel                 ← NEW
+    ├── Transport Status Panel
+    └── Live Updates Feed
 
 Detail Pages (SEO)
 ├── /visa/:country-slug              ← per-country visa info
@@ -68,7 +70,7 @@ Detail Pages (SEO)
 #### Behavior
 
 1. On page load, detect user's country via deployment platform headers (Vercel `request.geo.country` or Cloudflare `CF-IPCountry`)
-2. Display personalized entry summary for detected country
+2. Use the detected country to personalize the homepage panels
 3. Allow manual country selection via dropdown
 4. Persist user's country choice in localStorage for return visits
 
@@ -78,10 +80,6 @@ Detail Pages (SEO)
 ┌────────────────────────────────────────────────┐
 │                                                │
 │  🇺🇸 Looks like you're from the United States  │
-│                                                │
-│  ✅ Visa-free entry: 30 days                   │
-│  ✅ Alipay: Works with Visa/Mastercard          │
-│  📅 Best time to visit: Mar–May, Sep–Nov        │
 │                                                │
 │  [Not from US? Change country ▾]               │
 │                                                │
@@ -93,7 +91,9 @@ Detail Pages (SEO)
 - Use "Looks like you're from..." phrasing (IP detects location, not nationality)
 - Always show manual override — IP detection is not 100% accurate
 - Country selection updates all panels on the page (visa, payment tips, etc.)
-- Support all countries with China visa policies (~200 countries)
+- The selector control itself remains a single-row country picker; visa/payment summaries belong to the homepage cards, not inside the detector row
+- If geo detection is missing or unsupported, show a neutral "choose your country" state; do not default to another country
+- MVP supports the top 30 countries first; expand toward all countries with China visa policies over time
 - For Southern Hemisphere countries (e.g., Australia, New Zealand, Brazil, South Africa), display a seasonal note: "Note: China's winter (Dec–Feb) is opposite to your summer"
 
 ---
@@ -158,14 +158,14 @@ Common visa types:
 
 The panel leads with a **Quick Verdict** — a 2-second answer to the user's core question, followed by a **Best Entry Method** recommendation and details.
 
-**For a visa-free country (e.g., United States):**
+**For a visa-free country (e.g., United Kingdom):**
 
 ```
 ┌──────────────────────────────────────────────────────┐
 │  🛂 Entry Status                                     │
 │                                                      │
 │  Can you visit China?                                │
-│  🇺🇸 United States → ✅ Yes, visa-free (30 days)     │
+│  🇬🇧 United Kingdom → ✅ Yes, visa-free (30 days)    │
 │  Entry difficulty: Easy                              │
 │                                                      │
 │  ── Best Entry Method ──                             │
@@ -277,7 +277,7 @@ Rules:
 All visa data must include source attribution:
 - **Source**: Chinese Ministry of Foreign Affairs / National Immigration Administration
 - **Last verified**: YYYY-MM-DD (date of last manual verification)
-- Display source and verification date on both Dashboard panel and detail pages
+- Display source and verification date on detail pages; homepage first-screen cards should omit them
 - This builds trust and makes maintenance accountable
 
 #### Data Points Per Country
@@ -304,7 +304,7 @@ Each country gets a dedicated page with 6 fixed sections. Content adapts by visa
 **Section 1: Entry Summary (Quick Verdict)**
 ```
 Can you visit China visa-free?
-🇺🇸 United States → ✅ Yes, 30 days
+🇬🇧 United Kingdom → ✅ Yes, 30 days
 Entry difficulty: Easy
 Source: Ministry of Foreign Affairs | Verified: 2026-03-01
 ```
@@ -325,7 +325,7 @@ Source: Ministry of Foreign Affairs | Verified: 2026-03-01
 - Other requirements (return ticket, hotel booking, etc.)
 
 **Section 5: Entry Ports** (for transit visa-free)
-- List of available ports relevant to this country's common routes
+- Representative sample ports plus the total number of eligible ports
 - Designated stay areas and regional restrictions
 - Map or visual if possible
 
@@ -634,7 +634,7 @@ Each dashboard panel has a corresponding detail page:
 ### 6.2 Content Depth
 
 Detail pages should contain:
-- 1500–2500 words of structured content
+- Enough structured sections to answer the user's decision questions clearly; no fixed word-count target
 - Step-by-step guides with visual aids
 - FAQ sections (for featured snippets)
 - Internal links between related pages
@@ -733,6 +733,9 @@ Detail pages should contain:
 ---
 
 ## 10. MVP Scope
+
+This section defines scope buckets and phase boundaries for the product.
+For current delivery status and completed implementation milestones, use `tasks/todo.md` as the execution tracker.
 
 ### Phase 1 — MVP (Launch)
 

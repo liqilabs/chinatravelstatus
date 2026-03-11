@@ -209,6 +209,11 @@ Desktop:
 | Auto-detection | IP-based, shows detected country on load |
 | Interaction | Click `[Change]` → opens searchable combobox dropdown |
 
+Rules:
+- The detector control itself stays a single-row 48px selector
+- Optional helper copy may sit above the selector for detection source or seasonal note, but keep it to one compact secondary line when possible
+- If geo detection is unavailable or unsupported, show a neutral prompt and require manual selection; do not default to another country
+
 When combobox opens:
 - Search input at top
 - Scrollable list of `emoji + country name`
