@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { primaryShellLinks } from "@/data/shell";
@@ -15,16 +16,35 @@ function getPrimaryLinkClass(isActive: boolean) {
 export function SiteHeader() {
 	const pathname = usePathname();
 
-		return (
+	return (
 		<header className="border-b border-border bg-bg-card">
-			<div className="mx-auto max-w-5xl px-4 pb-4 pt-5 sm:px-6 sm:py-4">
-				<div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-					<Link
-						href="/"
-						className="min-w-0 text-center text-[20px] font-semibold leading-none text-text-primary sm:text-left"
-					>
-						China Travel Status
-					</Link>
+			<div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
+				<div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+					<div className="flex min-w-0 flex-col items-center gap-2 min-[640px]:flex-row min-[640px]:items-center">
+						<Link
+							href="/"
+							className="inline-flex min-w-0 items-center gap-3 text-center text-[20px] font-semibold leading-none text-text-primary sm:text-left"
+						>
+							<Image
+								src="/logo.svg"
+								alt="China Travel Status logo"
+								width={32}
+								height={32}
+								className="h-8 w-8 rounded-xl"
+							/>
+							<span className="min-w-0">China Travel Status</span>
+						</Link>
+						<div
+							className="cts-monitor-pill inline-flex items-center gap-2 rounded-full border border-border px-2.5 py-1 text-text-secondary"
+							aria-label="Policy changes monitored"
+						>
+							<span className="cts-monitor-dot" aria-hidden="true" />
+							<span className="type-caption whitespace-nowrap">
+								Policy changes monitored
+							</span>
+							<span className="cts-monitor-sweep" aria-hidden="true" />
+						</div>
+					</div>
 
 					<nav
 						aria-label="Primary"
