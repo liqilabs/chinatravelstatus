@@ -22,19 +22,19 @@ export function ReadinessCard({
 	ctaHref,
 }: ReadinessCardProps) {
 	return (
-		<div className="flex flex-col rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
+		<div className="flex min-h-[116px] flex-col rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:min-h-[124px] sm:p-5">
 			{/* Row 1: Status dot + Title */}
-			<div className="flex items-center">
+			<div className="flex items-center gap-2.5">
 				<span
 					className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${statusDotColor[status]}`}
 				/>
-				<span className="ml-2 type-h3 text-text-primary">
+				<span className="type-body font-semibold text-text-primary">
 					{title}
 				</span>
 			</div>
 
 			{/* Row 2: Conclusion */}
-			<p className="mt-2 type-caption text-text-secondary">
+			<p className="mt-2 line-clamp-2 type-caption text-text-secondary">
 				{conclusion}
 			</p>
 
@@ -42,12 +42,12 @@ export function ReadinessCard({
 			{ctaHref ? (
 				<Link
 					href={ctaHref}
-					className="mt-auto inline-block pt-3 type-caption text-primary-600 hover:underline"
+					className="mt-auto inline-block pt-3 type-caption font-medium text-primary-600 hover:underline"
 				>
 					{ctaText}
 				</Link>
 			) : (
-				<span className="mt-auto inline-block cursor-default pt-3 type-caption text-primary-600 opacity-50">
+				<span className="mt-auto inline-block cursor-default pt-3 type-caption font-medium text-primary-600 opacity-50">
 					{ctaText}
 				</span>
 			)}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hotelsContent } from "@/data/hotels-content";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
+import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { StepList } from "@/components/content/StepList";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
@@ -25,20 +26,12 @@ export default function HotelsPage() {
 				Hotels in China: What Foreign Tourists Need to Know
 			</h1>
 
-			<div className="rounded-xl border border-status-amber bg-bg-card px-4 py-3">
-				<p className="mb-2 type-caption font-semibold text-status-amber">Quick Answer</p>
-				<ul className="space-y-1">
-					{hotelsContent.quickAnswer.map((tip) => (
-						<li key={tip} className="type-body flex gap-2 text-text-primary">
-							<span className="shrink-0 text-status-amber">→</span>
-							{tip}
-						</li>
-					))}
-				</ul>
-				<p className="mt-3 type-caption text-text-secondary">
-					{hotelsContent.foreignGuestWarning}
-				</p>
-			</div>
+			<IntroCallout
+				title="Quick answer"
+				items={hotelsContent.quickAnswer}
+				note={hotelsContent.foreignGuestWarning}
+				tone="caution"
+			/>
 
 			<SectionCard title="Where to Book">
 				<div className="space-y-3">

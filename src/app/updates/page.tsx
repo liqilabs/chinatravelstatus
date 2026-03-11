@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
+import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { UpdatesFeed } from "@/components/UpdatesFeed";
@@ -28,23 +29,14 @@ export default function UpdatesPage() {
 				China Travel Policy & Service Updates
 			</h1>
 
-			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="mb-2 type-caption font-semibold text-primary-700">What this page is</p>
-				<ul className="space-y-1">
-					<li className="type-body flex gap-2 text-text-primary">
-						<span className="shrink-0 text-primary-600">→</span>
-						A chronological feed of travel-relevant policy and operational service changes.
-					</li>
-					<li className="type-body flex gap-2 text-text-primary">
-						<span className="shrink-0 text-primary-600">→</span>
-						Focused on entry, payment, internet, and transport changes that affect foreign visitors.
-					</li>
-					<li className="type-body flex gap-2 text-text-primary">
-						<span className="shrink-0 text-primary-600">→</span>
-						Linked back to the most relevant guide so the impact is clear.
-					</li>
-				</ul>
-			</div>
+			<IntroCallout
+				title="What this page is"
+				items={[
+					"A chronological feed of travel-relevant policy and operational service changes.",
+					"Focused on entry, payment, internet, and transport changes that affect foreign visitors.",
+					"Linked back to the most relevant guide so the impact is clear.",
+				]}
+			/>
 
 			<SectionCard title="Last 30 Days">
 				<UpdatesFeed

@@ -17,7 +17,7 @@ export function DetailPageLayout({
 			>
 				{backLabel}
 			</Link>
-			<div className="mt-6 space-y-8">{children}</div>
+			<div className="mt-6 space-y-10 sm:space-y-12">{children}</div>
 		</main>
 	);
 }

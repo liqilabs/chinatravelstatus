@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { VisaSummaryCard } from "@/components/VisaSummaryCard";
 import { ReadinessCard } from "@/components/ReadinessCard";
 import { DesignSystemCountrySelectorPreview } from "@/components/DesignSystemCountrySelectorPreview";
+import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
@@ -302,15 +303,11 @@ export default function DesignSystemPage() {
 			<SectionCard title="Homepage First-Screen Pattern">
 				<div className="rounded-2xl border border-border bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6">
 					<p className="type-h1 text-text-primary">Your guide to visiting China, right now.</p>
-					<div className="mt-4">
-						<p className="type-body font-medium text-text-primary">
-							Looks like you&apos;re from the United States.
-						</p>
-						<p className="mt-1 type-caption text-text-secondary">
-							Best time to visit: Mar-May, Sep-Nov.
-						</p>
-					</div>
-					<div className="mt-3">
+					<p className="mt-4 type-caption text-text-secondary">
+						Detected passport market: United States. Best time to visit: Mar-May,
+						Sep-Nov.
+					</p>
+					<div className="mt-2">
 						<DesignSystemCountrySelectorPreview
 							countries={previewCountries}
 							initialCode="US"
@@ -327,7 +324,7 @@ export default function DesignSystemPage() {
 							ctaHref="/visa/au"
 						/>
 					</div>
-					<div className="mt-4 grid grid-cols-1 gap-4 min-[360px]:grid-cols-2">
+					<div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4">
 						<ReadinessCard
 							title="Payment"
 							status="ready"
@@ -347,16 +344,27 @@ export default function DesignSystemPage() {
 			</SectionCard>
 
 			<SectionCard title="Content Patterns">
-					<div className="space-y-6">
-						<div>
-							<p className="mb-3 type-kicker text-text-secondary">Status Grid With Brand Icons</p>
-							<StatusGrid items={statusGridWithIcons} />
-						</div>
-						<div>
-							<p className="mb-3 type-kicker text-text-secondary">Status Grid Without Icons</p>
-							<StatusGrid items={statusGridWithoutIcons} />
-						</div>
-						<div>
+				<div className="space-y-6">
+					<div>
+						<p className="mb-3 type-kicker text-text-secondary">Intro Callout</p>
+						<IntroCallout
+							title="Quick answer"
+							items={[
+								"Keep the intro concise and informational.",
+								"Use one canonical structure before rolling it out to detail pages.",
+								"Reserve status color for real caution states, not arbitrary emphasis.",
+							]}
+						/>
+					</div>
+					<div>
+						<p className="mb-3 type-kicker text-text-secondary">Status Grid With Brand Icons</p>
+						<StatusGrid items={statusGridWithIcons} />
+					</div>
+					<div>
+						<p className="mb-3 type-kicker text-text-secondary">Status Grid Without Icons</p>
+						<StatusGrid items={statusGridWithoutIcons} />
+					</div>
+					<div>
 						<p className="mb-3 type-kicker text-text-secondary">Comparison Table</p>
 						<ComparisonTable
 							headers={["Platform", "Coverage", "Payments", "Role"]}
