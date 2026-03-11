@@ -16,14 +16,15 @@ export function StatusGrid({
 	} as const;
 
 	return (
-		<div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+		<div className="overflow-x-auto">
+		<div className="grid grid-cols-2 sm:grid-cols-3 gap-2 min-w-max">
 			{items.map((item) => (
 				<div
 					key={item.name}
 					className="flex items-center gap-2 rounded-lg border border-border bg-bg-card px-3 py-2"
 				>
 					<span
-						className={`inline-block h-2 w-2 rounded-full ${statusColor[item.status]}`}
+						className={`inline-block h-2 w-2 shrink-0 rounded-full ${statusColor[item.status]}`}
 					/>
 					<span className="text-sm text-text-primary">{item.name}</span>
 					<span className="ml-auto text-xs text-text-secondary">
@@ -31,6 +32,7 @@ export function StatusGrid({
 					</span>
 				</div>
 			))}
+		</div>
 		</div>
 	);
 }
