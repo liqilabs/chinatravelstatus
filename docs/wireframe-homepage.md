@@ -2,10 +2,10 @@
 
 > Detailed layout specification for the homepage first screen, based on the frozen skeleton and design system.
 
-**Version:** 1.1
-**Date:** 2026-03-07
+**Version:** 1.2
+**Date:** 2026-03-11
 **Status:** Frozen
-**Dependencies:** `ui-design-system.md` v1.1 (Frozen)
+**Dependencies:** `ui-design-system.md` v1.2 (Frozen)
 
 ---
 
@@ -394,9 +394,78 @@ Before moving to implementation, verify:
 - [ ] All font sizes match the type scale
 - [ ] CTA links use text link style, not buttons
 
+## Appendix A: Global Shell Reference
+
+> Outside the first-screen wireframe, but required whenever a shared site header/footer is implemented.
+> First shell implementation brief: [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-shell-v1.md)
+
+### A.1 Header Principles
+
+- Header sits above the homepage first-screen and above detail-page content
+- Brand stays compact: product name + one short supporting line maximum
+- Header must feel lighter than the homepage H1
+- Navigation should prefer text links over large pills or button-like treatments
+- No detector state, no visa verdicts, no promotional subheadings
+
+### A.2 Header Reference Layouts
+
+```
+Mobile
+┌─────────────────────────────────┐
+│ China Travel Status             │
+│ Structured travel status ...    │
+│ Payment  Internet  Transport    │
+│ Updates  Flights  Hotels        │
+└─────────────────────────────────┘
+
+Desktop
+┌─────────────────────────────────────────────────────┐
+│ China Travel Status          Payment  Internet      │
+│ Structured travel status ... Transport  Updates     │
+│                            Flights  Hotels          │
+└─────────────────────────────────────────────────────┘
+```
+
+Rules:
+- A second nav row is acceptable when needed
+- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
+- Keep the total shell width aligned to the same 768px centered content frame
+- Active state should rely on subtle text emphasis, underline, or border cue, not large filled controls
+
+### A.3 Footer Reference Layouts
+
+```
+┌─────────────────────────────────────────────────────┐
+│ China Travel Status                                 │
+│ Short about line                                    │
+│                                                     │
+│ ABOUT                                               │
+│ About  Data sources  Contact                        │
+│                                                     │
+│ Disclaimer: Travel rules and payment support can    │
+│ change. Check official sources before booking.      │
+└─────────────────────────────────────────────────────┘
+```
+
+Rules:
+- Footer content priority is trust first, navigation second
+- Footer may contain a few trust/support links, but should not mirror the full header nav
+- Disclaimer text is required in the first footer iteration
+- About / Data sources / Contact must each resolve to an actual destination or an explicit temporary trust destination allowed by the PRD
+- Language selector remains future scope only
+
+### A.4 Shell Checklist
+
+- [ ] Header does not outrank the homepage H1 visually
+- [ ] Header links remain readable on mobile without a hamburger menu
+- [ ] Active state is subtle and consistent
+- [ ] Footer includes About / Data sources / Contact
+- [ ] Footer includes disclaimer text
+- [ ] Footer does not become a duplicate sitemap
+
 ---
 
-## Appendix A: Below the Fold (Future Scope)
+## Appendix B: Below the Fold (Future Scope)
 
 > Not part of the first-screen wireframe. Included here as reference notes only. Do not design or implement these sections in Phase 1.
 
