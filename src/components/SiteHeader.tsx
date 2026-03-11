@@ -21,7 +21,7 @@ export function SiteHeader() {
 				<div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 					<Link
 						href="/"
-						className="min-w-0 text-center text-base font-semibold leading-none text-text-primary sm:text-left sm:text-lg"
+						className="min-w-0 text-center text-[20px] font-semibold leading-none text-text-primary sm:text-left"
 					>
 						China Travel Status
 					</Link>

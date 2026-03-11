@@ -301,12 +301,12 @@ export default function DesignSystemPage() {
 			</SectionCard>
 
 			<SectionCard title="Homepage First-Screen Pattern">
-				<div className="rounded-2xl border border-border bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6">
-					<p className="type-h1 text-text-primary">Your guide to visiting China, right now.</p>
-					<p className="mt-4 type-caption text-text-secondary">
-						Detected passport market: United States. Best time to visit: Mar-May,
-						Sep-Nov.
-					</p>
+					<div className="rounded-2xl border border-border bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6">
+						<p className="type-h1 text-text-primary">Your guide to visiting China, right now.</p>
+						<p className="mt-4 type-caption text-text-secondary">
+							Looks like you&apos;re from the United States. Best time to visit:
+							Mar-May, Sep-Nov.
+						</p>
 					<div className="mt-2">
 						<DesignSystemCountrySelectorPreview
 							countries={previewCountries}
@@ -324,7 +324,7 @@ export default function DesignSystemPage() {
 							ctaHref="/visa/au"
 						/>
 					</div>
-					<div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4">
+						<div className="mt-4 grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 sm:gap-4">
 						<ReadinessCard
 							title="Payment"
 							status="ready"
