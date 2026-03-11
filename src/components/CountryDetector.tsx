@@ -10,7 +10,7 @@ interface CountryOption {
 
 interface CountryDetectorProps {
 	countries: CountryOption[];
-	selectedCode: string;
+	selectedCode: string | null;
 	onSelect: (code: string) => void;
 }
 
@@ -53,6 +53,13 @@ export function CountryDetector({
 			});
 		}
 	}, [highlightIndex, isOpen]);
+
+	// Move focus into the combobox input when opened.
+	useEffect(() => {
+		if (isOpen) {
+			inputRef.current?.focus();
+		}
+	}, [isOpen]);
 
 	// Click outside to close
 	useEffect(() => {
@@ -115,7 +122,7 @@ export function CountryDetector({
 			{/* Collapsed state: show selected country + Change button */}
 			<div className="flex h-12 items-center justify-between rounded-xl border border-border bg-bg-card px-4 py-3">
 				<span className="text-text-primary">
-					{selected ? `${selected.emoji} ${selected.name}` : "Select country"}
+					{selected ? `${selected.emoji} ${selected.name}` : "Choose country"}
 				</span>
 				<button
 					className="text-primary-600"
@@ -125,7 +132,7 @@ export function CountryDetector({
 						setSearch("");
 					}}
 				>
-					Change
+					{selected ? "Change" : "Choose"}
 				</button>
 			</div>
 
