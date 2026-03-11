@@ -268,6 +268,8 @@ This is the core differentiator from competitors. Must be unified across all pan
 - Display format: `🇺🇸 United States`
 - Supports emoji + country name + keyboard search
 - Auto-detected country shown by default with `[Change]` action
+- If geo detection is unavailable or unsupported, show a neutral choose-country state; do not default to another country
+- Optional helper text may sit adjacent to the selector, but the selector control itself remains a single-row country picker
 
 ### 6.4 Transitions
 
@@ -311,7 +313,7 @@ This is the core differentiator from competitors. Must be unified across all pan
 
 1. **Visa Summary Card info order**: Verdict → Difficulty → Best Method → One key condition → CTA. Do not include sources, last verified, or alternatives in the homepage card.
 2. **Readiness Cards content limit**: One conclusion + one key tip only. No comparison tables or setup steps.
-3. **Mobile layout**: All blocks stack vertically. Payment and Internet cards stack in single column.
+3. **Mobile layout**: All blocks stack vertically. Payment and Internet cards stay side by side by default, and only stack to single column on very narrow screens or when content cannot fit cleanly.
 4. **First-screen height**: Must fit within one mobile viewport (no scrolling required to reach the two readiness cards).
 5. **Phase 1 only**: Only show completed modules. No "Coming soon" placeholders.
 
