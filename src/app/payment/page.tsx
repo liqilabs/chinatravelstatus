@@ -36,12 +36,11 @@ export default function PaymentPage() {
 			</SectionCard>
 
 			<SectionCard title="When You Need Cash">
-				<div className="overflow-x-auto">
-				<div className="space-y-2 min-w-max">
+				<div className="space-y-2">
 					{paymentContent.cashScenarios.map((s) => (
 						<div
 							key={s.scenario}
-							className="flex items-center justify-between rounded-lg border border-border bg-bg-card px-3 py-2"
+							className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg border border-border bg-bg-card px-3 py-2 gap-1"
 						>
 							<span className="text-sm text-text-primary">{s.scenario}</span>
 							<span className="text-xs text-text-secondary">
@@ -49,7 +48,6 @@ export default function PaymentPage() {
 							</span>
 						</div>
 					))}
-				</div>
 				</div>
 			</SectionCard>
 

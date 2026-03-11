@@ -141,7 +141,7 @@ export function CountryDetector({
 							onChange={(e) => setSearch(e.target.value)}
 							onKeyDown={handleKeyDown}
 							placeholder="Search country..."
-							className="w-full rounded-lg border border-border bg-bg-card px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary outline-none focus:ring-1 focus:ring-primary-600"
+							className="w-full rounded-lg border border-border bg-bg-card px-3 py-2 text-base sm:text-sm text-text-primary placeholder:text-text-secondary outline-none focus:ring-1 focus:ring-primary-600"
 						/>
 					</div>
 
