@@ -19,7 +19,7 @@ export function ComparisonTable({
 						{headers.map((h, i) => (
 							<th
 								key={h}
-								className={`pb-2 pr-4 font-medium text-text-secondary ${i === highlightColumn ? "text-primary-600" : ""}`}
+								className={`pb-2 pr-4 font-medium text-text-secondary ${i === 0 ? "pl-3" : ""} ${i === headers.length - 1 ? "pr-3" : ""} ${i === highlightColumn ? "text-primary-600" : ""}`}
 							>
 								{h}
 							</th>
@@ -32,7 +32,7 @@ export function ComparisonTable({
 							{row.map((cell, i) => (
 								<td
 									key={`${row[0]}-${headers[i]}`}
-									className={`py-3 pr-4 ${i === 0 ? "font-medium text-text-primary" : "text-text-secondary"}`}
+									className={`py-3 pr-4 ${i === 0 ? "pl-3 font-medium text-text-primary" : ""} ${i === row.length - 1 ? "pr-3" : ""} ${i !== 0 ? "text-text-secondary" : ""}`}
 								>
 									{i === 0 && logoDomains?.[rowIndex] ? (
 										<span className="inline-flex items-center gap-2">
