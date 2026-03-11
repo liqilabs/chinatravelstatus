@@ -26,11 +26,11 @@ export const hotelsContent = {
 		"A refundable deposit may be required (cash or card hold)",
 	],
 	hotelTypes: [
-		{ type: "International chains", foreignFriendly: "Always", priceRange: "$$–$$$", notes: "Hilton, Marriott, IHG — reliable for foreigners" },
-		{ type: "Chinese chain hotels", foreignFriendly: "Usually", priceRange: "$–$$", notes: "Hanting, Home Inn, JI Hotel — verify before booking" },
-		{ type: "Boutique hotels", foreignFriendly: "Usually", priceRange: "$$–$$$", notes: "Check reviews from foreign travelers" },
-		{ type: "Budget hostels", foreignFriendly: "Sometimes", priceRange: "$", notes: "Must verify foreign guest license" },
-		{ type: "Airbnb / Short rentals", foreignFriendly: "Varies", priceRange: "$–$$", notes: "Host must register you — many don't" },
+		{ type: "International chains", foreignFriendly: "Always", priceRange: "$80–300/night", notes: "Hilton, Marriott, IHG — reliable for foreigners" },
+		{ type: "Chinese chain hotels", foreignFriendly: "Usually", priceRange: "$20–50/night", notes: "Hanting, Home Inn, JI Hotel — verify before booking" },
+		{ type: "Boutique hotels", foreignFriendly: "Usually", priceRange: "$50–200/night", notes: "Check reviews from foreign travelers" },
+		{ type: "Budget hostels", foreignFriendly: "Sometimes", priceRange: "$8–25/night", notes: "Must verify foreign guest license" },
+		{ type: "Airbnb / Short rentals", foreignFriendly: "Varies", priceRange: "$30–80/night", notes: "Host must register you — many don't" },
 	],
 	faq: [
 		{
@@ -47,7 +47,7 @@ export const hotelsContent = {
 		},
 		{
 			question: "How much do hotels cost in China?",
-			answer: "Budget hotels start around $20–30/night, mid-range $50–100/night, and international chains $100–200+/night. Prices are lower outside tier-1 cities (Beijing, Shanghai, Guangzhou, Shenzhen).",
+			answer: "Budget Chinese chains (Hanting, Home Inn) start around $20–40/night, mid-range boutique hotels $50–120/night, and international chains (Hilton, Marriott) $80–300/night. Hostel dorm beds can be as low as $8–15/night. Prices are 30–50% lower outside tier-1 cities (Beijing, Shanghai, Guangzhou, Shenzhen).",
 		},
 	],
 };
