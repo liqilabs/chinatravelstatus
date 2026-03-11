@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
 	title: "China Travel Status — Can You Visit China?",
 	description:
-		"Real-time travel status dashboard for foreign tourists visiting China. Visa requirements, payment, internet access and more.",
+		"Structured, regularly maintained travel status dashboard for foreign visitors to China. Visa, payment, internet, transport, and practical guidance.",
 };
 
 export default function RootLayout({
@@ -23,7 +25,13 @@ export default function RootLayout({
 			<head>
 				<link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
 			</head>
-			<body className={`${inter.variable} antialiased`}>{children}</body>
+			<body
+				className={`${inter.variable} flex min-h-screen flex-col bg-bg-page antialiased`}
+			>
+				<SiteHeader />
+				<div className="flex-1">{children}</div>
+				<SiteFooter />
+			</body>
 		</html>
 	);
 }

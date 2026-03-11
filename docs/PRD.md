@@ -2,7 +2,7 @@
 
 > The guide for foreigners visiting China
 
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 2026-03-11
 **Status:** Draft
 
@@ -81,18 +81,20 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 
 - Includes brand link to homepage
 - Includes a small set of primary routes for already-live modules only
-- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
+- Primary navigation should follow traveler task priority, not internal module importance
+- First shell iteration targets 5 primary links with no secondary header row
 - Must not repeat country detection, visa verdicts, or any other dashboard state
 - Must not look like a marketing-site hero or a full sitemap bar
-- May use one secondary row only when the route count cannot fit cleanly in one row
+- Supporting copy under the brand is optional and should be removed if it crowds navigation
+- On mobile, primary links should prefer a single horizontal scroll row beneath the brand over multi-line wrapping
+- Keep brand and primary navigation cleanly aligned within the shared content frame; exact alignment may vary by breakpoint if the result is calmer and more readable
+- Keep the mobile nav light and text-led; avoid pill bars, button rails, or other container-heavy treatments
+- Keep primary nav links readable and visually balanced across mobile and desktop; avoid forcing fit through aggressive text shrinking or cramped spacing
 
 **Default route priority:**
 - `/payment`
 - `/internet`
 - `/transport`
-- `/updates`
-
-**Secondary routes when needed:**
 - `/flights`
 - `/hotels`
 
@@ -103,7 +105,10 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
   - About
   - Data sources
   - Contact
+  - Updates archive
   - Disclaimer text
+- Includes a short copyright line
+- Trust/support links may be grouped under a simple label such as `Trust & Support`
 - Footer should not become a second primary navigation bar
 - Language selector remains future scope only
 
@@ -120,6 +125,8 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 - Temporary destinations must not be dead links, generic repeats of top nav, or undocumented placeholders
 - Do not add dropdown menus, hamburger menus, or multi-level navigation in the first shell iteration unless the route count makes a flat layout impossible
 - Only link to routes or destinations that already exist
+- Footer legal copy should stay concise; prefer short copyright text such as `© 2026 China Travel Status`
+- If the footer bottom row does not fit cleanly on one line, it should stack or wrap gracefully rather than compressing text
 
 #### Acceptance Criteria
 
@@ -127,6 +134,8 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 - Header is useful for cross-page movement without overpowering page content
 - Footer provides trust/disclaimer support, not just repeated links
 - Footer minimum implementation includes actual destinations or explicit temporary destinations for About, Data sources, and Contact
+- Footer minimum implementation includes an Updates archive destination
+- Footer copyright remains short and readable on mobile
 - Shell behavior is consistent on homepage and detail pages
 - Shell does not introduce new product claims that exceed the documented data model or maintenance process
 

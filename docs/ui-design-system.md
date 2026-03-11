@@ -2,7 +2,7 @@
 
 > This document defines the visual foundation, component specs, and design rules for ChinaTravelStatus.
 
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 2026-03-11
 **Status:** Frozen
 
@@ -289,9 +289,9 @@ The shared site header and footer are product shell, not content destinations. T
 |----------|------|
 | Background | `bg-page` or `bg-card` with subtle separation only |
 | Divider | 1px `border` bottom line |
-| Brand title | 16px / 600 |
-| Brand support line | 12px / `text-secondary`, one short line only |
-| Nav links | Body or caption size, text-link treatment |
+| Brand title | Slightly stronger than nav links; roughly 1 step above body text |
+| Brand support line | 12px / `text-secondary`, one short line only, optional |
+| Nav links | Body-sized text-link treatment; small responsive adjustments are allowed when readability and balance improve |
 | Active state | Color + underline/border cue, not large filled pills |
 
 Rules:
@@ -299,8 +299,13 @@ Rules:
 - Avoid oversized badges, chips, or CTA-like nav items
 - No sticky behavior by default
 - No heavy shadow, no promotional gradient, no marketing copy
-- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
-- Route count should remain small enough for a flat wrap layout
+- Prioritize traveler tasks in primary nav before support/archive destinations
+- First shell iteration targets 5 primary links in the header
+- If supporting copy competes with navigation clarity, drop the copy first
+- On mobile, primary nav may use a single horizontal scroll row if that creates a cleaner, more intentional layout than wrapped links
+- Keep brand and navigation aligned cleanly within the content frame; exact alignment may change by breakpoint when it improves balance and scanability
+- Keep the mobile nav as a light text-link row; avoid pill bars, tab-rail containers, or other button-like wrappers
+- Keep nav link type readable and balanced across breakpoints; spacing and overflow behavior should do most of the responsive work, and small type adjustments are acceptable when they clearly improve the result
 
 #### Footer
 
@@ -311,12 +316,19 @@ Rules:
 | Section label | 11px uppercase label is allowed for trust grouping |
 | About copy | One short paragraph maximum |
 | Disclaimer | 12px–13px, `text-secondary` |
+| Copyright | 12px–13px, concise legal line |
 
 Rules:
 - Footer should prioritize trust/support information over navigation density
 - Include disclaimer text in the first footer iteration
 - Avoid repeating the full primary navigation set
+- Updates archive belongs in the footer trust/support group rather than the primary header nav
+- A simple trust-group label such as `Trust & Support` is acceptable
 - Footer copy should feel calm and factual, not legalistic or promotional
+- Footer should resolve into two visual levels: upper content block and lower legal row
+- The upper footer block should rely on spacing and alignment first; avoid adding a card-like wrapper or tinted panel unless the structure is otherwise unclear
+- Trust links may wrap on mobile but should feel grouped rather than scattered
+- Prefer short copyright text; if a one-line legal row does not fit, allow clean stacking on mobile instead of shrinking type
 
 #### Recommended Shell / Supporting Copy
 
