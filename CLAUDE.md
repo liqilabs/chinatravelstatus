@@ -15,6 +15,7 @@
 - ✅ **首页仪表板**：CF-IPCountry geo 检测 + localStorage 持久化，5 个 Block（Headline, CountryDetector, VisaSummary, Payment/Internet, Flights/Hotels）
 - ✅ **多国签证数据**：覆盖 P1/P2/P3/P4 四种入境方式，每国有 sources + lastVerified
 - ✅ **Detail Pages**：`/visa/[country]` (多国), `/payment`, `/internet`, `/flights`, `/hotels`
+- ✅ **品牌 Logo**：Brandfetch CDN 集成，detail pages 品牌图标展示
 - ✅ **SEO 基础设施**：sitemap.xml, robots.txt, FAQ JSON-LD, per-page metadata
 - ✅ **测试覆盖**：包含 rules 层 + 全量国家回归测试
 
@@ -37,6 +38,7 @@ src/
 │   ├── VisaSummaryCard.tsx         # 签证状态卡片
 │   ├── ReadinessCard.tsx           # Payment/Internet/Flights/Hotels 卡片
 │   ├── DetailPageLayout.tsx        # Detail page 共用布局
+│   ├── BrandLogo.tsx               # 品牌 logo 组件（Brandfetch CDN）
 │   ├── visa/                       # 8 个签证 section 组件
 │   └── content/                    # 4 个共用内容组件
 ├── data/
@@ -89,6 +91,11 @@ src/
 - **Source attribution**：每国必须有 `sources[].url` + `lastVerified`
 - **测试要求**：新增国家必须通过 generateDashboard + generateVisaDetail 回归测试
 - **CTA 安全**：所有 CTA 必须指向已存在的路由，使用 `resolvedCode` 而非 raw input
+- **品牌 Logo**：使用 Brandfetch Logo API（`cdn.brandfetch.io`），Client ID 在 `BrandLogo.tsx` 中
+  - URL 格式：`https://cdn.brandfetch.io/{domain}/fallback/404/{type}?c={CLIENT_ID}`
+  - 默认 `type=icon`，个别品牌可用 `logo` 或 `symbol`（如高德用 `logo`）
+  - 数据层通过 `domain` 字段指定品牌域名，组件自动拼接 CDN URL
+  - 加载失败时 graceful 隐藏（`onError` → 不显示）
 
 ## 常见任务
 

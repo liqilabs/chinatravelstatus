@@ -3,7 +3,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 export function StatusGrid({
 	items,
 }: {
-	items: { name: string; status: "blocked" | "available" | "partial"; domain?: string }[];
+	items: { name: string; status: "blocked" | "available" | "partial"; domain?: string; icon?: string }[];
 }) {
 	const statusColor = {
 		blocked: "bg-status-red",
@@ -27,6 +27,9 @@ export function StatusGrid({
 					<span
 						className={`inline-block h-2 w-2 shrink-0 rounded-full ${statusColor[item.status]}`}
 					/>
+					{item.icon && (
+						<span className="text-sm shrink-0">{item.icon}</span>
+					)}
 					{item.domain && (
 						<BrandLogo domain={item.domain} name={item.name} size={16} />
 					)}

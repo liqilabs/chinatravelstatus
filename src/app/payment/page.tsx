@@ -25,6 +25,18 @@ export default function PaymentPage() {
 				Payment in China: A Foreign Tourist&apos;s Guide
 			</h1>
 
+			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
+				<p className="text-sm font-medium text-primary-700 mb-2">Quick Answer</p>
+				<ul className="space-y-1">
+					{paymentContent.quickAnswer.map((tip) => (
+						<li key={tip} className="flex gap-2 text-sm text-primary-700">
+							<span className="shrink-0">→</span>
+							{tip}
+						</li>
+					))}
+				</ul>
+			</div>
+
 			<SectionCard title="Setting Up Alipay">
 				<div className="flex items-center gap-2 mb-4">
 					<BrandLogo domain="alipay.com" name="Alipay" size={24} />
@@ -49,10 +61,13 @@ export default function PaymentPage() {
 					{paymentContent.cashScenarios.map((s) => (
 						<div
 							key={s.scenario}
-							className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg border border-border bg-bg-card px-3 py-2 gap-1"
+							className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 rounded-lg border border-border bg-bg-card px-3 py-2"
 						>
-							<span className="text-sm text-text-primary">{s.scenario}</span>
-							<span className="text-xs text-text-secondary">
+							<div className="flex items-center gap-2">
+								<span className="text-lg shrink-0">{s.icon}</span>
+								<span className="text-sm text-text-primary">{s.scenario}</span>
+							</div>
+							<span className="sm:ml-auto text-xs text-text-secondary shrink-0 pl-7 sm:pl-0">
 								{s.recommendation}
 							</span>
 						</div>
@@ -60,8 +75,14 @@ export default function PaymentPage() {
 				</div>
 			</SectionCard>
 
-			<SectionCard title="Foreign Card Acceptance">
+			<SectionCard title="Direct Foreign Card Acceptance">
+				<p className="text-sm text-text-secondary mb-3">
+					Swiping your physical Visa / Mastercard directly — not via Alipay or WeChat Pay.
+				</p>
 				<StatusGrid items={paymentContent.foreignCardAcceptance} />
+				<p className="mt-3 text-xs text-text-secondary">
+					{paymentContent.foreignCardNote}
+				</p>
 			</SectionCard>
 
 			<SectionCard title="Exchange Rate Tips">
