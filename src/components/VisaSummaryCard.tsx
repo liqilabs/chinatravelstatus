@@ -39,12 +39,12 @@ export function VisaSummaryCard({
 		>
 			{/* Row 1: Verdict + Badge */}
 			<div className="flex items-center">
-				<span className="text-lg font-semibold text-text-primary sm:text-xl">
-					{verdict}
-				</span>
+					<span className="type-verdict text-text-primary">
+						{verdict}
+					</span>
 				{badge ? (
 					<span
-						className={`ml-2 inline-block rounded px-2 py-0.5 text-xs font-semibold text-white ${difficultyBadgeBg[difficulty]}`}
+							className={`ml-2 inline-block rounded px-2 py-0.5 type-badge text-white ${difficultyBadgeBg[difficulty]}`}
 					>
 						{badge}
 					</span>
@@ -53,16 +53,16 @@ export function VisaSummaryCard({
 
 			{/* Row 2: Method */}
 			<div className="mt-3">
-				<p className="text-[13px] text-text-secondary sm:text-sm">
+				<p className="type-caption text-text-secondary">
 					Best entry method
 				</p>
-				<p className="mt-0.5 text-[15px] text-text-primary sm:text-base">
+				<p className="mt-0.5 type-body text-text-primary">
 					{methodDescription}
 				</p>
 			</div>
 
 			{/* Row 3: Supporting detail */}
-			<p className="mt-3 text-[13px] text-text-secondary sm:text-sm">
+			<p className="mt-3 type-caption text-text-secondary">
 				{supportingDetail}
 			</p>
 
@@ -70,12 +70,12 @@ export function VisaSummaryCard({
 			{ctaHref ? (
 				<Link
 					href={ctaHref}
-					className="mt-4 inline-block text-[15px] text-primary-600 hover:underline sm:text-base"
+					className="mt-4 inline-block type-body text-primary-600 hover:underline"
 				>
 					{ctaText}
 				</Link>
 			) : (
-				<span className="mt-4 inline-block text-[15px] text-primary-600 sm:text-base opacity-50 cursor-default">
+				<span className="mt-4 inline-block type-body cursor-default text-primary-600 opacity-50">
 					{ctaText}
 				</span>
 			)}

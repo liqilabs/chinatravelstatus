@@ -13,18 +13,18 @@ export function EntryPortsSection({
 
 	return (
 		<section>
-			<h2 className="text-xl font-semibold text-text-primary sm:text-2xl">
+			<h2 className="type-h2 text-text-primary">
 				Entry Ports
 			</h2>
 
 			{entryPorts.totalPorts && entryPorts.regionCount && (
-				<p className="mt-2 text-sm text-text-secondary">
+				<p className="mt-2 type-caption text-text-secondary">
 					Available at {entryPorts.totalPorts} ports across {entryPorts.regionCount} regions in China.
 				</p>
 			)}
 
 			{entryPorts.samplePorts.length > 0 && (
-				<p className="mt-3 text-sm text-text-secondary">
+				<p className="mt-3 type-caption text-text-secondary">
 					Common entry ports include:
 				</p>
 			)}
@@ -33,7 +33,7 @@ export function EntryPortsSection({
 				{entryPorts.samplePorts.map((port) => (
 					<span
 						key={port}
-						className="rounded-full border border-border bg-bg-card px-3 py-1 text-sm text-text-primary"
+						className="rounded-full border border-border bg-bg-card px-3 py-1 type-body text-text-primary"
 					>
 						{port}
 					</span>
@@ -41,8 +41,8 @@ export function EntryPortsSection({
 			</div>
 
 			{entryPorts.restriction && (
-				<p className="mt-3 flex gap-2 text-sm text-status-amber">
-					<span className="shrink-0">!</span>
+				<p className="mt-3 flex gap-2 type-body text-text-primary">
+					<span className="shrink-0 text-status-amber">!</span>
 					{entryPorts.restriction}
 				</p>
 			)}

@@ -21,16 +21,16 @@ export default function FlightsPage() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(flightsContent.faq) }}
 			/>
-			<h1 className="text-2xl sm:text-3xl font-bold text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				Flights to China: Where to Book & What to Know
 			</h1>
 
 			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="text-sm font-medium text-primary-700 mb-2">Quick Answer</p>
+				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
 				<ul className="space-y-1">
 					{flightsContent.quickAnswer.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-primary-700">
-							<span className="shrink-0">→</span>
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
+							<span className="shrink-0 text-primary-600">→</span>
 							{tip}
 						</li>
 					))}
@@ -48,12 +48,12 @@ export default function FlightsPage() {
 								href={p.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 hover:underline"
+								className="inline-flex items-center gap-2 type-body font-medium text-primary-600 hover:underline"
 							>
 								{p.domain && <BrandLogo domain={p.domain} name={p.name} size={20} />}
 								{p.name} →
 							</a>
-							<p className="mt-1 text-sm text-text-secondary">
+							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>
 						</div>
@@ -69,11 +69,11 @@ export default function FlightsPage() {
 							className="rounded-lg border border-border bg-bg-card p-3"
 						>
 							<div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-								<span className="text-sm font-medium text-text-primary">{r.region}</span>
-								<span className="text-xs text-text-secondary">→ {r.destinations}</span>
+								<span className="type-body font-medium text-text-primary">{r.region}</span>
+								<span className="type-caption text-text-secondary">→ {r.destinations}</span>
 							</div>
-							<p className="mt-1 text-xs text-text-secondary">{r.examples}</p>
-							<p className="mt-1 text-sm text-text-secondary">{r.note}</p>
+							<p className="mt-1 type-caption text-text-secondary">{r.examples}</p>
+							<p className="mt-1 type-body text-text-secondary">{r.note}</p>
 						</div>
 					))}
 				</div>
@@ -88,12 +88,12 @@ export default function FlightsPage() {
 						>
 							<div className="flex items-center gap-2">
 								{a.domain && <BrandLogo domain={a.domain} name={a.name} size={20} />}
-								<span className="text-sm font-medium text-text-primary">{a.name}</span>
-								<span className="rounded bg-primary-50 px-1.5 py-0.5 text-xs text-primary-600">
+								<span className="type-body font-medium text-text-primary">{a.name}</span>
+								<span className="type-badge rounded bg-primary-50 px-1.5 py-0.5 text-primary-600">
 									{a.type}
 								</span>
 							</div>
-							<p className="mt-1 text-sm text-text-secondary">{a.description}</p>
+							<p className="mt-1 type-body text-text-secondary">{a.description}</p>
 						</div>
 					))}
 				</div>
@@ -102,7 +102,7 @@ export default function FlightsPage() {
 			<SectionCard title="Booking Tips">
 				<ul className="space-y-2">
 					{flightsContent.bookingTips.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-text-primary">
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
 							<span className="text-text-secondary shrink-0">•</span>
 							{tip}
 						</li>
@@ -121,7 +121,7 @@ export default function FlightsPage() {
 				/>
 				<div className="mt-3 space-y-1">
 					{flightsContent.majorAirports.filter(a => a.note).map((a) => (
-						<p key={a.city} className="text-xs text-text-secondary">
+						<p key={a.city} className="type-caption text-text-secondary">
 							<span className="font-medium">{a.city}:</span> {a.note}
 						</p>
 					))}

@@ -15,13 +15,13 @@ export function ComparisonTable({
 }) {
 	return (
 		<div className="overflow-x-auto">
-			<table className="w-full min-w-max text-sm border-collapse">
+			<table className="type-body w-full min-w-max border-collapse">
 				<thead>
 					<tr className="border-b border-border text-left">
 						{headers.map((h, i) => (
 							<th
 								key={h}
-								className={`pb-2 pr-4 font-medium text-text-secondary ${i === 0 ? "pl-3" : ""} ${i === headers.length - 1 ? "pr-3" : ""} ${i === highlightColumn ? "text-primary-600" : ""}`}
+								className={`type-caption pb-2 pr-4 font-medium text-text-secondary ${i === 0 ? "pl-3" : ""} ${i === headers.length - 1 ? "pr-3" : ""} ${i === highlightColumn ? "text-primary-600" : ""}`}
 							>
 								{h}
 							</th>
@@ -40,7 +40,7 @@ export function ComparisonTable({
 										<span className="inline-flex items-center gap-2">
 											<BrandLogo domain={logoDomains[rowIndex]!} name={cell} size={20} />
 											{providerUrls?.[rowIndex] ? (
-												<a href={providerUrls[rowIndex]} target="_blank" rel="noopener noreferrer" className="underline decoration-border hover:decoration-text-primary">
+												<a href={providerUrls[rowIndex]} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">
 													{cell}
 												</a>
 											) : (

@@ -106,15 +106,15 @@ export function HomePage({
 	return (
 		<main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-12">
 			{/* Block 1: Headline */}
-			<h1 className="text-2xl sm:text-[32px] font-bold leading-tight text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				Your guide to visiting China, right now.
 			</h1>
 
 			{/* Block 2: Country Detector */}
 			<div className="mt-4 sm:mt-6">
 				<div className="mb-2">
-					<p className="text-sm font-medium text-text-primary">{detectorSummary}</p>
-					<p className="mt-1 text-[13px] text-text-secondary">{detectorMetaLine}</p>
+					<p className="type-body font-medium text-text-primary">{detectorSummary}</p>
+					<p className="mt-1 type-caption text-text-secondary">{detectorMetaLine}</p>
 				</div>
 				<CountryDetector
 					countries={countryList}
@@ -170,7 +170,7 @@ export function HomePage({
 
 			{/* Block 5: Platform Navigation Cards */}
 			<div className="mt-6 sm:mt-8">
-				<p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
+				<p className="mb-3 type-kicker text-text-secondary">
 					More Planning
 				</p>
 				<div className="grid grid-cols-1 min-[320px]:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -200,10 +200,10 @@ export function HomePage({
 
 			<div className="mt-6 sm:mt-8">
 				<div className="mb-3 flex items-center justify-between gap-3">
-					<p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
+					<p className="type-kicker text-text-secondary">
 						Recent Updates
 					</p>
-					<Link href="/updates" className="text-sm text-primary-600 hover:underline">
+					<Link href="/updates" className="type-body text-primary-600 hover:underline">
 						View archive →
 					</Link>
 				</div>

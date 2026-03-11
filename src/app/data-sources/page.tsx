@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 export default function DataSourcesPage() {
 	return (
 		<DetailPageLayout backHref="/" backLabel="← Back to home">
-			<h1 className="text-2xl font-bold text-text-primary sm:text-3xl">
+			<h1 className="type-h1 text-text-primary">
 				Data Sources
 			</h1>
 
 			<SectionCard title="Source Approach">
-				<p className="text-sm leading-6 text-text-secondary">
+				<p className="type-body text-text-secondary">
 					The site prefers official Chinese government, ministry, railway,
 					airline, metro, telecom, and payment-provider sources wherever
 					possible. Travel-facing policy changes are added as structured content,
@@ -26,7 +26,7 @@ export default function DataSourcesPage() {
 			</SectionCard>
 
 			<SectionCard title="Source Categories">
-				<ul className="space-y-2 text-sm text-text-secondary">
+				<ul className="space-y-2 type-body text-text-secondary">
 					<li>
 						Visa and entry: Chinese government, immigration, embassy, and
 						consular sources
@@ -47,7 +47,7 @@ export default function DataSourcesPage() {
 			</SectionCard>
 
 			<SectionCard title="What You Can Verify">
-				<ul className="space-y-2 text-sm text-text-secondary">
+				<ul className="space-y-2 type-body text-text-secondary">
 					<li>
 						Visa detail pages list official sources and a last-verified date for
 						each supported country.
@@ -62,7 +62,7 @@ export default function DataSourcesPage() {
 						options and should still be cross-checked before departure.
 					</li>
 				</ul>
-				<p className="mt-4 text-sm text-text-secondary">
+				<p className="mt-4 type-body text-text-secondary">
 					See the live archive on{" "}
 					<Link href="/updates" className="text-primary-600 hover:underline">
 						/updates
@@ -72,7 +72,7 @@ export default function DataSourcesPage() {
 			</SectionCard>
 
 			<SectionCard title="Verification Limits">
-				<p className="text-sm leading-6 text-text-secondary">
+				<p className="type-body text-text-secondary">
 					Even when a page is maintained and sourced, traveler-facing conditions
 					can still change quickly. Payment acceptance, metro gate support,
 					airline handling, and local enforcement can vary by city, port, or

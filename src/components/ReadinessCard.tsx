@@ -28,13 +28,13 @@ export function ReadinessCard({
 				<span
 					className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${statusDotColor[status]}`}
 				/>
-				<span className="ml-2 text-base font-semibold text-text-primary sm:text-lg">
+				<span className="ml-2 type-h3 text-text-primary">
 					{title}
 				</span>
 			</div>
 
 			{/* Row 2: Conclusion */}
-			<p className="mt-2 text-[13px] text-text-secondary sm:text-sm">
+			<p className="mt-2 type-caption text-text-secondary">
 				{conclusion}
 			</p>
 
@@ -42,12 +42,12 @@ export function ReadinessCard({
 			{ctaHref ? (
 				<Link
 					href={ctaHref}
-					className="mt-auto pt-3 inline-block text-[13px] text-primary-600 hover:underline sm:text-sm"
+					className="mt-auto inline-block pt-3 type-caption text-primary-600 hover:underline"
 				>
 					{ctaText}
 				</Link>
 			) : (
-				<span className="mt-auto pt-3 inline-block text-[13px] text-primary-600 sm:text-sm opacity-50 cursor-default">
+				<span className="mt-auto inline-block cursor-default pt-3 type-caption text-primary-600 opacity-50">
 					{ctaText}
 				</span>
 			)}

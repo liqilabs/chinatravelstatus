@@ -33,8 +33,8 @@ export function StatusGrid({
 					{item.domain && (
 						<BrandLogo domain={item.domain} name={item.name} size={16} />
 					)}
-					<span className="text-sm text-text-primary truncate">{item.name}</span>
-					<span className="ml-auto text-xs text-text-secondary shrink-0">
+					<span className="type-body truncate text-text-primary">{item.name}</span>
+					<span className="ml-auto shrink-0 type-caption text-text-secondary">
 						{statusLabel[item.status]}
 					</span>
 				</div>

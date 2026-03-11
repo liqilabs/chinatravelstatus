@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 export default function ContactPage() {
 	return (
 		<DetailPageLayout backHref="/" backLabel="← Back to home">
-			<h1 className="text-2xl font-bold text-text-primary sm:text-3xl">
+			<h1 className="type-h1 text-text-primary">
 				Contact
 			</h1>
 
 			<SectionCard title="Corrections And Updates">
-				<p className="text-sm leading-6 text-text-secondary">
+				<p className="type-body text-text-secondary">
 					If you spot outdated guidance, broken links, or a source that should be
 					updated, send it through the project issue tracker. Include the page
 					URL, what looks wrong, and the official source if you have one.
 				</p>
-				<p className="mt-4 text-sm">
+				<p className="mt-4 type-body">
 					<a
 						href="https://github.com/liqiorg/chinatravelstatus/issues"
 						target="_blank"
@@ -34,7 +34,7 @@ export default function ContactPage() {
 			</SectionCard>
 
 			<SectionCard title="What Helps Most">
-				<ul className="space-y-2 text-sm text-text-secondary">
+				<ul className="space-y-2 type-body text-text-secondary">
 					<li>The exact page URL or route where the problem appears</li>
 					<li>A short explanation of what looks outdated or incorrect</li>
 					<li>The official source link, document, or announcement date</li>
@@ -43,7 +43,7 @@ export default function ContactPage() {
 			</SectionCard>
 
 			<SectionCard title="Before You Send A Correction">
-				<p className="text-sm leading-6 text-text-secondary">
+				<p className="type-body text-text-secondary">
 					Prefer official sources over screenshots, social posts, or second-hand
 					reports. If your report is based on a city-specific practice, include
 					the city, station, airport, or provider so the update can be scoped

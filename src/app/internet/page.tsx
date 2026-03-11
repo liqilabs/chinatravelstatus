@@ -22,16 +22,16 @@ export default function InternetPage() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(internetContent.faq) }}
 			/>
-			<h1 className="text-2xl sm:text-3xl font-bold text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				Internet in China: What Works & What Doesn&apos;t
 			</h1>
 
 			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="text-sm font-medium text-primary-700 mb-2">Quick Answer</p>
+				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
 				<ul className="space-y-1">
 					{internetContent.quickAnswer.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-primary-700">
-							<span className="shrink-0">→</span>
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
+							<span className="shrink-0 text-primary-600">→</span>
 							{tip}
 						</li>
 					))}
@@ -39,7 +39,7 @@ export default function InternetPage() {
 			</div>
 
 			<SectionCard title="Blocked & Available Services on Local Networks">
-				<p className="text-xs text-text-secondary mb-3">
+				<p className="mb-3 type-caption text-text-secondary">
 					Status on local mainland Chinese networks. With a roaming eSIM, most blocked services usually remain accessible.
 				</p>
 				<StatusGrid items={internetContent.blockedServices} />
@@ -48,7 +48,7 @@ export default function InternetPage() {
 			<SectionCard title="Why eSIM Roaming Works">
 				<ul className="space-y-2">
 					{internetContent.whyEsim.map((point) => (
-						<li key={point} className="flex gap-2 text-sm text-text-primary">
+						<li key={point} className="type-body flex gap-2 text-text-primary">
 							<span className="text-primary-600 shrink-0">✓</span>
 							{point}
 						</li>
@@ -63,7 +63,7 @@ export default function InternetPage() {
 					logoDomains={internetContent.esimComparison.map((e) => e.domain)}
 					providerUrls={internetContent.esimComparison.map((e) => e.url)}
 				/>
-				<p className="mt-3 text-xs text-text-secondary">
+				<p className="mt-3 type-caption text-text-secondary">
 					Prices checked {internetContent.esimLastVerified}. Visit provider sites for current plans.
 				</p>
 			</SectionCard>
@@ -83,14 +83,14 @@ export default function InternetPage() {
 								{app.domain && (
 									<BrandLogo domain={app.domain} name={app.name} size={20} type={app.logoType} />
 								)}
-								<span className="text-sm font-medium text-text-primary">
+								<span className="type-body font-medium text-text-primary">
 									{app.name}
 								</span>
-								<span className="rounded bg-primary-50 px-1.5 py-0.5 text-xs text-primary-600">
+								<span className="type-badge rounded bg-primary-50 px-1.5 py-0.5 text-primary-600">
 									{app.category}
 								</span>
 							</div>
-							<p className="mt-1 text-sm text-text-secondary">
+							<p className="mt-1 type-body text-text-secondary">
 								{app.description}
 							</p>
 						</div>
@@ -101,7 +101,7 @@ export default function InternetPage() {
 			<SectionCard title="Offline Preparation">
 				<ul className="space-y-2">
 					{internetContent.offlinePrep.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-text-primary">
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
 							<span className="text-text-secondary shrink-0">•</span>
 							{tip}
 						</li>

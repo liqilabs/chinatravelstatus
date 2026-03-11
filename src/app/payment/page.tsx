@@ -31,16 +31,16 @@ export default async function PaymentPage() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(paymentContent.faq) }}
 			/>
-			<h1 className="text-2xl sm:text-3xl font-bold text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				Payment in China: A Foreign Tourist&apos;s Guide
 			</h1>
 
 			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="text-sm font-medium text-primary-700 mb-2">Quick Answer</p>
+				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
 				<ul className="space-y-1">
 					{paymentContent.quickAnswer.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-primary-700">
-							<span className="shrink-0">→</span>
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
+							<span className="shrink-0 text-primary-600">→</span>
 							{tip}
 						</li>
 					))}
@@ -50,7 +50,7 @@ export default async function PaymentPage() {
 			<SectionCard title="Setting Up Alipay">
 				<div className="flex items-center gap-2 mb-4">
 					<BrandLogo domain="alipay.com" name="Alipay" size={24} />
-					<span className="text-sm font-medium text-text-primary">Alipay (支付宝)</span>
+					<span className="type-body font-medium text-text-primary">Alipay (支付宝)</span>
 				</div>
 				<StepList steps={paymentContent.alipaySteps} />
 			</SectionCard>
@@ -58,9 +58,9 @@ export default async function PaymentPage() {
 			<SectionCard title="Setting Up WeChat Pay">
 				<div className="flex items-center gap-2 mb-4">
 					<BrandLogo domain="wechat.com" name="WeChat Pay" size={24} />
-					<span className="text-sm font-medium text-text-primary">WeChat Pay (微信支付)</span>
+					<span className="type-body font-medium text-text-primary">WeChat Pay (微信支付)</span>
 				</div>
-				<p className="text-sm text-text-secondary mb-4">
+				<p className="mb-4 type-body text-text-secondary">
 					{paymentContent.wechatPay.description}
 				</p>
 				<StepList steps={paymentContent.wechatPay.steps} />
@@ -75,9 +75,9 @@ export default async function PaymentPage() {
 						>
 							<div className="flex items-center gap-2">
 								<span className="text-lg shrink-0">{s.icon}</span>
-								<span className="text-sm text-text-primary">{s.scenario}</span>
+								<span className="type-body text-text-primary">{s.scenario}</span>
 							</div>
-							<span className="sm:ml-auto text-xs text-text-secondary shrink-0 pl-7 sm:pl-0">
+							<span className="sm:ml-auto shrink-0 pl-7 type-caption text-text-secondary sm:pl-0">
 								{s.recommendation}
 							</span>
 						</div>
@@ -86,11 +86,11 @@ export default async function PaymentPage() {
 			</SectionCard>
 
 			<SectionCard title="Direct Foreign Card Acceptance">
-				<p className="text-sm text-text-secondary mb-3">
+				<p className="mb-3 type-body text-text-secondary">
 					Swiping your physical Visa / Mastercard directly — not via Alipay or WeChat Pay.
 				</p>
 				<StatusGrid items={paymentContent.foreignCardAcceptance} />
-				<p className="mt-3 text-xs text-text-secondary">
+				<p className="mt-3 type-caption text-text-secondary">
 					{paymentContent.foreignCardNote}
 				</p>
 			</SectionCard>
@@ -99,26 +99,26 @@ export default async function PaymentPage() {
 				<div className="rounded-xl border border-border bg-bg-card p-4">
 					<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 						<div>
-							<p className="text-sm font-medium text-text-secondary">
+							<p className="type-caption font-medium text-text-secondary">
 								Indicative mid-market rate
 							</p>
 							<p className="mt-1 text-2xl font-semibold text-text-primary sm:text-3xl">
 								1 USD = {formatUsdCnyRate(exchangeRate.rate)} CNY
 							</p>
 						</div>
-						<span className="inline-flex w-fit rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700">
+						<span className="type-badge inline-flex w-fit rounded-full bg-primary-50 px-3 py-1 text-primary-700">
 							{exchangeRate.baseCurrency} → {exchangeRate.targetCurrency}
 						</span>
 					</div>
-					<p className="mt-3 text-sm text-text-secondary">
+					<p className="mt-3 type-body text-text-secondary">
 						Use this as a planning reference for cash backup and card top-ups, not as a guaranteed settlement rate.
 					</p>
-					<p className="mt-2 text-xs text-text-secondary">{exchangeRateMeta}</p>
+					<p className="mt-2 type-caption text-text-secondary">{exchangeRateMeta}</p>
 				</div>
 
 				<ul className="mt-4 space-y-2">
 					{paymentContent.exchangeTips.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-text-primary">
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
 							<span className="text-text-secondary shrink-0">•</span>
 							{tip}
 						</li>
