@@ -36,7 +36,8 @@ export default function PaymentPage() {
 			</SectionCard>
 
 			<SectionCard title="When You Need Cash">
-				<div className="space-y-2">
+				<div className="overflow-x-auto">
+				<div className="space-y-2 min-w-max">
 					{paymentContent.cashScenarios.map((s) => (
 						<div
 							key={s.scenario}
@@ -48,6 +49,7 @@ export default function PaymentPage() {
 							</span>
 						</div>
 					))}
+				</div>
 				</div>
 			</SectionCard>
 

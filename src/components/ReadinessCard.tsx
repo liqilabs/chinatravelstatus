@@ -26,7 +26,7 @@ export function ReadinessCard({
 			{/* Row 1: Status dot + Title */}
 			<div className="flex items-center">
 				<span
-					className={`inline-block h-2.5 w-2.5 rounded-full ${statusDotColor[status]}`}
+					className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${statusDotColor[status]}`}
 				/>
 				<span className="ml-2 text-base font-semibold text-text-primary sm:text-lg">
 					{title}

@@ -9,7 +9,7 @@ export function ComparisonTable({
 }) {
 	return (
 		<div className="overflow-x-auto">
-			<table className="w-full text-sm border-collapse">
+			<table className="w-full min-w-max text-sm border-collapse">
 				<thead>
 					<tr className="border-b border-border text-left">
 						{headers.map((h, i) => (

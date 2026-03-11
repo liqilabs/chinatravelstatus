@@ -8,7 +8,7 @@ export function AllOptionsTable({ options }: { options: VisaOptionRow[] }) {
 			</h2>
 
 			<div className="mt-4 overflow-x-auto">
-				<table className="w-full text-sm border-collapse">
+				<table className="w-full min-w-max text-sm border-collapse">
 					<thead>
 						<tr className="border-b border-border text-left">
 							<th className="pb-2 pr-4 font-medium text-text-secondary">
