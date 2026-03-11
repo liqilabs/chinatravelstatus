@@ -28,7 +28,7 @@ export default function PaymentPage() {
 				<StepList steps={paymentContent.alipaySteps} />
 			</SectionCard>
 
-			<SectionCard title="WeChat Pay">
+			<SectionCard title="Setting Up WeChat Pay">
 				<p className="text-sm text-text-secondary mb-4">
 					{paymentContent.wechatPay.description}
 				</p>
