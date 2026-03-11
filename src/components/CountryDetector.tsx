@@ -43,13 +43,6 @@ export function CountryDetector({
 		setHighlightIndex(0);
 	}, [search]);
 
-	// Focus input when dropdown opens
-	useEffect(() => {
-		if (isOpen) {
-			inputRef.current?.focus();
-		}
-	}, [isOpen]);
-
 	// Scroll highlighted item into view
 	useEffect(() => {
 		if (!isOpen || !listRef.current) return;
