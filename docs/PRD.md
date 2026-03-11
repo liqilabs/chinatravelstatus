@@ -2,8 +2,8 @@
 
 > The guide for foreigners visiting China
 
-**Version:** 1.1
-**Date:** 2026-03-07
+**Version:** 1.2
+**Date:** 2026-03-11
 **Status:** Draft
 
 ---
@@ -37,6 +37,9 @@ Zero reading required. Status lights tell you what works, what doesn't, and what
 
 ```
 Homepage (Dashboard)
+├── Shared shell
+│   ├── Header navigation
+│   └── Footer trust block
 ├── First screen
 │   ├── Country Detector (Hero)      ← IP-based personalization
 │   ├── Entry Status Panel
@@ -49,6 +52,9 @@ Homepage (Dashboard)
     └── Live Updates Feed
 
 Detail Pages (SEO)
+├── Shared shell
+│   ├── Header navigation
+│   └── Footer trust block
 ├── /visa/:country-slug              ← per-country visa info
 ├── /flights                         ← flight info for foreigners
 ├── /hotels                          ← hotel booking guide
@@ -61,6 +67,68 @@ Detail Pages (SEO)
 ---
 
 ## 3. Feature Specifications
+
+### 3.0 Platform Shell
+
+**Priority:** P1
+**Delivery phase:** Phase 2 expansion item; important cross-page UX priority, but not launch-blocking for Phase 1
+**Position:** Outside homepage first-screen scope; shared across homepage and detail pages
+
+The platform shell provides navigation and trust support for the whole site. It must stay visually secondary to the homepage first-screen and must not absorb any visa, payment, or country-detector logic.
+Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-shell-v1.md) as the implementation brief for the first shell pass; PRD, wireframe, and design-system rules remain the source of truth.
+
+#### Header
+
+- Includes brand link to homepage
+- Includes a small set of primary routes for already-live modules only
+- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
+- Must not repeat country detection, visa verdicts, or any other dashboard state
+- Must not look like a marketing-site hero or a full sitemap bar
+- May use one secondary row only when the route count cannot fit cleanly in one row
+
+**Default route priority:**
+- `/payment`
+- `/internet`
+- `/transport`
+- `/updates`
+
+**Secondary routes when needed:**
+- `/flights`
+- `/hotels`
+
+#### Footer
+
+- Includes trust/support content before navigation density
+- Minimum content:
+  - About
+  - Data sources
+  - Contact
+  - Disclaimer text
+- Footer should not become a second primary navigation bar
+- Language selector remains future scope only
+
+#### Shell Rules
+
+- The homepage first-screen remains: headline, country detector, visa summary card, payment card, internet card
+- Header and footer live outside that first-screen height budget
+- Shell copy must reinforce the product as a structured, regularly maintained dashboard, not a real-time alert system
+- Recommended short shell copy: `Structured, regularly maintained travel status for foreign visitors to China.`
+- If a trust link destination does not yet have a dedicated page, the only acceptable temporary destinations are:
+  - homepage anchor to an explicit trust section
+  - dedicated placeholder page
+  - external official source page
+- Temporary destinations must not be dead links, generic repeats of top nav, or undocumented placeholders
+- Do not add dropdown menus, hamburger menus, or multi-level navigation in the first shell iteration unless the route count makes a flat layout impossible
+- Only link to routes or destinations that already exist
+
+#### Acceptance Criteria
+
+- Brand is visible, but the homepage H1 remains the primary visual focus
+- Header is useful for cross-page movement without overpowering page content
+- Footer provides trust/disclaimer support, not just repeated links
+- Footer minimum implementation includes actual destinations or explicit temporary destinations for About, Data sources, and Contact
+- Shell behavior is consistent on homepage and detail pages
+- Shell does not introduce new product claims that exceed the documented data model or maintenance process
 
 ### 3.1 Country Detector (Hero Section)
 
@@ -753,6 +821,7 @@ For current delivery status and completed implementation milestones, use `tasks/
 - [ ] Hotels panel + `/hotels` detail page
 - [ ] Transport Status panel + `/transport` detail page
 - [ ] Live Updates feed + `/updates` archive
+- [ ] Global shell alignment: shared header/footer with trust-oriented footer content
 - [ ] All countries visa data (~200 countries)
 - [ ] Activities affiliate integration (GetYourGuide)
 - [ ] Travel insurance affiliate integration (World Nomads)

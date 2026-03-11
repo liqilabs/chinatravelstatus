@@ -2,8 +2,8 @@
 
 > This document defines the visual foundation, component specs, and design rules for ChinaTravelStatus.
 
-**Version:** 1.1
-**Date:** 2026-03-07
+**Version:** 1.2
+**Date:** 2026-03-11
 **Status:** Frozen
 
 ---
@@ -278,6 +278,49 @@ This is the core differentiator from competitors. Must be unified across all pan
 | Duration | 150ms | All hover/focus transitions |
 | Easing | ease | Standard |
 | Scope | Hover and focus only | No page-load animations, no scroll-triggered effects |
+
+### 6.5 Platform Shell
+
+The shared site header and footer are product shell, not content destinations. They should support wayfinding and trust without becoming the visual focus.
+
+#### Header
+
+| Property | Spec |
+|----------|------|
+| Background | `bg-page` or `bg-card` with subtle separation only |
+| Divider | 1px `border` bottom line |
+| Brand title | 16px / 600 |
+| Brand support line | 12px / `text-secondary`, one short line only |
+| Nav links | Body or caption size, text-link treatment |
+| Active state | Color + underline/border cue, not large filled pills |
+
+Rules:
+- Keep header visually quieter than page H1
+- Avoid oversized badges, chips, or CTA-like nav items
+- No sticky behavior by default
+- No heavy shadow, no promotional gradient, no marketing copy
+- First shell iteration targets 4 primary links, with up to 2 secondary links only when needed
+- Route count should remain small enough for a flat wrap layout
+
+#### Footer
+
+| Property | Spec |
+|----------|------|
+| Background | `bg-card` |
+| Divider | 1px `border` top line |
+| Section label | 11px uppercase label is allowed for trust grouping |
+| About copy | One short paragraph maximum |
+| Disclaimer | 12px–13px, `text-secondary` |
+
+Rules:
+- Footer should prioritize trust/support information over navigation density
+- Include disclaimer text in the first footer iteration
+- Avoid repeating the full primary navigation set
+- Footer copy should feel calm and factual, not legalistic or promotional
+
+#### Recommended Shell / Supporting Copy
+
+- Recommended short shell/supporting copy: `Structured, regularly maintained travel status for foreign visitors to China.`
 
 ---
 
