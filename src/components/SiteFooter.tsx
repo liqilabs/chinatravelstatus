@@ -4,9 +4,9 @@ import { trustShellLinks } from "@/data/shell";
 export function SiteFooter() {
 	const year = new Date().getFullYear();
 
-	return (
+		return (
 		<footer className="mt-12 border-t border-border bg-bg-card">
-			<div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+			<div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
 				<div className="px-1 py-1 sm:px-0 sm:py-0">
 					<div className="grid gap-6 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:items-start">
 						<div>
@@ -14,8 +14,8 @@ export function SiteFooter() {
 								China Travel Status
 							</p>
 							<p className="mt-2 max-w-xl type-caption text-text-secondary">
-								Structured, regularly maintained travel status for foreign visitors
-								to China.
+								Structured travel guidance for foreign visitors planning entry,
+								payment, internet, and transport in China.
 							</p>
 						</div>
 
@@ -37,8 +37,7 @@ export function SiteFooter() {
 
 				<div className="mt-6 border-t border-border pt-4 sm:flex sm:items-start sm:justify-between sm:gap-6">
 					<p className="max-w-xl type-caption text-text-secondary">
-						Disclaimer: Travel rules and payment support can change. Check
-						official sources before booking.
+						Regularly updated, but verify official sources before booking.
 					</p>
 					<p className="mt-3 w-fit whitespace-nowrap type-caption text-text-secondary sm:ml-auto sm:mt-0 sm:text-right">
 						© {year} China Travel Status
