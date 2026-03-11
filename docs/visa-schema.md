@@ -30,6 +30,7 @@ interface CountryVisaData {
     policyEnd: string | null       // ISO date, null if permanent (bilateral)
     purposes: string[]             // e.g. ["tourism", "business", "family_visit", "transit"]
     passportValidity: number       // months required, e.g. 6
+    stayLimitNote: string | null   // optional note, e.g. "90 days within every 180-day period"
   }
 
   // ── Transit Visa-Free ──
@@ -37,7 +38,8 @@ interface CountryVisaData {
     eligible: boolean
     maxStay: number | null         // hours, e.g. 240
     requiresThirdCountry: boolean  // must have onward ticket to third country
-    ports: string[]                // available port cities, e.g. ["Beijing", "Shanghai"]
+    samplePorts: string[]          // representative port cities, e.g. ["Beijing", "Shanghai"]
+    totalPorts: number | null      // official total count, e.g. 65
     regions: number | null         // number of provinces, e.g. 24
     passportValidity: number       // months required, e.g. 3
   }
@@ -82,19 +84,21 @@ interface SeasonalHint {
   "name": "United States",
   "emoji": "🇺🇸",
   "visaFree": {
-    "eligible": true,
-    "type": "unilateral",
-    "maxStay": 30,
-    "policyStart": "2024-11-30",
-    "policyEnd": "2026-12-31",
-    "purposes": ["tourism", "business", "family_visit", "exchange", "transit"],
-    "passportValidity": 6
+    "eligible": false,
+    "type": null,
+    "maxStay": null,
+    "policyStart": null,
+    "policyEnd": null,
+    "purposes": [],
+    "passportValidity": 6,
+    "stayLimitNote": null
   },
   "transitVisaFree": {
     "eligible": true,
     "maxStay": 240,
     "requiresThirdCountry": true,
-    "ports": ["Beijing", "Shanghai", "Guangzhou", "Shenzhen", "Chengdu", "Xi'an", "Kunming", "Xiamen", "Qingdao", "Wuhan"],
+    "samplePorts": ["Beijing", "Shanghai", "Guangzhou", "Shenzhen", "Chengdu", "Xi'an", "Kunming", "Xiamen", "Qingdao", "Wuhan"],
+    "totalPorts": 65,
     "regions": 24,
     "passportValidity": 3
   },
@@ -114,8 +118,8 @@ interface SeasonalHint {
       "url": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html"
     }
   ],
-  "lastVerified": "2026-03-01",
-  "notes": "Added to unilateral visa-free list in November 2024"
+  "lastVerified": "2026-03-11",
+  "notes": "No current unilateral or bilateral visa-free policy for ordinary passport holders; 240-hour transit is the simplified option."
 }
 ```
 
@@ -246,7 +250,7 @@ function generateDashboard(country: CountryVisaData): DashboardOutput {
     alternatives.push("Mutual visa-free entry available")
   }
   if (bestMethod.priority !== 3 && country.transitVisaFree.eligible) {
-    alternatives.push(`240-hour transit visa-free (at ${country.transitVisaFree.ports.length}+ ports)`)
+    alternatives.push(`240-hour transit visa-free (at ${country.transitVisaFree.totalPorts}+ ports)`)
   }
 
   return {
@@ -274,12 +278,12 @@ function generateDashboard(country: CountryVisaData): DashboardOutput {
 
 | # | Country | Visa-Free | Transit | Expected Difficulty | Expected Best Method | Priority |
 |---|---------|-----------|---------|--------------------|--------------------|----------|
-| 1 | 🇺🇸 United States | ✅ Unilateral 30d | ✅ 240h | Easy | 30-day visa-free | P1 |
+| 1 | 🇺🇸 United States | ❌ | ✅ 240h | Medium | 240h transit | P3 |
 | 2 | 🇬🇧 United Kingdom | ✅ Unilateral 30d | ✅ 240h | Easy | 30-day visa-free | P1 |
 | 3 | 🇸🇬 Singapore | ✅ Bilateral 30d | ✅ 240h | Easy | Mutual visa-free | P2 |
 | 4 | 🇹🇭 Thailand | ✅ Bilateral 30d | ❌ | Easy | Mutual visa-free | P2 |
 | 5 | 🇲🇽 Mexico | ❌ | ✅ 240h | Medium | 240h transit | P3 |
-| 6 | 🇺🇦 Ukraine | ❌ | ✅ 240h | Medium | 240h transit | P3 |
+| 6 | 🇮🇩 Indonesia | ❌ | ✅ 240h | Medium | 240h transit | P3 |
 | 7 | 🇦🇺 Australia | ✅ Unilateral 30d | ✅ 240h | Easy | 30-day visa-free | P1 |
 | 8 | 🇮🇳 India | ❌ | ❌ | Hard | L visa application | P4 |
 | 9 | 🇳🇬 Nigeria | ❌ | ❌ | Hard | L visa application | P4 |
@@ -287,26 +291,23 @@ function generateDashboard(country: CountryVisaData): DashboardOutput {
 
 ### Expected Dashboard Outputs
 
-#### 1. United States (P1 — Unilateral Visa-Free)
+#### 1. United States (P3 — Transit Only)
 
 ```
 Can you visit China?
-🇺🇸 United States → ✅ Yes, visa-free (30 days)
-Entry difficulty: Easy
+🇺🇸 United States → ⚠️ Transit visa-free only (240h)
+Entry difficulty: Medium
 
 ── Best Entry Method ──
-Use 30-day visa-free entry.
-No visa application needed.
+Use 240-hour transit visa-free via major cities.
+Requires onward ticket to a third country.
 
-Policy: Unilateral visa-free (temporary)
-Valid until: December 31, 2026
-Passport validity: 6+ months required
-
-Also eligible for:
-✅ 240-hour transit visa-free (at 10+ ports)
+Policy: 240-hour transit visa-free
+Passport validity: 3+ months required
+Available at 65 ports across 24 regions
 
 Source: Chinese Ministry of Foreign Affairs
-Last verified: 2026-03-01
+Last verified: 2026-03-11
 ```
 
 #### 3. Singapore (P2 — Bilateral Mutual)
@@ -325,10 +326,10 @@ Valid until: Permanent
 Passport validity: 6+ months required
 
 Also eligible for:
-✅ 240-hour transit visa-free (at 10+ ports)
+✅ 240-hour transit visa-free (at 65 ports)
 
 Source: Chinese Ministry of Foreign Affairs
-Last verified: 2026-03-01
+Last verified: 2026-03-11
 ```
 
 #### 5. Mexico (P3 — Transit Only)
@@ -349,7 +350,7 @@ Available at 65 ports across 24 provinces
 ⚠️ Cannot be used for round-trip (A → China → A)
 
 Source: National Immigration Administration
-Last verified: 2026-03-01
+Last verified: 2026-03-11
 ```
 
 #### 8. India (P4 — Visa Required)
@@ -415,12 +416,12 @@ Expected: Display "Valid until: Permanent" — not "Valid until: null" or empty.
 
 Expected: Display "Contact embassy for processing time." — not crash or show "null–null days".
 
-#### Edge Case 3: `ports = []` (Transit eligible but no specific ports listed yet)
+#### Edge Case 3: `samplePorts = []` (Transit eligible but no example ports listed yet)
 
 ```json
 {
   "code": "UA",
-  "transitVisaFree": { "eligible": true, "ports": [] }
+  "transitVisaFree": { "eligible": true, "samplePorts": [], "totalPorts": 65 }
 }
 ```
 

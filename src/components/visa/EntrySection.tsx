@@ -55,28 +55,12 @@ export function EntrySection({
 				<p className="mt-3 text-sm text-text-secondary">
 					{dashboard.supportingDetail}
 				</p>
-			</div>
+				</div>
 
-			<div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
-				<span>Last verified: {lastVerified}</span>
-				{sources.map((s) => (
-					<span key={s.authority}>
-						Source:{" "}
-						{s.url ? (
-							<a
-								href={s.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="text-primary-600 hover:underline"
-							>
-								{s.authority}
-							</a>
-						) : (
-							s.authority
-						)}
-					</span>
-				))}
-			</div>
-		</section>
-	);
-}
+				<div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
+					<span>Last verified: {lastVerified}</span>
+					<span>{sources.length} source{sources.length === 1 ? "" : "s"} listed below</span>
+				</div>
+			</section>
+		);
+	}

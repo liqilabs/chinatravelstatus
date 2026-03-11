@@ -12,8 +12,8 @@ export function SourceAttribution({
 			</h2>
 
 			<div className="mt-2 space-y-1">
-				{sources.map((s) => (
-					<p key={s.authority} className="text-sm text-text-secondary">
+					{sources.map((s) => (
+						<p key={`${s.authority}-${s.url ?? ""}`} className="text-sm text-text-secondary">
 						{s.url ? (
 							<a
 								href={s.url}

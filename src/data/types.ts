@@ -40,13 +40,15 @@ export interface CountryVisaData {
     policyEnd: string | null; // null if permanent
     purposes: string[];
     passportValidity: number; // months
+    stayLimitNote: string | null;
   };
 
   transitVisaFree: {
     eligible: boolean;
     maxStay: number | null; // hours
     requiresThirdCountry: boolean;
-    ports: string[];
+    samplePorts: string[];
+    totalPorts: number | null;
     regions: number | null;
     passportValidity: number; // months
   };
@@ -108,7 +110,8 @@ export interface VisaDetailData {
   };
   entryPorts: {
     available: boolean;
-    ports: string[];
+    samplePorts: string[];
+    totalPorts: number | null;
     regionCount: number | null;
     restriction: string | null;
   };

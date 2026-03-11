@@ -1,9 +1,10 @@
 import type { CountryVisaData } from "./types";
 
-// ── Transit visa-free ports (shared across eligible countries) ──
-// Schema example lists 10 major ports; we include the most commonly referenced ones.
+type Source = CountryVisaData["sources"][number];
 
-const transitPorts = [
+const LAST_VERIFIED = "2026-03-11";
+
+const transitSamplePorts = [
   "Beijing",
   "Shanghai",
   "Guangzhou",
@@ -16,400 +17,136 @@ const transitPorts = [
   "Wuhan",
 ];
 
-// ── US: Easy (unilateral visa-free 30 days) ──
+const unilateralPurposes = ["tourism", "business", "family_visit", "exchange", "transit"];
+const bilateralPurposes = ["tourism", "business", "family_visit", "transit"];
+const easyVisaTypes = [
+  { code: "L", name: "Tourist", description: "For tourism purposes" },
+  { code: "M", name: "Business", description: "For business activities" },
+];
+const standardVisaTypes = [
+  { code: "L", name: "Tourist", description: "For tourism purposes" },
+  { code: "M", name: "Business", description: "For business activities" },
+  { code: "F", name: "Exchange", description: "For exchange visits" },
+];
 
-const us: CountryVisaData = {
-  code: "US",
-  name: "United States",
-  emoji: "\u{1F1FA}\u{1F1F8}",
-  visaFree: {
-    eligible: true,
-    type: "unilateral",
-    maxStay: 30,
-    policyStart: "2024-11-30",
-    policyEnd: "2026-12-31",
-    purposes: ["tourism", "business", "family_visit", "exchange", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
+const sourceUnilateral2025Faq: Source = {
+  authority: "Chinese MFA visa-free FAQ for ordinary passports",
+  url: "https://cs.mfa.gov.cn/wgrlh/lhqz/wd/202511/t20251110_11749822.shtml",
+};
+const sourceUnilateral2024Group: Source = {
+  authority: "Chinese MFA briefing on the 38-country visa-free expansion",
+  url: "https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202411/t20241122_11531664.html",
+};
+const sourceUnilateralLatam: Source = {
+  authority: "Chinese MFA briefing on visa-free entry for Brazil, Argentina, Chile, Peru, and Uruguay",
+  url: "https://www.mfa.gov.cn/eng/xw/fyrbt/202505/t20250515_11623657.html",
+};
+const sourceUnilateralGcc: Source = {
+  authority: "Chinese MFA briefing on visa-free entry for Saudi Arabia, Oman, Kuwait, and Bahrain",
+  url: "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/lxjzh/202505/t20250528_11635366.html",
+};
+const sourceUnilateralRussia: Source = {
+  authority: "Chinese MFA briefing on the Russia visa-free trial",
+  url: "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/202509/t20250902_11700617.html",
+};
+const sourceUnilateralSweden: Source = {
+  authority: "Chinese MFA briefing on adding Sweden to the visa-free scheme",
+  url: "https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202511/t20251103_11746024.html",
+};
+const sourceUnilateralCanadaUk: Source = {
+  authority: "Chinese MFA briefing on adding Canada and the United Kingdom to the visa-free scheme",
+  url: "https://www.mfa.gov.cn/eng/xw/fyrbt/fyrbt/202602/t20260215_11860467.html",
+};
+const sourceMutualVisaExemption: Source = {
+  authority: "China Consular Service mutual visa exemption agreements list",
+  url: "https://cs.mfa.gov.cn/zlbg/bgzl/lhqz/202506/t20250619_11653322.shtml",
+};
+const sourceSingaporeVisaFree: Source = {
+  authority: "Chinese Embassy in Singapore visa-free entry notice",
+  url: "https://sg.china-embassy.gov.cn/eng/fyrth/202405/t20240530_11347687.htm",
+};
+const sourceThailandVisaFree: Source = {
+  authority: "Chinese Embassy in Thailand mutual visa exemption notice",
+  url: "https://th.china-embassy.gov.cn/eng/zgqz/va/202305/t20230521_11080898.htm",
+};
+const sourceMalaysiaVisaFree: Source = {
+  authority: "Chinese Embassy in Malaysia mutual visa exemption FAQ",
+  url: "https://my.china-embassy.gov.cn/eng/fwzc/lsyw/qz/202508/t20250801_11681401.htm",
+};
+const sourceUaeVisaFree: Source = {
+  authority: "Chinese Embassy in the UAE ordinary-passport visa exemption notice",
+  url: "https://ae.china-embassy.gov.cn/eng/ggl/201801/t20180103_1051310.htm",
+};
+const sourceTransitPolicy: Source = {
+  authority: "National Immigration Administration 240-hour transit policy",
+  url: "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+};
+const sourceTransitPorts: Source = {
+  authority: "National Immigration Administration notice on 65 transit ports",
+  url: "https://en.nia.gov.cn/n147413/c187308/content.html",
+};
+const sourceRegularVisaGuide: Source = {
+  authority: "China Consular Service visa application guidance",
+  url: "https://cs.mfa.gov.cn/wgrlh/lhqz/",
+};
+
+function makeTransitVisaFree(eligible: boolean): CountryVisaData["transitVisaFree"] {
+  if (!eligible) {
+    return {
+      eligible: false,
+      maxStay: null,
+      requiresThirdCountry: false,
+      samplePorts: [],
+      totalPorts: null,
+      regions: null,
+      passportValidity: 6,
+    };
+  }
+
+  return {
     eligible: true,
     maxStay: 240,
     requiresThirdCountry: true,
-    ports: transitPorts,
+    samplePorts: transitSamplePorts,
+    totalPorts: 65,
     regions: 24,
     passportValidity: 3,
-  },
-  regularVisa: {
+  };
+}
+
+function makeRegularVisa(
+  recommendedType: CountryVisaData["regularVisa"]["recommendedType"],
+  processingDays: [number, number] | null,
+  availableTypes: CountryVisaData["regularVisa"]["availableTypes"],
+): CountryVisaData["regularVisa"] {
+  return {
     available: true,
-    recommendedType: null,
-    processingDays: null,
+    recommendedType,
+    processingDays,
     passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "U.S. Department of State",
-      url: "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/China.html",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Added to unilateral visa-free list in November 2024",
-};
+    availableTypes: [...availableTypes],
+  };
+}
 
-// ── Mexico: Medium (transit visa-free only) ──
-
-const mx: CountryVisaData = {
-  code: "MX",
-  name: "Mexico",
-  emoji: "\u{1F1F2}\u{1F1FD}",
-  visaFree: {
-    eligible: false,
-    type: null,
-    maxStay: null,
-    policyStart: null,
-    policyEnd: null,
-    purposes: [],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: "L",
-    processingDays: [5, 10],
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-      { code: "F", name: "Exchange", description: "For exchange visits" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "Chinese Embassy in Mexico",
-      url: "https://www.mfa.gov.cn/web/ziliao_674904/tytj_674911/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: null,
-};
-
-// ── Nigeria: Hard (regular visa only) ──
-
-const ng: CountryVisaData = {
-  code: "NG",
-  name: "Nigeria",
-  emoji: "\u{1F1F3}\u{1F1EC}",
-  visaFree: {
-    eligible: false,
-    type: null,
-    maxStay: null,
-    policyStart: null,
-    policyEnd: null,
-    purposes: [],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: false,
-    maxStay: null,
-    requiresThirdCountry: false,
-    ports: [],
-    regions: null,
-    passportValidity: 6,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: "L",
-    processingDays: [5, 15],
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-      { code: "F", name: "Exchange", description: "For exchange visits" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "Chinese Embassy in Nigeria",
-      url: "https://www.mfa.gov.cn/web/ziliao_674904/tytj_674911/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: null,
-};
-
-// ── UK: Easy (unilateral visa-free 30 days) ──
-
-const gb: CountryVisaData = {
-  code: "GB",
-  name: "United Kingdom",
-  emoji: "\u{1F1EC}\u{1F1E7}",
-  visaFree: {
-    eligible: true,
-    type: "unilateral",
-    maxStay: 30,
-    policyStart: "2024-11-30",
-    policyEnd: "2026-12-31",
-    purposes: ["tourism", "business", "family_visit", "exchange", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: null,
-    processingDays: null,
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "UK Government Travel Advice",
-      url: "https://www.gov.uk/foreign-travel-advice/china/entry-requirements",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Added to unilateral visa-free list in November 2024",
-};
-
-// ── Japan: Easy (unilateral visa-free 30 days) ──
-
-const jp: CountryVisaData = {
-  code: "JP",
-  name: "Japan",
-  emoji: "\u{1F1EF}\u{1F1F5}",
-  visaFree: {
-    eligible: true,
-    type: "unilateral",
-    maxStay: 30,
-    policyStart: "2024-11-30",
-    policyEnd: "2026-12-31",
-    purposes: ["tourism", "business", "family_visit", "exchange", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: null,
-    processingDays: null,
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "Ministry of Foreign Affairs of Japan",
-      url: "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_009.html",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Added to unilateral visa-free list in November 2024",
-};
-
-// ── Singapore: Easy (bilateral visa-free 30 days) ──
-
-const sg: CountryVisaData = {
-  code: "SG",
-  name: "Singapore",
-  emoji: "\u{1F1F8}\u{1F1EC}",
-  visaFree: {
-    eligible: true,
-    type: "bilateral",
-    maxStay: 30,
-    policyStart: "2024-02-09",
-    policyEnd: null,
-    purposes: ["tourism", "business", "family_visit", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: null,
-    processingDays: null,
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "Ministry of Foreign Affairs Singapore",
-      url: "https://www.mfa.gov.sg/Overseas-Mission/Beijing",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Bilateral mutual visa-free agreement since February 2024",
-};
-
-// ── Thailand: Easy (bilateral visa-free 30 days, no transit) ──
-
-const th: CountryVisaData = {
-  code: "TH",
-  name: "Thailand",
-  emoji: "\u{1F1F9}\u{1F1ED}",
-  visaFree: {
-    eligible: true,
-    type: "bilateral",
-    maxStay: 30,
-    policyStart: "2024-03-01",
-    policyEnd: null,
-    purposes: ["tourism", "business", "family_visit", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: false,
-    maxStay: null,
-    requiresThirdCountry: false,
-    ports: [],
-    regions: null,
-    passportValidity: 6,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: null,
-    processingDays: null,
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "Royal Thai Embassy Beijing",
-      url: "https://beijing.thaiembassy.org/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Bilateral mutual visa-free agreement since March 2024",
-};
-
-// ── Australia: Easy (unilateral visa-free 30 days) ──
-
-const au: CountryVisaData = {
-  code: "AU",
-  name: "Australia",
-  emoji: "\u{1F1E6}\u{1F1FA}",
-  visaFree: {
-    eligible: true,
-    type: "unilateral",
-    maxStay: 30,
-    policyStart: "2024-11-30",
-    policyEnd: "2026-12-31",
-    purposes: ["tourism", "business", "family_visit", "exchange", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: null,
-    processingDays: null,
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://www.nia.gov.cn/n897453/c1724802/content.html",
-    },
-    {
-      authority: "Australian Government Smartraveller",
-      url: "https://www.smartraveller.gov.au/destinations/asia/china",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Added to unilateral visa-free list in November 2024",
-};
-
-// ── Exports ──
-
-// ── Step 5: 22 additional countries (KR, DE, FR, CA, MY, ID, PH, IN, RU, IT, ES, NL, CH, SE, NZ, BR, AE, SA, ZA, TR, PL, IE, AT) ──
-// Sources: NIA unilateral visa-free list (Nov 2024, extended to Dec 2026)
-// https://en.nia.gov.cn/n147418/n147463/c183390/content.html
-
-// Helper for unilateral P1 countries (same structure)
-function makeUnilateralP1(
-  code: string,
-  name: string,
-  emoji: string,
-  govSource: { authority: string; url: string },
-  notes: string | null = "Added to unilateral visa-free list in November 2024",
-  policyStart = "2024-11-30",
-  policyEnd: string | null = "2026-12-31",
-): CountryVisaData {
+function makeUnilateralCountry({
+  code,
+  name,
+  emoji,
+  policyStart,
+  policyEnd,
+  sources,
+  notes,
+  transitEligible,
+}: {
+  code: string;
+  name: string;
+  emoji: string;
+  policyStart: string;
+  policyEnd: string | null;
+  sources: Source[];
+  notes: string | null;
+  transitEligible: boolean;
+}): CountryVisaData {
   return {
     code,
     name,
@@ -420,372 +157,424 @@ function makeUnilateralP1(
       maxStay: 30,
       policyStart,
       policyEnd,
-      purposes: ["tourism", "business", "family_visit", "exchange", "transit"],
+      purposes: unilateralPurposes,
       passportValidity: 6,
+      stayLimitNote: null,
     },
-    transitVisaFree: {
-      eligible: true,
-      maxStay: 240,
-      requiresThirdCountry: true,
-      ports: transitPorts,
-      regions: 24,
-      passportValidity: 3,
-    },
-    regularVisa: {
-      available: true,
-      recommendedType: null,
-      processingDays: null,
-      passportValidity: 6,
-      availableTypes: [
-        { code: "L", name: "Tourist", description: "For tourism purposes" },
-        { code: "M", name: "Business", description: "For business activities" },
-      ],
-    },
-    sources: [
-      {
-        authority: "National Immigration Administration of China",
-        url: "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
-      },
-      govSource,
-    ],
-    lastVerified: "2026-03-01",
+    transitVisaFree: makeTransitVisaFree(transitEligible),
+    regularVisa: makeRegularVisa(null, null, easyVisaTypes),
+    sources,
+    lastVerified: LAST_VERIFIED,
     notes,
   };
 }
 
-const kr = makeUnilateralP1("KR", "South Korea", "\u{1F1F0}\u{1F1F7}", {
-  authority: "Korean Ministry of Foreign Affairs",
-  url: "https://www.0404.go.kr/dev/country_view.mofa?idx=101&hash=&chkvalue=no1&stext=&continent=&region=&country_nm=%EC%A4%91%EA%B5%AD&sel_continent=&sel_region=",
+function makeBilateralCountry({
+  code,
+  name,
+  emoji,
+  policyStart,
+  sources,
+  notes,
+  transitEligible,
+  stayLimitNote = null,
+}: {
+  code: string;
+  name: string;
+  emoji: string;
+  policyStart: string;
+  sources: Source[];
+  notes: string | null;
+  transitEligible: boolean;
+  stayLimitNote?: string | null;
+}): CountryVisaData {
+  return {
+    code,
+    name,
+    emoji,
+    visaFree: {
+      eligible: true,
+      type: "bilateral",
+      maxStay: 30,
+      policyStart,
+      policyEnd: null,
+      purposes: bilateralPurposes,
+      passportValidity: 6,
+      stayLimitNote,
+    },
+    transitVisaFree: makeTransitVisaFree(transitEligible),
+    regularVisa: makeRegularVisa(null, null, easyVisaTypes),
+    sources,
+    lastVerified: LAST_VERIFIED,
+    notes,
+  };
+}
+
+function makeTransitOnlyCountry({
+  code,
+  name,
+  emoji,
+  notes,
+}: {
+  code: string;
+  name: string;
+  emoji: string;
+  notes: string | null;
+}): CountryVisaData {
+  return {
+    code,
+    name,
+    emoji,
+    visaFree: {
+      eligible: false,
+      type: null,
+      maxStay: null,
+      policyStart: null,
+      policyEnd: null,
+      purposes: [],
+      passportValidity: 6,
+      stayLimitNote: null,
+    },
+    transitVisaFree: makeTransitVisaFree(true),
+    regularVisa: makeRegularVisa("L", null, standardVisaTypes),
+    sources: [sourceTransitPolicy, sourceTransitPorts, sourceRegularVisaGuide],
+    lastVerified: LAST_VERIFIED,
+    notes,
+  };
+}
+
+function makeVisaRequiredCountry({
+  code,
+  name,
+  emoji,
+}: {
+  code: string;
+  name: string;
+  emoji: string;
+}): CountryVisaData {
+  return {
+    code,
+    name,
+    emoji,
+    visaFree: {
+      eligible: false,
+      type: null,
+      maxStay: null,
+      policyStart: null,
+      policyEnd: null,
+      purposes: [],
+      passportValidity: 6,
+      stayLimitNote: null,
+    },
+    transitVisaFree: makeTransitVisaFree(false),
+    regularVisa: makeRegularVisa("L", null, standardVisaTypes),
+    sources: [sourceUnilateral2025Faq, sourceMutualVisaExemption, sourceTransitPolicy, sourceRegularVisaGuide],
+    lastVerified: LAST_VERIFIED,
+    notes: null,
+  };
+}
+
+const us = makeTransitOnlyCountry({
+  code: "US",
+  name: "United States",
+  emoji: "\u{1F1FA}\u{1F1F8}",
+  notes: "No current unilateral or bilateral visa-free policy for ordinary passport holders; 240-hour transit is the simplified option.",
 });
 
-const de = makeUnilateralP1("DE", "Germany", "\u{1F1E9}\u{1F1EA}", {
-  authority: "German Federal Foreign Office",
-  url: "https://www.auswaertiges-amt.de/de/reiseundsicherheit/chinasicherheit/200466",
+const mx = makeTransitOnlyCountry({
+  code: "MX",
+  name: "Mexico",
+  emoji: "\u{1F1F2}\u{1F1FD}",
+  notes: "240-hour transit visa-free eligible.",
 });
 
-const fr = makeUnilateralP1("FR", "France", "\u{1F1EB}\u{1F1F7}", {
-  authority: "France Diplomatie",
-  url: "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/",
+const ng = makeVisaRequiredCountry({
+  code: "NG",
+  name: "Nigeria",
+  emoji: "\u{1F1F3}\u{1F1EC}",
 });
 
-const ca = makeUnilateralP1("CA", "Canada", "\u{1F1E8}\u{1F1E6}", {
-  authority: "Government of Canada Travel Advisory",
-  url: "https://travel.gc.ca/destinations/china",
+const gb = makeUnilateralCountry({
+  code: "GB",
+  name: "United Kingdom",
+  emoji: "\u{1F1EC}\u{1F1E7}",
+  policyStart: "2026-02-17",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateralCanadaUk, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Added to China's unilateral visa-free scheme on February 17, 2026.",
+  transitEligible: true,
 });
 
-const it = makeUnilateralP1("IT", "Italy", "\u{1F1EE}\u{1F1F9}", {
-  authority: "Farnesina - Italian Ministry of Foreign Affairs",
-  url: "https://www.viaggiaresicuri.it/find-country/country/CHN",
+const jp = makeUnilateralCountry({
+  code: "JP",
+  name: "Japan",
+  emoji: "\u{1F1EF}\u{1F1F5}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
 });
 
-const es = makeUnilateralP1("ES", "Spain", "\u{1F1EA}\u{1F1F8}", {
-  authority: "Spanish Ministry of Foreign Affairs",
-  url: "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=china",
+const sg = makeBilateralCountry({
+  code: "SG",
+  name: "Singapore",
+  emoji: "\u{1F1F8}\u{1F1EC}",
+  policyStart: "2024-02-09",
+  sources: [sourceMutualVisaExemption, sourceSingaporeVisaFree, sourceTransitPolicy],
+  notes: "Mutual visa-free arrangement for ordinary passport holders.",
+  transitEligible: true,
 });
 
-const nl = makeUnilateralP1("NL", "Netherlands", "\u{1F1F3}\u{1F1F1}", {
-  authority: "Netherlands Ministry of Foreign Affairs",
-  url: "https://www.nederlandwereldwijd.nl/reisadvies/china",
+const th = makeBilateralCountry({
+  code: "TH",
+  name: "Thailand",
+  emoji: "\u{1F1F9}\u{1F1ED}",
+  policyStart: "2024-03-01",
+  sources: [sourceMutualVisaExemption, sourceThailandVisaFree, sourceTransitPolicy],
+  notes: "Mutual visa-free arrangement for ordinary passport holders.",
+  transitEligible: false,
+  stayLimitNote: "Visa-free stays are limited to 30 days per trip and may not exceed 90 days within any 180-day period.",
 });
 
-const ch = makeUnilateralP1("CH", "Switzerland", "\u{1F1E8}\u{1F1ED}", {
-  authority: "Swiss Federal Department of Foreign Affairs",
-  url: "https://www.eda.admin.ch/en/travel-advice-for-china",
+const au = makeUnilateralCountry({
+  code: "AU",
+  name: "Australia",
+  emoji: "\u{1F1E6}\u{1F1FA}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
 });
 
-const se = makeUnilateralP1("SE", "Sweden", "\u{1F1F8}\u{1F1EA}", {
-  authority: "Swedish Ministry of Foreign Affairs",
-  url: "https://www.swedenabroad.se/sv/om-utlandet-f%C3%B6r-svenska-medborgare/kina/reseinformation/",
+const kr = makeUnilateralCountry({
+  code: "KR",
+  name: "South Korea",
+  emoji: "\u{1F1F0}\u{1F1F7}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
 });
 
-const nz = makeUnilateralP1("NZ", "New Zealand", "\u{1F1F3}\u{1F1FF}", {
-  authority: "New Zealand Government SafeTravel",
-  url: "https://www.safetravel.govt.nz/destinations/china",
+const de = makeUnilateralCountry({
+  code: "DE",
+  name: "Germany",
+  emoji: "\u{1F1E9}\u{1F1EA}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
 });
 
-const br = makeUnilateralP1("BR", "Brazil", "\u{1F1E7}\u{1F1F7}", {
-  authority: "Brazilian Ministry of Foreign Affairs",
-  url: "https://www.portalconsular.itamaraty.gov.br/guias-de-paises/china",
+const fr = makeUnilateralCountry({
+  code: "FR",
+  name: "France",
+  emoji: "\u{1F1EB}\u{1F1F7}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
 });
 
-const ae = makeUnilateralP1("AE", "United Arab Emirates", "\u{1F1E6}\u{1F1EA}", {
-  authority: "UAE Ministry of Foreign Affairs",
-  url: "https://www.mofaic.gov.ae/en/Missions/Beijing/UAE-Relationships/Visit--Country",
+const ca = makeUnilateralCountry({
+  code: "CA",
+  name: "Canada",
+  emoji: "\u{1F1E8}\u{1F1E6}",
+  policyStart: "2026-02-17",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateralCanadaUk, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Added to China's unilateral visa-free scheme on February 17, 2026.",
+  transitEligible: true,
 });
 
-const sa = makeUnilateralP1("SA", "Saudi Arabia", "\u{1F1F8}\u{1F1E6}", {
-  authority: "Saudi Ministry of Foreign Affairs",
-  url: "https://embassies.mofa.gov.sa/sites/China/EN/AboutHostingCountry/RulesAndRegulations/Pages/default.aspx",
-});
-
-const tr = makeUnilateralP1("TR", "Turkey", "\u{1F1F9}\u{1F1F7}", {
-  authority: "Turkish Ministry of Foreign Affairs",
-  url: "https://www.mfa.gov.tr/cin-halk-cumhuriyeti-seyahat-edecek-turk-vatandaslarinin-dikkatine.tr.mfa",
-});
-
-const pl = makeUnilateralP1("PL", "Poland", "\u{1F1F5}\u{1F1F1}", {
-  authority: "Polish Ministry of Foreign Affairs",
-  url: "https://www.gov.pl/web/china",
-});
-
-const ie = makeUnilateralP1("IE", "Ireland", "\u{1F1EE}\u{1F1EA}", {
-  authority: "Department of Foreign Affairs Ireland",
-  url: "https://www.dfa.ie/irish-embassy/china/our-services/travel-advice-china/",
-});
-
-const at = makeUnilateralP1("AT", "Austria", "\u{1F1E6}\u{1F1F9}", {
-  authority: "Austrian Federal Ministry for European and International Affairs",
-  url: "https://www.bmeia.gv.at/reise-services/reiseinformation/land/china/",
-});
-
-// Russia: temporary unilateral visa-free (Sept 2025 – Sept 2026)
-const ru = makeUnilateralP1(
-  "RU", "Russia", "\u{1F1F7}\u{1F1FA}",
-  {
-    authority: "Russian Ministry of Foreign Affairs",
-    url: "https://www.mid.ru/en/maps/cn/",
-  },
-  "Temporary unilateral visa-free arrangement (Sept 2025 – Sept 2026)",
-  "2025-09-15",
-  "2026-09-14",
-);
-
-// ── Malaysia: Easy (bilateral visa-free 30 days) ──
-
-const my: CountryVisaData = {
+const my = makeBilateralCountry({
   code: "MY",
   name: "Malaysia",
   emoji: "\u{1F1F2}\u{1F1FE}",
-  visaFree: {
-    eligible: true,
-    type: "bilateral",
-    maxStay: 30,
-    policyStart: "2024-12-01",
-    policyEnd: null,
-    purposes: ["tourism", "business", "family_visit", "transit"],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: false,
-    maxStay: null,
-    requiresThirdCountry: false,
-    ports: [],
-    regions: null,
-    passportValidity: 6,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: null,
-    processingDays: null,
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
-    },
-    {
-      authority: "Malaysian Ministry of Foreign Affairs",
-      url: "https://www.kln.gov.my/web/chn_beijing/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "Bilateral mutual visa-free agreement since December 2024",
-};
+  policyStart: "2025-07-17",
+  sources: [sourceMutualVisaExemption, sourceMalaysiaVisaFree, sourceTransitPolicy],
+  notes: "Mutual visa-free arrangement for ordinary passport holders.",
+  transitEligible: false,
+  stayLimitNote: "Visa-free stays are limited to 30 days per trip and may not exceed 90 days within any 180-day period.",
+});
 
-// ── Indonesia: Medium (transit visa-free only) ──
-
-const id: CountryVisaData = {
+const id = makeTransitOnlyCountry({
   code: "ID",
   name: "Indonesia",
   emoji: "\u{1F1EE}\u{1F1E9}",
-  visaFree: {
-    eligible: false,
-    type: null,
-    maxStay: null,
-    policyStart: null,
-    policyEnd: null,
-    purposes: [],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: "L",
-    processingDays: [5, 10],
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-      { code: "F", name: "Exchange", description: "For exchange visits" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
-    },
-    {
-      authority: "Indonesian Embassy in Beijing",
-      url: "https://kemlu.go.id/beijing/en",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "240-hour transit visa-free eligible",
-};
+  notes: "240-hour transit visa-free eligible.",
+});
 
-// ── Philippines: Hard (regular visa only) ──
-
-const ph: CountryVisaData = {
+const ph = makeVisaRequiredCountry({
   code: "PH",
   name: "Philippines",
   emoji: "\u{1F1F5}\u{1F1ED}",
-  visaFree: {
-    eligible: false,
-    type: null,
-    maxStay: null,
-    policyStart: null,
-    policyEnd: null,
-    purposes: [],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: false,
-    maxStay: null,
-    requiresThirdCountry: false,
-    ports: [],
-    regions: null,
-    passportValidity: 6,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: "L",
-    processingDays: [5, 15],
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
-    },
-    {
-      authority: "Philippine Embassy in Beijing",
-      url: "https://beijingpe.dfa.gov.ph/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: null,
-};
+});
 
-// ── India: Hard (regular visa only) ──
-
-const ind: CountryVisaData = {
+const ind = makeVisaRequiredCountry({
   code: "IN",
   name: "India",
   emoji: "\u{1F1EE}\u{1F1F3}",
-  visaFree: {
-    eligible: false,
-    type: null,
-    maxStay: null,
-    policyStart: null,
-    policyEnd: null,
-    purposes: [],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: false,
-    maxStay: null,
-    requiresThirdCountry: false,
-    ports: [],
-    regions: null,
-    passportValidity: 6,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: "L",
-    processingDays: [5, 15],
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-      { code: "F", name: "Exchange", description: "For exchange visits" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
-    },
-    {
-      authority: "Indian Embassy in Beijing",
-      url: "https://www.eoibeijing.gov.in/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: null,
-};
+});
 
-// ── South Africa: Medium (transit visa-free only) ──
+const ru = makeUnilateralCountry({
+  code: "RU",
+  name: "Russia",
+  emoji: "\u{1F1F7}\u{1F1FA}",
+  policyStart: "2025-09-15",
+  policyEnd: "2026-09-14",
+  sources: [sourceUnilateralRussia, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Temporary unilateral visa-free arrangement for ordinary passport holders.",
+  transitEligible: true,
+});
 
-const za: CountryVisaData = {
+const it = makeUnilateralCountry({
+  code: "IT",
+  name: "Italy",
+  emoji: "\u{1F1EE}\u{1F1F9}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const es = makeUnilateralCountry({
+  code: "ES",
+  name: "Spain",
+  emoji: "\u{1F1EA}\u{1F1F8}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const nl = makeUnilateralCountry({
+  code: "NL",
+  name: "Netherlands",
+  emoji: "\u{1F1F3}\u{1F1F1}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const ch = makeUnilateralCountry({
+  code: "CH",
+  name: "Switzerland",
+  emoji: "\u{1F1E8}\u{1F1ED}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const se = makeUnilateralCountry({
+  code: "SE",
+  name: "Sweden",
+  emoji: "\u{1F1F8}\u{1F1EA}",
+  policyStart: "2025-11-10",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateralSweden, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Added to China's unilateral visa-free scheme on November 10, 2025.",
+  transitEligible: true,
+});
+
+const nz = makeUnilateralCountry({
+  code: "NZ",
+  name: "New Zealand",
+  emoji: "\u{1F1F3}\u{1F1FF}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const br = makeUnilateralCountry({
+  code: "BR",
+  name: "Brazil",
+  emoji: "\u{1F1E7}\u{1F1F7}",
+  policyStart: "2025-06-01",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateralLatam, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's unilateral visa-free scheme from June 1, 2025.",
+  transitEligible: true,
+});
+
+const ae = makeBilateralCountry({
+  code: "AE",
+  name: "United Arab Emirates",
+  emoji: "\u{1F1E6}\u{1F1EA}",
+  policyStart: "2018-01-16",
+  sources: [sourceMutualVisaExemption, sourceUaeVisaFree, sourceTransitPolicy],
+  notes: "Mutual visa-free arrangement for ordinary passport holders.",
+  transitEligible: true,
+});
+
+const sa = makeUnilateralCountry({
+  code: "SA",
+  name: "Saudi Arabia",
+  emoji: "\u{1F1F8}\u{1F1E6}",
+  policyStart: "2025-06-09",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateralGcc, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's unilateral visa-free scheme from June 9, 2025.",
+  transitEligible: false,
+});
+
+const za = makeVisaRequiredCountry({
   code: "ZA",
   name: "South Africa",
   emoji: "\u{1F1FF}\u{1F1E6}",
-  visaFree: {
-    eligible: false,
-    type: null,
-    maxStay: null,
-    policyStart: null,
-    policyEnd: null,
-    purposes: [],
-    passportValidity: 6,
-  },
-  transitVisaFree: {
-    eligible: true,
-    maxStay: 240,
-    requiresThirdCountry: true,
-    ports: transitPorts,
-    regions: 24,
-    passportValidity: 3,
-  },
-  regularVisa: {
-    available: true,
-    recommendedType: "L",
-    processingDays: [5, 15],
-    passportValidity: 6,
-    availableTypes: [
-      { code: "L", name: "Tourist", description: "For tourism purposes" },
-      { code: "M", name: "Business", description: "For business activities" },
-    ],
-  },
-  sources: [
-    {
-      authority: "National Immigration Administration of China",
-      url: "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
-    },
-    {
-      authority: "South African Department of International Relations",
-      url: "https://www.dirco.gov.za/beijing/",
-    },
-  ],
-  lastVerified: "2026-03-01",
-  notes: "240-hour transit visa-free eligible",
-};
+});
+
+const tr = makeVisaRequiredCountry({
+  code: "TR",
+  name: "Turkey",
+  emoji: "\u{1F1F9}\u{1F1F7}",
+});
+
+const pl = makeUnilateralCountry({
+  code: "PL",
+  name: "Poland",
+  emoji: "\u{1F1F5}\u{1F1F1}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const ie = makeUnilateralCountry({
+  code: "IE",
+  name: "Ireland",
+  emoji: "\u{1F1EE}\u{1F1EA}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
+
+const at = makeUnilateralCountry({
+  code: "AT",
+  name: "Austria",
+  emoji: "\u{1F1E6}\u{1F1F9}",
+  policyStart: "2024-11-30",
+  policyEnd: "2026-12-31",
+  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  transitEligible: true,
+});
 
 export const countries: Record<string, CountryVisaData> = {
   us,
