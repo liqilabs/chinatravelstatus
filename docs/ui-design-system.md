@@ -368,7 +368,7 @@ Rules:
 1. **Visa Summary Card info order**: Verdict → Difficulty → Best Method → One key condition → CTA. Do not include sources, last verified, or alternatives in the homepage card.
 2. **Readiness Cards content limit**: One conclusion + one key tip only. No comparison tables or setup steps.
 3. **Mobile layout**: All blocks stack vertically. Payment and Internet cards stay side by side by default, and only stack to single column on very narrow screens or when content cannot fit cleanly.
-4. **First-screen height**: Must fit within one mobile viewport (no scrolling required to reach the two readiness cards).
+4. **First-screen height**: Target one mobile viewport for typical content; slight overflow is acceptable for longer country-specific content if that preserves correctness and hierarchy.
 5. **Phase 1 only**: Only show completed modules. No "Coming soon" placeholders.
 
 ---

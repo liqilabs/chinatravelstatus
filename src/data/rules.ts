@@ -59,11 +59,10 @@ export function getBestEntryMethod(country: CountryVisaData): EntryMethod {
   }
 
   // P4: Regular visa application
-  const visaType = country.regularVisa.recommendedType ?? "L";
   return {
     priority: 4,
-    method: `${visaType} visa application`,
-    description: `Apply for ${visaType} visa at Chinese embassy.`,
+    method: "L visa application",
+    description: "Apply for L visa (tourist) at Chinese embassy.",
   };
 }
 
@@ -206,9 +205,8 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
       );
       break;
     case 4: {
-      const type = country.regularVisa.recommendedType ?? "L";
       details.push(
-        `Apply for a ${type} visa at your nearest Chinese embassy or consulate`,
+        "Apply for an L visa at your nearest Chinese embassy or consulate",
         "Advance application required before travel",
       );
       if (country.regularVisa.processingDays) {
@@ -276,7 +274,7 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
   if (country.regularVisa.available) {
     const days = country.regularVisa.processingDays;
     allOptions.push({
-      method: `${country.regularVisa.recommendedType ?? "L"} visa application`,
+      method: "L visa application",
       eligible: true,
       maxStay: "Varies by visa type",
       conditions: days

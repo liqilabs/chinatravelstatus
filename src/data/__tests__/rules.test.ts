@@ -59,6 +59,15 @@ describe("getBestEntryMethod", () => {
 		const method = getBestEntryMethod(countries.ng);
 		assert.strictEqual(method.priority, 4);
 	});
+
+	test("Priority 4 defaults to L visa in the rules layer", () => {
+		const method = getBestEntryMethod(countries.ng);
+		assert.strictEqual(method.method, "L visa application");
+		assert.strictEqual(
+			method.description,
+			"Apply for L visa (tourist) at Chinese embassy.",
+		);
+	});
 });
 
 describe("data facts", () => {

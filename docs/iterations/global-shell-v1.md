@@ -10,9 +10,9 @@
 
 ## 1. Why This Exists
 
-The repo now has enough routes that a shared header/footer is useful, but the current source-of-truth docs only weakly reference those areas. That gap makes shell implementation drift toward arbitrary styling and low-signal copy.
+The main docs now define the shell direction clearly enough to support implementation, but the first shell pass still benefits from a short iteration brief that collects the route priorities, trust-footer scope, and non-goals in one place.
 
-This iteration exists to define the first acceptable product shell before more UI work continues.
+This brief exists to keep the first shared header/footer pass aligned without reopening the broader homepage and design-system decisions.
 
 ---
 

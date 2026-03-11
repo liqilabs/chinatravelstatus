@@ -1,4 +1,4 @@
-# Phase 1：首页首屏最小闭环 ✅
+# Implementation Milestone 1：首页首屏最小闭环 ✅
 
 > 完成时间：2026-03-07
 
@@ -10,7 +10,7 @@
 
 ---
 
-# Phase 2：MVP 完整闭环 ✅
+# Implementation Milestone 2：MVP 完整闭环 ✅
 
 > 完成时间：2026-03-11
 
@@ -26,13 +26,13 @@
 
 ---
 
-# Post-Phase 2 修复 ✅
+# Post-Milestone Fixes ✅
 
 > 完成时间：2026-03-07
 
 - [x] FAQ passport validity bug — medium 国家改为取 transitVisaFree.passportValidity
 - [x] Regular visa maxStay — 去掉伪造的 "30–90 days"，改为 "Varies by visa type"
-- [x] Geo detection — CF-IPCountry header + localStorage 持久化（优先级 localStorage > geo > "us"）
+- [x] Geo detection — CF-IPCountry header + localStorage 持久化（优先级 localStorage > supported geo > neutral choose-country state）
 - [x] Unsupported country 防护 — 服务端 + 客户端双层验证，resolvedCode 统一驱动所有渲染和 CTA
 - [x] Source URL 精确化 — 14 国替换为具体 travel-advice / entry-requirements 页面
 - [x] Country code 规范化注释 + 31 国回归测试
@@ -42,7 +42,7 @@
 # Next Stage：PRD Phase 2 收尾（待开始）
 
 > 安排时间：2026-03-11
-> 说明：当前文档里的“Phase 2：MVP 完整闭环”是实现里程碑，不等于 `docs/PRD.md` 中的 `Phase 2 — Expansion` 已完成。下一阶段先补齐 PRD 尚未落地的 Expansion 范围，再进入 Growth。
+> 说明：当前文档里的“Implementation Milestone 2：MVP 完整闭环”是实现里程碑，不等于 `docs/PRD.md` 中的 `Phase 2 — Expansion` 已完成。下一阶段先补齐 PRD 尚未落地的 Expansion 范围，再进入 Growth。
 
 ## 阶段目标
 

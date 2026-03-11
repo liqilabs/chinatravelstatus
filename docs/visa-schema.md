@@ -1,9 +1,9 @@
 # Visa Data Schema & Decision Rules
 
-> This document defines the data structure, decision logic, and sample validation for the Visa module.
+> This document defines the data structure, decision logic, and validation expectations for the Visa module.
 
-**Version:** 1.1
-**Date:** 2026-03-07
+**Version:** 1.2
+**Date:** 2026-03-11
 **Status:** Draft
 
 ---
@@ -47,7 +47,6 @@ interface CountryVisaData {
   // ── Regular Visa ──
   regularVisa: {
     available: boolean             // whether regular visa application is possible (fact, not recommendation)
-    recommendedType: "L" | "M" | "F" | "S" | null  // default recommendation
     processingDays: [number, number] | null  // range, e.g. [4, 7]
     passportValidity: number       // months required, e.g. 6
     availableTypes: VisaType[]
@@ -104,7 +103,6 @@ interface SeasonalHint {
   },
   "regularVisa": {
     "available": true,
-    "recommendedType": null,
     "processingDays": null,
     "passportValidity": 6,
     "availableTypes": [
@@ -189,18 +187,22 @@ function getBestEntryMethod(country: CountryVisaData): EntryRecommendation {
   }
 
   // Priority 4: Regular visa
-  const visaType = country.regularVisa.recommendedType || "L"
   const days = country.regularVisa.processingDays
   return {
-    method: `${visaType} visa application`,
-    description: `Apply for ${visaType} visa (${visaType === "L" ? "tourist" : "business"}) at Chinese embassy.`,
+    method: "L visa application",
+    description: "Apply for L visa (tourist) at Chinese embassy.",
     detail: days ? `Processing time: ${days[0]}–${days[1]} business days.` : "Contact embassy for processing time.",
     priority: 4
   }
 }
 ```
 
-### 2.3 Dashboard Output Generator
+Rule note:
+- `regularVisa.available` is the fact field.
+- Because the product currently has no trip-purpose input, Priority 4 defaults to an `L` visa recommendation for homepage/detail-page summaries.
+- Other regular-visa types remain factual options in `availableTypes` and belong in detail-page content, not in per-country recommendation fields.
+
+### 2.3 Dashboard Decision Output
 
 ```typescript
 interface DashboardOutput {
@@ -213,9 +215,9 @@ interface DashboardOutput {
     validUntil: string | null
     passportValidity: string
   }
-  alternatives: string[]    // Other available options
-  sources: { authority: string; url?: string }[]
-  lastVerified: string
+  alternatives: string[]    // Other available options for detail/trust layers, not required in homepage card rendering
+  sources: { authority: string; url?: string }[]  // carried for downstream trust/detail usage
+  lastVerified: string      // carried for downstream trust/detail usage
 }
 
 function generateDashboard(country: CountryVisaData): DashboardOutput {
@@ -278,7 +280,17 @@ function generateDashboard(country: CountryVisaData): DashboardOutput {
 
 ---
 
-## 3. Sample Validation (10 Countries)
+## 3. Validation Expectations
+
+Validation should happen at three levels:
+
+1. Representative sample matrix for the main policy categories and edge cases
+2. Invariant checks that protect rule determinism and schema boundaries
+3. All-supported-country regression whenever the supported dataset expands or decision rules change
+
+The 10-country matrix below is the minimum representative sample, not the full validation obligation.
+
+### 3.1 Representative Sample Matrix (10 Countries)
 
 ### Test Matrix
 
@@ -295,7 +307,7 @@ function generateDashboard(country: CountryVisaData): DashboardOutput {
 | 9 | 🇳🇬 Nigeria | ❌ | ❌ | Hard | L visa application | P4 |
 | 10 | 🇯🇵 Japan | ✅ Unilateral 30d | ✅ 240h | Easy | 30-day visa-free | P1 |
 
-### Expected Dashboard Outputs
+### 3.2 Expected Homepage/Dashboard Card Outputs
 
 #### 1. United States (P3 — Transit Only)
 
@@ -310,10 +322,7 @@ Requires onward ticket to a third country.
 
 Policy: 240-hour transit visa-free
 Passport validity: 3+ months required
-Available at 65 ports across 24 regions
-
-Source: Chinese Ministry of Foreign Affairs
-Last verified: 2026-03-11
+[View full guide →]
 ```
 
 #### 3. Singapore (P2 — Bilateral Mutual)
@@ -330,12 +339,7 @@ No visa application needed. Permanent agreement.
 Policy: Bilateral mutual visa-free
 Valid until: Permanent
 Passport validity: 6+ months required
-
-Also eligible for:
-✅ 240-hour transit visa-free (at 65 ports)
-
-Source: Chinese Ministry of Foreign Affairs
-Last verified: 2026-03-11
+[View full guide →]
 ```
 
 #### 5. Mexico (P3 — Transit Only)
@@ -351,12 +355,7 @@ Requires onward ticket to a third country.
 
 Policy: 240-hour transit visa-free
 Passport validity: 3+ months required
-Available at 65 ports across 24 provinces
-
-⚠️ Cannot be used for round-trip (A → China → A)
-
-Source: National Immigration Administration
-Last verified: 2026-03-11
+[View full guide →]
 ```
 
 #### 8. India (P4 — Visa Required)
@@ -369,21 +368,10 @@ Entry difficulty: Hard
 ── Best Entry Method ──
 Apply for L visa (tourist) at Chinese embassy.
 Processing time: 4–7 business days.
-
-Required documents:
-• Valid passport (6+ months)
-• Completed visa application form
-• Passport photo
-• Flight itinerary + hotel booking
-
-Alternative:
-❌ Not eligible for transit visa-free
-
-Source: Chinese Ministry of Foreign Affairs
-Last verified: 2026-03-01
+[View full guide →]
 ```
 
-### Validation Checklist
+### 3.3 Validation Checklist
 
 For each sample country, verify:
 
@@ -395,8 +383,23 @@ For each sample country, verify:
 - [ ] Passport validity is derived from best method (6mo for visa-free, 3mo for transit, 6mo for regular)
 - [ ] Sources array is populated with at least one entry
 - [ ] Last verified date is present
+- [ ] Homepage-card examples do not require Layer 3 content such as sources, document lists, or alternatives
+- [ ] Every supported country record can generate a deterministic decision output without special-case UI copy
 
-### Edge Case Validation
+### 3.4 All-Supported-Country Regression Expectations
+
+Whenever the supported-country dataset grows or decision rules change:
+
+- Re-run regression tests across every supported country record, not just the sample matrix
+- Verify each supported country has:
+  - a deterministic difficulty
+  - a deterministic best method
+  - at least one authoritative source
+  - a `lastVerified` value
+  - sufficient data for its category-appropriate detail-page sections
+- Reject changes that require hiding missing logic inside UI copy to make incomplete data appear complete
+
+### 3.5 Edge Case Validation
 
 The system must handle incomplete or null data gracefully. Test with these cases:
 
@@ -416,7 +419,7 @@ Expected: Display "Valid until: Permanent" — not "Valid until: null" or empty.
 ```json
 {
   "code": "NG",
-  "regularVisa": { "available": true, "recommendedType": "L", "processingDays": null }
+  "regularVisa": { "available": true, "processingDays": null }
 }
 ```
 
@@ -435,23 +438,19 @@ Expected: Display "Available at 65 ports across 24 provinces" (use default count
 
 ---
 
-## 4. Data File Structure
+## 4. Logical Data Responsibilities
 
-Recommended file organization for the visa data:
+Keep the visa module responsibilities separated logically, regardless of the exact file layout:
 
-```
-/data
-  /visa
-    countries.json          ← All country records (single source of truth)
-    decision-rules.ts       ← Entry difficulty + best method logic
-    schema.ts               ← TypeScript type definitions
-    README.md               ← Data maintenance guide
-```
+- Country visa dataset: raw country records and source attribution
+- Decision rules module: entry difficulty + best method logic
+- Schema/types module: shared data shapes and invariants
+- Maintenance guide: update process and verification expectations
 
 ### Maintenance Rules
 
-- `countries.json` is the **single source of truth** for all visa data
+- The country visa dataset is the logical source of truth for raw visa facts
 - Every update must include updating the `lastVerified` date
 - Changes to visa-free country lists must reference an official source URL in `sources` array
 - Monthly review: check all `lastVerified` dates older than 60 days
-- Any change to decision rules requires re-running the 10-country validation matrix
+- Any change to decision rules requires re-running the representative sample matrix and the all-supported-country regression checks
