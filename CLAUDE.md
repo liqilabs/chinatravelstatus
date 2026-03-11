@@ -2,6 +2,20 @@
 
 > 为外国游客访华提供结构化旅行状态仪表板
 
+> 写代码前先阅读 `AGENTS.md` 与其中列出的 source-of-truth docs；如果本文件与它们冲突，以 `AGENTS.md` 和相关 docs 为准，本文件仅作为当前实现的辅助导航。
+
+## Reading Order
+
+1. `AGENTS.md`
+2. relevant source-of-truth docs (`docs/PRD.md`, `docs/wireframe-homepage.md`, `docs/ui-design-system.md`, `docs/visa-schema.md`)
+3. `CLAUDE.md`
+
+## Usage Boundaries
+
+- Use this file for current code layout, common task entry points, and verification commands.
+- Do not treat this file as the source of truth for product scope, frozen UI behavior, or visa decision rules.
+- Prefer stable rules from `AGENTS.md` and the docs when this file becomes stale.
+
 ## 项目概述
 
 **产品定位**：结构化数据驱动的旅行决策工具，而非传统博客
@@ -12,7 +26,7 @@
 
 ### 已完成功能
 
-- ✅ **首页仪表板**：CF-IPCountry geo 检测 + localStorage 持久化，5 个 Block（Headline, CountryDetector, VisaSummary, Payment/Internet, Flights/Hotels）
+- ✅ **首页仪表板**：CF-IPCountry geo 检测 + localStorage 持久化；首页首屏遵循 4 Block（Headline, CountryDetector, VisaSummary, Payment/Internet），站内另包含 flights/hotels 相关页面与内容
 - ✅ **多国签证数据**：覆盖 P1/P2/P3/P4 四种入境方式，每国有 sources + lastVerified
 - ✅ **Detail Pages**：`/visa/[country]` (多国), `/payment`, `/internet`, `/flights`, `/hotels`
 - ✅ **品牌 Logo**：Brandfetch CDN 集成，detail pages 品牌图标展示
@@ -43,7 +57,7 @@ src/
 │   └── content/                    # 4 个共用内容组件
 ├── data/
 │   ├── types.ts                    # 类型定义（CountryVisaData, VisaDetailData）
-│   ├── countries.ts                # 国家数据（makeUnilateralP1 helper）
+│   ├── countries.ts                # 国家数据（显式 country records）
 │   ├── rules.ts                    # 业务逻辑（generateDashboard, generateVisaDetail）
 │   ├── readiness.ts                # Payment/Internet 状态数据
 │   ├── payment-content.ts          # 支付页面内容
@@ -101,7 +115,7 @@ src/
 
 ### 新增国家
 
-1. 在 `src/data/countries.ts` 中添加数据（使用 `makeUnilateralP1` helper 或手动定义）
+1. 在 `src/data/countries.ts` 中添加或更新明确的国家数据记录，先保证事实正确和差异清晰，再考虑是否复用现有模式
 2. 在 `src/data/readiness.ts` 中添加 payment/internet 状态
 3. 运行 `npm run test` 确保回归测试通过（自动覆盖所有国家）
 4. 运行 `npm run build` 验证静态页面生成
@@ -142,3 +156,8 @@ npm run dev     # 本地开发服务器
 - **UI Design System**：`docs/ui-design-system.md` — 设计规范
 - **Wireframe**：`docs/wireframe-homepage.md` — 首页布局规范
 - **完成记录**：`tasks/todo.md` — 实现清单和 git 历史
+
+## Stale-Risk Notes
+
+- “当前状态” 和 “已完成功能” 属于实现快照，可能先于代码变旧。
+- 本文件描述现状，不单独批准新的产品行为、页面结构或数据抽象。
