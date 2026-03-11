@@ -31,26 +31,26 @@ export const paymentContent = {
 		{ name: "Shopping malls", status: "partial" as const },
 		{ name: "Restaurants", status: "partial" as const },
 		{ name: "Convenience stores", status: "partial" as const },
-		{ name: "Street vendors", status: "partial" as const },
-		{ name: "Taxis", status: "partial" as const },
-		{ name: "Online services", status: "partial" as const },
+		{ name: "Street vendors", status: "blocked" as const },
+		{ name: "Taxis", status: "blocked" as const },
+		{ name: "Online services", status: "blocked" as const },
 		{ name: "Train tickets", status: "partial" as const },
 	],
 	exchangeTips: [
 		"Exchange currency at bank branches for the best rates (Bank of China has most locations)",
 		"Airport exchange counters have higher fees — exchange a small amount only",
 		"ATMs at major banks accept foreign cards (UnionPay network preferred)",
-		"Keep some RMB cash as backup — Alipay / WeChat Pay cover almost everything",
+		"Keep some RMB cash as backup — Alipay / WeChat Pay cover most everyday transactions",
 		"Notify your bank about China travel to avoid card blocks",
 	],
 	faq: [
 		{
 			question: "Can I use my Visa or Mastercard in China?",
-			answer: "Physical card swiping works reliably at international hotels, airports, and international-facing businesses. Other places may or may not accept foreign cards — it's worth trying. For the most convenient everyday experience, set up Alipay and WeChat Pay linked to your card.",
+			answer: "Direct card swiping works reliably at international hotels, airports, and some large chain stores. For everything else, set up Alipay or WeChat Pay linked to your card — they are accepted at most merchants nationwide.",
 		},
 		{
 			question: "How much cash should I bring?",
-			answer: "Bring 500–1000 RMB (roughly $70–140 USD) as backup. Alipay and WeChat Pay cover virtually all transactions in China. Cash is rarely needed but good to have just in case.",
+			answer: "Bring 500–1000 RMB (roughly $70–140 USD) as backup. Alipay and WeChat Pay cover most everyday transactions once set up. Cash is rarely needed but useful at small vendors and as a fallback.",
 		},
 		{
 			question: "Is Apple Pay or Google Pay accepted?",

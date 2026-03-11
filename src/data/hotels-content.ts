@@ -47,7 +47,7 @@ export const hotelsContent = {
 		},
 		{
 			question: "How much do hotels cost in China?",
-			answer: "Budget Chinese chains (Hanting, Home Inn) start around $20–40/night, mid-range boutique hotels $50–120/night, and international chains (Hilton, Marriott) $80–300/night. Hostel dorm beds can be as low as $8–15/night. Prices are 30–50% lower outside tier-1 cities (Beijing, Shanghai, Guangzhou, Shenzhen).",
+			answer: "Budget Chinese chains (Hanting, Home Inn) start around $20–40/night, mid-range boutique hotels $50–120/night, and international chains (Hilton, Marriott) $80–300/night. Hostel dorm beds can be as low as $8–15/night. Prices vary by city and season — expect 30–50% lower outside tier-1 cities (Beijing, Shanghai, Guangzhou, Shenzhen).",
 		},
 	],
 };
