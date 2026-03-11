@@ -7,6 +7,11 @@ import { StatusGrid } from "@/components/content/StatusGrid";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
+import {
+	formatExchangeRateCheckedAt,
+	formatUsdCnyRate,
+	getUsdCnyExchangeRate,
+} from "@/data/exchange-rate";
 
 export const metadata: Metadata = {
 	title: "Payment in China — Alipay, WeChat Pay & Cash Guide | China Travel Status",
@@ -14,7 +19,12 @@ export const metadata: Metadata = {
 		"How to pay in China as a foreign tourist. Set up Alipay and WeChat Pay, use cash, and understand card acceptance.",
 };
 
-export default function PaymentPage() {
+export default async function PaymentPage() {
+	const exchangeRate = await getUsdCnyExchangeRate();
+	const exchangeRateMeta = exchangeRate.isFallback
+		? `Live lookup unavailable. Showing bundled USD/CNY reference dated ${exchangeRate.rateDate}.`
+		: `Rate date ${exchangeRate.rateDate}. Checked ${formatExchangeRateCheckedAt(exchangeRate.checkedAt)} via ${exchangeRate.provider}.`;
+
 	return (
 		<DetailPageLayout>
 			<script
@@ -86,6 +96,26 @@ export default function PaymentPage() {
 			</SectionCard>
 
 			<SectionCard title="Exchange Rate Tips">
+				<div className="rounded-xl border border-border bg-bg-card p-4 shadow-sm">
+					<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+						<div>
+							<p className="text-sm font-medium text-text-secondary">
+								Indicative mid-market rate
+							</p>
+							<p className="mt-1 text-2xl font-semibold text-text-primary sm:text-3xl">
+								1 USD = {formatUsdCnyRate(exchangeRate.rate)} CNY
+							</p>
+						</div>
+						<span className="inline-flex w-fit rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700">
+							{exchangeRate.baseCurrency} → {exchangeRate.targetCurrency}
+						</span>
+					</div>
+					<p className="mt-3 text-sm text-text-secondary">
+						Use this as a planning reference for cash backup and card top-ups, not as a guaranteed settlement rate.
+					</p>
+					<p className="mt-2 text-xs text-text-secondary">{exchangeRateMeta}</p>
+				</div>
+
 				<ul className="space-y-2">
 					{paymentContent.exchangeTips.map((tip) => (
 						<li key={tip} className="flex gap-2 text-sm text-text-primary">
