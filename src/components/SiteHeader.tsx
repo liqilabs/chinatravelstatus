@@ -15,9 +15,9 @@ function getPrimaryLinkClass(isActive: boolean) {
 export function SiteHeader() {
 	const pathname = usePathname();
 
-	return (
+		return (
 		<header className="border-b border-border bg-bg-card">
-			<div className="mx-auto max-w-3xl px-4 pb-4 pt-5 sm:px-6 sm:py-4">
+			<div className="mx-auto max-w-5xl px-4 pb-4 pt-5 sm:px-6 sm:py-4">
 				<div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 					<Link
 						href="/"
