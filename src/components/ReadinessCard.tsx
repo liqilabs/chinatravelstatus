@@ -22,7 +22,7 @@ export function ReadinessCard({
 	ctaHref,
 }: ReadinessCardProps) {
 	return (
-		<div className="rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
+		<div className="flex flex-col rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
 			{/* Row 1: Status dot + Title */}
 			<div className="flex items-center">
 				<span
@@ -38,16 +38,16 @@ export function ReadinessCard({
 				{conclusion}
 			</p>
 
-			{/* Row 3: CTA */}
+			{/* Row 3: CTA — mt-auto pushes to bottom when card stretches */}
 			{ctaHref ? (
 				<Link
 					href={ctaHref}
-					className="mt-3 inline-block text-[13px] text-primary-600 hover:underline sm:text-sm"
+					className="mt-auto pt-3 inline-block text-[13px] text-primary-600 hover:underline sm:text-sm"
 				>
 					{ctaText}
 				</Link>
 			) : (
-				<span className="mt-3 inline-block text-[13px] text-primary-600 sm:text-sm opacity-50 cursor-default">
+				<span className="mt-auto pt-3 inline-block text-[13px] text-primary-600 sm:text-sm opacity-50 cursor-default">
 					{ctaText}
 				</span>
 			)}
