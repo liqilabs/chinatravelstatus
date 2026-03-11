@@ -2,13 +2,13 @@ export const transportContent = {
 	quickAnswer: [
 		"Use the official 12306 English site or Trip.com for high-speed rail booking.",
 		"Use Trip.com or airline sites for domestic flights inside China.",
-		"Metro systems in major cities are easy for foreigners once Alipay transport QR is set up.",
+		"Metro systems in major cities are generally easy for foreigners, using Alipay QR, bank-card tap, or single tickets depending on the city.",
 		"DiDi is the easiest taxi alternative because it shows the fare in advance and supports English.",
 		"Keep your passport details handy for rail, flight, and hotel bookings inside China.",
 	],
 	statusOverview: [
 		{ name: "High-speed rail", status: "available" as const, icon: "🚄" },
-		{ name: "Metro QR in major cities", status: "available" as const, icon: "🚇" },
+		{ name: "Metro access in major cities", status: "available" as const, icon: "🚇" },
 		{ name: "DiDi English app", status: "available" as const, icon: "🚕" },
 		{ name: "Street taxis", status: "partial" as const, icon: "🚖" },
 		{ name: "Domestic flights", status: "available" as const, icon: "✈️" },
@@ -23,22 +23,22 @@ export const transportContent = {
 	metroCities: [
 		{
 			city: "Beijing",
-			bestOption: "Alipay transport QR or single ticket",
+			commonOptions: "Foreign bank-card tap, Alipay transport QR, or single ticket",
 			notes: "Large network, English signs at major stations, airport express available.",
 		},
 		{
 			city: "Shanghai",
-			bestOption: "Alipay / city transport QR",
+			commonOptions: "Alipay or city transport QR, bank-card tap on supported lines, or single ticket",
 			notes: "Very foreign-friendly. Metro, airport line, maglev, and ferry connections are strong.",
 		},
 		{
 			city: "Guangzhou / Shenzhen",
-			bestOption: "Alipay metro QR",
+			commonOptions: "Alipay metro QR or single ticket",
 			notes: "Reliable metro systems. Useful for airport access and cross-city business districts.",
 		},
 		{
 			city: "Chengdu / Xi'an",
-			bestOption: "QR code or ticket machine",
+			commonOptions: "QR code or ticket machine",
 			notes: "Easy for sightseeing. Keep station names in Chinese for backup.",
 		},
 	],
@@ -91,7 +91,7 @@ export const transportContent = {
 		{
 			question: "Can I use metro systems without a local bank card?",
 			answer:
-				"Yes in many major cities. Foreign travelers can often buy single tickets with cash or card, and many city systems support Alipay transport QR once your account is verified.",
+				"Yes in many major cities. Foreign travelers can often buy single tickets, and some city systems also support Alipay transport QR or direct bank-card tap depending on local rules.",
 		},
 		{
 			question: "Should I fly or take high-speed rail inside China?",
