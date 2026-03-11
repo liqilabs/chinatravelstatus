@@ -210,6 +210,18 @@ Every card follows strict information layering:
 
 **Do not** surface Layer 3 content in the homepage card. No comparison tables, no setup steps, no source citations in the card body.
 
+### 4.4 Table Spec
+
+Tables used inside cards (e.g. AllOptionsTable, ComparisonTable) follow these rules:
+
+| Property | Value | Rationale |
+|----------|-------|-----------|
+| First column `padding-left` | 12px (`pl-3`) | Text must not touch the left edge of row background highlights |
+| Last column `padding-right` | 12px (`pr-3`) | Symmetrical breathing room on the right edge |
+| Inter-column `padding-right` | 16px (`pr-4`) | Standard gap between columns |
+| Row `padding-y` | 12px (`py-3`) | Comfortable row height for touch targets |
+| Highlighted row | `bg-primary-50 rounded-lg` | Soft highlight with rounded corners, not sharp rectangles |
+
 ---
 
 ## 5. Status Indicator System
