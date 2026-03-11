@@ -10,7 +10,7 @@ export function SiteFooter() {
 				<div className="px-1 py-1 sm:px-0 sm:py-0">
 					<div className="grid gap-6 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:items-start">
 						<div>
-							<p className="type-body font-medium text-text-primary">
+							<p className="text-base font-semibold leading-none text-text-primary sm:text-lg">
 								China Travel Status
 							</p>
 							<p className="mt-2 max-w-xl type-caption text-text-secondary">
