@@ -1,0 +1,102 @@
+export const transportContent = {
+	quickAnswer: [
+		"Use the official 12306 English site or Trip.com for high-speed rail booking.",
+		"Use Trip.com or airline sites for domestic flights inside China.",
+		"Metro systems in major cities are easy for foreigners once Alipay transport QR is set up.",
+		"DiDi is the easiest taxi alternative because it shows the fare in advance and supports English.",
+		"Keep your passport details handy for rail, flight, and hotel bookings inside China.",
+	],
+	statusOverview: [
+		{ name: "High-speed rail", status: "available" as const, icon: "🚄" },
+		{ name: "Metro QR in major cities", status: "available" as const, icon: "🚇" },
+		{ name: "DiDi English app", status: "available" as const, icon: "🚕" },
+		{ name: "Street taxis", status: "partial" as const, icon: "🚖" },
+		{ name: "Domestic flights", status: "available" as const, icon: "✈️" },
+	],
+	railBookingSteps: [
+		"Create an account on the 12306 English website / app or book through Trip.com if you want simpler support.",
+		"Enter your passport details exactly as shown on your document and complete identity verification early.",
+		"Search by city pair, then compare G trains (fastest high-speed), D trains, and regular overnight options.",
+		"Pay with an international card where supported, or use Alipay / WeChat Pay if already set up.",
+		"At the station, use your passport as your travel document and arrive early for security and platform checks.",
+	],
+	metroCities: [
+		{
+			city: "Beijing",
+			bestOption: "Alipay transport QR or single ticket",
+			notes: "Large network, English signs at major stations, airport express available.",
+		},
+		{
+			city: "Shanghai",
+			bestOption: "Alipay / city transport QR",
+			notes: "Very foreign-friendly. Metro, airport line, maglev, and ferry connections are strong.",
+		},
+		{
+			city: "Guangzhou / Shenzhen",
+			bestOption: "Alipay metro QR",
+			notes: "Reliable metro systems. Useful for airport access and cross-city business districts.",
+		},
+		{
+			city: "Chengdu / Xi'an",
+			bestOption: "QR code or ticket machine",
+			notes: "Easy for sightseeing. Keep station names in Chinese for backup.",
+		},
+	],
+	rideHailing: [
+		{
+			name: "DiDi",
+			description:
+				"The simplest option for most visitors. English interface, fare estimate, and pickup pin reduce miscommunication.",
+		},
+		{
+			name: "Street taxis",
+			description:
+				"Still workable, but some drivers prefer cash or local mobile payment. Keep your destination in Chinese and use official taxi queues at airports and stations.",
+		},
+	],
+	airportTransfers: [
+		{
+			title: "Airport express / metro",
+			description:
+				"Usually the cheapest and most predictable option in tier-1 cities. Best when you travel light and your hotel is near a station.",
+		},
+		{
+			title: "Official taxi queue",
+			description:
+				"Best for late arrivals, heavy luggage, or hotels far from rail transit. Avoid touts inside arrivals halls.",
+		},
+		{
+			title: "DiDi pickup",
+			description:
+				"Often cheaper than airport taxis, but pickup points can be harder to find at very large airports. Follow app signs carefully.",
+		},
+	],
+	practicalTips: [
+		"Save your hotel name and address in Chinese characters before landing.",
+		"During major holidays, book intercity trains and flights as early as possible.",
+		"Large stations require passport checks and security screening, so arrive earlier than you would in Europe or North America.",
+		"Keep one backup payment method ready in case a kiosk or transit gate rejects your foreign card.",
+	],
+	faq: [
+		{
+			question: "Can foreigners book high-speed rail tickets in China?",
+			answer:
+				"Yes. Foreign travelers can book through China Railway's 12306 English website or app, or through Trip.com for a simpler interface and customer support. Your passport details must match exactly.",
+		},
+		{
+			question: "Is DiDi easier than taking a regular taxi?",
+			answer:
+				"Usually yes. DiDi shows the fare estimate, pickup point, and route in the app, which reduces language friction. Regular taxis still work, but payment and communication are less predictable.",
+		},
+		{
+			question: "Can I use metro systems without a local bank card?",
+			answer:
+				"Yes in many major cities. Foreign travelers can often buy single tickets with cash or card, and many city systems support Alipay transport QR once your account is verified.",
+		},
+		{
+			question: "Should I fly or take high-speed rail inside China?",
+			answer:
+				"For city pairs connected by fast rail, high-speed trains are often easier because stations are closer to city centers and boarding is simpler. Flights make more sense for very long distances or western routes with weaker rail coverage.",
+		},
+	],
+};
