@@ -104,7 +104,9 @@ export function generateDashboard(country: CountryVisaData): VisaDashboard {
   switch (difficulty) {
     case "easy":
       supportingDetail =
-        country.visaFree.policyEnd !== null
+        country.visaFree.stayLimitNote !== null
+          ? country.visaFree.stayLimitNote
+          : country.visaFree.policyEnd !== null
           ? `Valid until ${country.visaFree.policyEnd}`
           : "Permanent policy";
       break;
@@ -170,6 +172,9 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
         `Passport must be valid for ${country.visaFree.passportValidity}+ months`,
         `Stay cannot exceed ${stay} days per visit`,
       );
+      if (country.visaFree.stayLimitNote) {
+        restrictions.push(country.visaFree.stayLimitNote);
+      }
       break;
     }
     case 2: {
@@ -183,13 +188,16 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
         `Passport must be valid for ${country.visaFree.passportValidity}+ months`,
         `Stay cannot exceed ${stay} days per visit`,
       );
+      if (country.visaFree.stayLimitNote) {
+        restrictions.push(country.visaFree.stayLimitNote);
+      }
       break;
     }
     case 3:
       details.push(
         "Transit through China without a visa for up to 240 hours",
         "Must have a confirmed onward ticket to a third country/region",
-        `Available at ${country.transitVisaFree.ports.length} ports across ${country.transitVisaFree.regions} regions`,
+        `Available at ${country.transitVisaFree.totalPorts ?? "?"} ports across ${country.transitVisaFree.regions} regions`,
       );
       restrictions.push(
         "Must depart to a different country than your origin",
@@ -228,7 +236,9 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
         : "Visa-free entry",
       eligible: true,
       maxStay: `${country.visaFree.maxStay ?? "?"} days`,
-      conditions: country.visaFree.policyEnd
+      conditions: country.visaFree.stayLimitNote
+        ? country.visaFree.stayLimitNote
+        : country.visaFree.policyEnd
         ? `Valid until ${country.visaFree.policyEnd}`
         : "Permanent policy",
       recommendation: bestMethod.priority <= 2,
@@ -288,12 +298,11 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
   const other: string[] = [];
 
   if (difficulty === "easy") {
-    documents.push("Return or onward flight ticket");
+    documents.push("Onward travel or proof of itinerary may be requested by airline or border officers");
     other.push("Hotel booking or accommodation details recommended");
   } else if (difficulty === "medium") {
     documents.push(
       "Confirmed onward ticket to a third country/region",
-      "Return or onward flight booking",
     );
     other.push("Stay within designated transit regions");
   } else {
@@ -313,7 +322,8 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
 
   const entryPorts = {
     available: country.transitVisaFree.eligible,
-    ports: country.transitVisaFree.ports,
+    samplePorts: country.transitVisaFree.samplePorts,
+    totalPorts: country.transitVisaFree.totalPorts,
     regionCount: country.transitVisaFree.regions,
     restriction: country.transitVisaFree.eligible
       ? "Must stay within approved transit regions"
@@ -387,6 +397,12 @@ function generateFaq(
         answer: `Yes, but since you already have visa-free entry for ${stay} days, the 240-hour transit option is typically not needed.`,
       });
     }
+    if (country.visaFree.stayLimitNote) {
+      faq.push({
+        question: "Are there limits on repeated visa-free trips?",
+        answer: country.visaFree.stayLimitNote,
+      });
+    }
   } else if (difficulty === "medium") {
     faq.push({
       question: `Can ${country.name} citizens visit China without a visa?`,
@@ -398,7 +414,7 @@ function generateFaq(
     });
     faq.push({
       question: "Which cities can I visit under transit visa-free?",
-      answer: `The 240-hour transit visa-free policy covers ${country.transitVisaFree.regions} regions. You must stay within the approved transit area of your entry port.`,
+      answer: `The 240-hour transit visa-free policy covers ${country.transitVisaFree.totalPorts ?? "multiple"} ports across ${country.transitVisaFree.regions} regions. You must stay within the approved transit area of your entry port.`,
     });
   } else {
     faq.push({

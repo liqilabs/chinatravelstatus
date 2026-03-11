@@ -25,11 +25,17 @@ export default function HotelsPage() {
 				Hotels in China: What Foreign Tourists Need to Know
 			</h1>
 
-			<div className="rounded-lg border border-status-amber bg-amber-50 p-4">
-				<p className="text-sm font-medium text-text-primary">
-					⚠ Important Notice
-				</p>
-				<p className="mt-1 text-sm text-text-secondary">
+			<div className="rounded-xl border border-status-amber bg-amber-50 px-4 py-3">
+				<p className="mb-2 text-sm font-medium text-amber-900">Quick Answer</p>
+				<ul className="space-y-1">
+					{hotelsContent.quickAnswer.map((tip) => (
+						<li key={tip} className="flex gap-2 text-sm text-amber-900">
+							<span className="shrink-0">→</span>
+							{tip}
+						</li>
+					))}
+				</ul>
+				<p className="mt-3 text-sm text-text-secondary">
 					{hotelsContent.foreignGuestWarning}
 				</p>
 			</div>
@@ -58,7 +64,7 @@ export default function HotelsPage() {
 				</div>
 			</SectionCard>
 
-			<SectionCard title="Hotel Types & Foreign Guest Policy">
+			<SectionCard title="Hotel Types & Foreign Passport Check-in">
 				<ComparisonTable
 					headers={["Type", "Foreign-Friendly", "Price", "Notes"]}
 					rows={hotelsContent.hotelTypes.map((h) => [
@@ -72,6 +78,26 @@ export default function HotelsPage() {
 
 			<SectionCard title="Check-in Guide">
 				<StepList steps={hotelsContent.checkInGuide} />
+			</SectionCard>
+
+			<SectionCard title="Budget Stays & Airbnb">
+				<div className="space-y-3">
+					{hotelsContent.budgetStays.map((item) => (
+						<div
+							key={item.title}
+							className="rounded-lg border border-border bg-bg-card p-3"
+						>
+							<p className="text-sm font-medium text-text-primary">{item.title}</p>
+							<p className="mt-1 text-sm text-text-secondary">
+								{item.description}
+							</p>
+						</div>
+					))}
+				</div>
+			</SectionCard>
+
+			<SectionCard title="Tipping in China">
+				<p className="text-sm text-text-secondary">{hotelsContent.tippingNote}</p>
 			</SectionCard>
 
 			<FaqSection faq={hotelsContent.faq} />

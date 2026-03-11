@@ -3,7 +3,8 @@ export function EntryPortsSection({
 }: {
 	entryPorts: {
 		available: boolean;
-		ports: string[];
+		samplePorts: string[];
+		totalPorts: number | null;
 		regionCount: number | null;
 		restriction: string | null;
 	};
@@ -16,14 +17,20 @@ export function EntryPortsSection({
 				Entry Ports
 			</h2>
 
-			{entryPorts.regionCount && (
+			{entryPorts.totalPorts && entryPorts.regionCount && (
 				<p className="mt-2 text-sm text-text-secondary">
-					Available across {entryPorts.regionCount} regions in China
+					Available at {entryPorts.totalPorts} ports across {entryPorts.regionCount} regions in China.
 				</p>
 			)}
 
-			<div className="mt-4 flex flex-wrap gap-2">
-				{entryPorts.ports.map((port) => (
+			{entryPorts.samplePorts.length > 0 && (
+				<p className="mt-3 text-sm text-text-secondary">
+					Common entry ports include:
+				</p>
+			)}
+
+			<div className="mt-3 flex flex-wrap gap-2">
+				{entryPorts.samplePorts.map((port) => (
 					<span
 						key={port}
 						className="rounded-full border border-border bg-bg-card px-3 py-1 text-sm text-text-primary"

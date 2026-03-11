@@ -415,7 +415,7 @@ Each platform entry links directly to the platform's website.
 
 #### Important Note
 
-In China, not all hotels are licensed to accept foreign guests. This warning must be prominently displayed in the panel — it is the most common accommodation issue for foreign tourists.
+In policy, hotels should accept and register foreign guests. In practice, some properties still cannot or will not handle foreign-passport check-in. This warning must be prominently displayed in the panel — it is the most common accommodation issue for foreign tourists.
 
 #### Detail Page: `/hotels`
 
