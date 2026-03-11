@@ -7,13 +7,13 @@ export function SourceAttribution({
 }) {
 	return (
 		<section className="border-t border-border pt-6">
-			<h2 className="text-sm font-medium text-text-secondary uppercase tracking-wide">
+			<h2 className="type-kicker text-text-secondary">
 				Sources & Verification
 			</h2>
 
 			<div className="mt-2 space-y-1">
-					{sources.map((s) => (
-						<p key={`${s.authority}-${s.url ?? ""}`} className="text-sm text-text-secondary">
+				{sources.map((s) => (
+					<p key={`${s.authority}-${s.url ?? ""}`} className="type-caption text-text-secondary">
 						{s.url ? (
 							<a
 								href={s.url}
@@ -30,7 +30,7 @@ export function SourceAttribution({
 				))}
 			</div>
 
-			<p className="mt-2 text-xs text-text-secondary">
+			<p className="mt-2 type-caption text-text-secondary">
 				Last verified: {lastVerified}. Visa policies can change without notice.
 				Always verify with official sources before traveling.
 			</p>

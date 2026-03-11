@@ -3,24 +3,24 @@ import type { VisaOptionRow } from "@/data/types";
 export function AllOptionsTable({ options }: { options: VisaOptionRow[] }) {
 	return (
 		<section>
-			<h2 className="text-xl font-semibold text-text-primary sm:text-2xl">
+			<h2 className="type-h2 text-text-primary">
 				All Entry Options
 			</h2>
 
 			<div className="mt-4 overflow-x-auto">
-				<table className="w-full min-w-max text-sm border-collapse">
+				<table className="type-body w-full min-w-max border-collapse">
 					<thead>
 						<tr className="border-b border-border text-left">
-							<th className="pb-2 pl-3 pr-4 font-medium text-text-secondary">
+							<th className="pb-2 pl-3 pr-4 type-caption font-medium text-text-secondary">
 								Method
 							</th>
-							<th className="pb-2 pr-4 font-medium text-text-secondary">
+							<th className="pb-2 pr-4 type-caption font-medium text-text-secondary">
 								Eligible
 							</th>
-							<th className="pb-2 pr-4 font-medium text-text-secondary">
+							<th className="pb-2 pr-4 type-caption font-medium text-text-secondary">
 								Max Stay
 							</th>
-							<th className="pb-2 pr-3 font-medium text-text-secondary">
+							<th className="pb-2 pr-3 type-caption font-medium text-text-secondary">
 								Conditions
 							</th>
 						</tr>
@@ -34,7 +34,7 @@ export function AllOptionsTable({ options }: { options: VisaOptionRow[] }) {
 								<td className="py-3 pl-3 pr-4 text-text-primary font-medium">
 									{opt.method}
 									{opt.recommendation && (
-										<span className="ml-1.5 text-xs text-primary-600 font-semibold">
+										<span className="ml-1.5 type-badge text-primary-600">
 											★
 										</span>
 									)}

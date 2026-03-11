@@ -5,7 +5,7 @@ export function FaqSection({
 }) {
 	return (
 		<section>
-			<h2 className="text-xl font-semibold text-text-primary sm:text-2xl">
+			<h2 className="type-h2 text-text-primary">
 				Frequently Asked Questions
 			</h2>
 
@@ -15,13 +15,13 @@ export function FaqSection({
 						key={item.question}
 						className="group rounded-lg border border-border bg-bg-card"
 					>
-						<summary className="cursor-pointer px-4 py-3 text-sm font-medium text-text-primary list-none flex items-center justify-between">
+						<summary className="type-body flex list-none items-center justify-between px-4 py-3 font-medium text-text-primary">
 							{item.question}
 							<span className="ml-2 text-text-secondary transition-transform group-open:rotate-180">
 								▾
 							</span>
 						</summary>
-						<div className="px-4 pb-3 text-sm text-text-secondary">
+						<div className="type-body px-4 pb-3 text-text-secondary">
 							{item.answer}
 						</div>
 					</details>

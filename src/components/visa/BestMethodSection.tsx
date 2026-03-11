@@ -7,18 +7,18 @@ export function BestMethodSection({
 }) {
 	return (
 		<section>
-			<h2 className="text-xl font-semibold text-text-primary sm:text-2xl">
+			<h2 className="type-h2 text-text-primary">
 				Recommended: {bestMethod.method}
 			</h2>
 
 			<div className="mt-4 space-y-4">
 				<div>
-					<h3 className="text-sm font-medium text-text-secondary uppercase tracking-wide">
+					<h3 className="type-kicker text-text-secondary">
 						How it works
 					</h3>
 					<ul className="mt-2 space-y-1.5">
 						{bestMethod.details.map((d) => (
-							<li key={d} className="flex gap-2 text-sm text-text-primary">
+							<li key={d} className="type-body flex gap-2 text-text-primary">
 								<span className="text-status-green mt-0.5 shrink-0">✓</span>
 								{d}
 							</li>
@@ -27,12 +27,12 @@ export function BestMethodSection({
 				</div>
 
 				<div>
-					<h3 className="text-sm font-medium text-text-secondary uppercase tracking-wide">
+					<h3 className="type-kicker text-text-secondary">
 						Restrictions
 					</h3>
 					<ul className="mt-2 space-y-1.5">
 						{bestMethod.restrictions.map((r) => (
-							<li key={r} className="flex gap-2 text-sm text-text-primary">
+							<li key={r} className="type-body flex gap-2 text-text-primary">
 								<span className="text-status-amber mt-0.5 shrink-0">!</span>
 								{r}
 							</li>

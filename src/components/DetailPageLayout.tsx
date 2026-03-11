@@ -13,7 +13,7 @@ export function DetailPageLayout({
 		<main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-12">
 			<Link
 				href={backHref}
-				className="text-sm text-primary-600 hover:underline"
+				className="type-body text-primary-600 hover:underline"
 			>
 				{backLabel}
 			</Link>

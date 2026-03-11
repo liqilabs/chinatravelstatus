@@ -75,7 +75,7 @@ export default async function VisaCountryPage({ params }: PageProps) {
 				lastVerified={detail.lastVerified}
 			/>
 
-			<nav className="flex flex-wrap gap-4 text-sm">
+			<nav className="type-body flex flex-wrap gap-4">
 				<Link href="/payment" className="text-primary-600 hover:underline">
 					Payment Guide →
 				</Link>

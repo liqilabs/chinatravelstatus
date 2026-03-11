@@ -7,7 +7,7 @@ export function SectionCard({
 }) {
 	return (
 		<section>
-			<h2 className="text-xl font-semibold text-text-primary sm:text-2xl">
+			<h2 className="type-h2 text-text-primary">
 				{title}
 			</h2>
 			<div className="mt-4">{children}</div>

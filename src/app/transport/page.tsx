@@ -22,16 +22,16 @@ export default function TransportPage() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(transportContent.faq) }}
 			/>
-			<h1 className="text-2xl sm:text-3xl font-bold text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				Transport in China: How Foreign Visitors Move Around
 			</h1>
 
 			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="mb-2 text-sm font-medium text-primary-700">Quick Answer</p>
+				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
 				<ul className="space-y-1">
 					{transportContent.quickAnswer.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-primary-700">
-							<span className="shrink-0">→</span>
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
+							<span className="shrink-0 text-primary-600">→</span>
 							{tip}
 						</li>
 					))}
@@ -47,7 +47,7 @@ export default function TransportPage() {
 			</SectionCard>
 
 			<SectionCard title="Metro in Major Cities">
-				<p className="mb-3 text-sm text-text-secondary">
+				<p className="mb-3 type-body text-text-secondary">
 					Payment and ticket options vary by city. Check the local metro system
 					for the most current foreign-card, QR, or ticket-machine support.
 				</p>
@@ -68,8 +68,8 @@ export default function TransportPage() {
 							key={item.name}
 							className="rounded-lg border border-border bg-bg-card p-3"
 						>
-							<p className="text-sm font-medium text-text-primary">{item.name}</p>
-							<p className="mt-1 text-sm text-text-secondary">
+							<p className="type-body font-medium text-text-primary">{item.name}</p>
+							<p className="mt-1 type-body text-text-secondary">
 								{item.description}
 							</p>
 						</div>
@@ -84,8 +84,8 @@ export default function TransportPage() {
 							key={item.title}
 							className="rounded-lg border border-border bg-bg-card p-3"
 						>
-							<p className="text-sm font-medium text-text-primary">{item.title}</p>
-							<p className="mt-1 text-sm text-text-secondary">
+							<p className="type-body font-medium text-text-primary">{item.title}</p>
+							<p className="mt-1 type-body text-text-secondary">
 								{item.description}
 							</p>
 						</div>
@@ -96,7 +96,7 @@ export default function TransportPage() {
 			<SectionCard title="Practical Tips">
 				<ul className="space-y-2">
 					{transportContent.practicalTips.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-text-primary">
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
 							<span className="shrink-0 text-text-secondary">•</span>
 							{tip}
 						</li>
@@ -105,7 +105,7 @@ export default function TransportPage() {
 			</SectionCard>
 
 			<SectionCard title="Related Guides">
-				<div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+				<div className="type-body flex flex-wrap gap-x-4 gap-y-2">
 					<Link href="/payment" className="text-primary-600 hover:underline">
 						Payment guide →
 					</Link>

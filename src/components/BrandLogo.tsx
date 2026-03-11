@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 
 const BRANDFETCH_CLIENT_ID = "1ido1J4n5HLyFO3r6jY";
+const TYPE_FALLBACKS = {
+	icon: ["icon", "logo", "symbol"],
+	logo: ["logo", "icon", "symbol"],
+	symbol: ["symbol", "icon", "logo"],
+} as const;
 
 export function BrandLogo({
 	domain,
@@ -15,19 +21,28 @@ export function BrandLogo({
 	size?: number;
 	type?: "icon" | "logo" | "symbol";
 }) {
-	const [hidden, setHidden] = useState(false);
+	const fallbackTypes = useMemo(() => TYPE_FALLBACKS[type], [type]);
+	const [fallbackIndex, setFallbackIndex] = useState(0);
 
-	if (hidden) return null;
+	useEffect(() => {
+		setFallbackIndex(0);
+	}, [domain, type]);
+
+	const currentType = fallbackTypes[fallbackIndex];
+
+	if (!currentType) return null;
 
 	return (
-		<img
-			src={`https://cdn.brandfetch.io/${domain}/fallback/404/${type}?c=${BRANDFETCH_CLIENT_ID}`}
-			alt={`${name} logo`}
+		<Image
+			src={`https://cdn.brandfetch.io/${domain}/fallback/404/${currentType}?c=${BRANDFETCH_CLIENT_ID}`}
+			alt={`${name} ${currentType}`}
 			width={size}
 			height={size}
+			sizes={`${size}px`}
+			unoptimized
 			className="inline-block shrink-0 rounded object-contain shadow-sm"
 			style={{ width: size, height: size }}
-			onError={() => setHidden(true)}
+			onError={() => setFallbackIndex((index) => index + 1)}
 		/>
 	);
 }

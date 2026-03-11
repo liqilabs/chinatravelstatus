@@ -10,22 +10,22 @@ export function SiteFooter() {
 				<div className="px-1 py-1 sm:px-0 sm:py-0">
 					<div className="grid gap-6 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:items-start">
 						<div>
-							<p className="text-sm font-medium text-text-primary">
+							<p className="type-body font-medium text-text-primary">
 								China Travel Status
 							</p>
-							<p className="mt-2 max-w-xl text-sm leading-6 text-text-secondary">
+							<p className="mt-2 max-w-xl type-caption text-text-secondary">
 								Structured, regularly maintained travel status for foreign visitors
 								to China.
 							</p>
 						</div>
 
 						<div className="sm:justify-self-end">
-							<div className="flex flex-wrap gap-x-4 gap-y-2 text-sm sm:flex-col sm:items-end sm:gap-y-1">
+							<div className="flex flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:items-end sm:gap-y-1">
 								{trustShellLinks.map((link) => (
 									<Link
 										key={link.href}
 										href={link.href}
-										className="text-text-secondary hover:text-primary-600"
+										className="type-caption text-text-secondary hover:text-primary-600"
 									>
 										{link.label}
 									</Link>
@@ -36,11 +36,11 @@ export function SiteFooter() {
 				</div>
 
 				<div className="mt-6 border-t border-border pt-4 sm:flex sm:items-start sm:justify-between sm:gap-6">
-					<p className="max-w-xl text-xs leading-5 text-text-secondary">
+					<p className="max-w-xl type-caption text-text-secondary">
 						Disclaimer: Travel rules and payment support can change. Check
 						official sources before booking.
 					</p>
-					<p className="mt-3 w-fit whitespace-nowrap text-[11px] text-text-secondary sm:mt-0 sm:ml-auto sm:text-right sm:text-xs">
+					<p className="mt-3 w-fit whitespace-nowrap type-caption text-text-secondary sm:ml-auto sm:mt-0 sm:text-right">
 						© {year} China Travel Status
 					</p>
 				</div>

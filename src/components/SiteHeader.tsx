@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { primaryShellLinks } from "@/data/shell";
 
 function getPrimaryLinkClass(isActive: boolean) {
-	return `inline-flex h-6 items-center whitespace-nowrap border-b-2 pb-0.5 text-sm leading-none transition-colors ${
+	return `inline-flex h-6 items-center whitespace-nowrap border-b-2 pb-0.5 text-[15px] leading-none transition-colors sm:text-base ${
 		isActive
 			? "border-primary-600 text-primary-700"
 			: "border-transparent text-text-secondary hover:border-border hover:text-text-primary"
@@ -21,7 +21,7 @@ export function SiteHeader() {
 				<div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 					<Link
 						href="/"
-						className="min-w-0 text-center text-lg font-bold leading-none text-text-primary sm:text-left"
+						className="min-w-0 text-center text-base font-semibold leading-none text-text-primary sm:text-left sm:text-lg"
 					>
 						China Travel Status
 					</Link>

@@ -24,23 +24,23 @@ export default function UpdatesPage() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(updatesFaq) }}
 			/>
-			<h1 className="text-2xl sm:text-3xl font-bold text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				China Travel Policy & Service Updates
 			</h1>
 
-				<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-					<p className="mb-2 text-sm font-medium text-primary-700">What this page is</p>
-					<ul className="space-y-1 text-sm text-primary-700">
-						<li className="flex gap-2">
-							<span className="shrink-0">→</span>
-							A chronological feed of travel-relevant policy and operational service changes.
-						</li>
-						<li className="flex gap-2">
-							<span className="shrink-0">→</span>
-							Focused on entry, payment, internet, and transport changes that affect foreign visitors.
-						</li>
-					<li className="flex gap-2">
-						<span className="shrink-0">→</span>
+			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
+				<p className="mb-2 type-caption font-semibold text-primary-700">What this page is</p>
+				<ul className="space-y-1">
+					<li className="type-body flex gap-2 text-text-primary">
+						<span className="shrink-0 text-primary-600">→</span>
+						A chronological feed of travel-relevant policy and operational service changes.
+					</li>
+					<li className="type-body flex gap-2 text-text-primary">
+						<span className="shrink-0 text-primary-600">→</span>
+						Focused on entry, payment, internet, and transport changes that affect foreign visitors.
+					</li>
+					<li className="type-body flex gap-2 text-text-primary">
+						<span className="shrink-0 text-primary-600">→</span>
 						Linked back to the most relevant guide so the impact is clear.
 					</li>
 				</ul>
@@ -58,7 +58,7 @@ export default function UpdatesPage() {
 			</SectionCard>
 
 			<SectionCard title="Related Guides">
-				<div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+				<div className="type-body flex flex-wrap gap-x-4 gap-y-2">
 					<Link href="/" className="text-primary-600 hover:underline">
 						Home dashboard →
 					</Link>

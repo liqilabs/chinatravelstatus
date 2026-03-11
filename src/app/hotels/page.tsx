@@ -21,21 +21,21 @@ export default function HotelsPage() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(hotelsContent.faq) }}
 			/>
-			<h1 className="text-2xl sm:text-3xl font-bold text-text-primary">
+			<h1 className="type-h1 text-text-primary">
 				Hotels in China: What Foreign Tourists Need to Know
 			</h1>
 
-			<div className="rounded-xl border border-status-amber bg-amber-50 px-4 py-3">
-				<p className="mb-2 text-sm font-medium text-amber-900">Quick Answer</p>
+			<div className="rounded-xl border border-status-amber bg-bg-card px-4 py-3">
+				<p className="mb-2 type-caption font-semibold text-status-amber">Quick Answer</p>
 				<ul className="space-y-1">
 					{hotelsContent.quickAnswer.map((tip) => (
-						<li key={tip} className="flex gap-2 text-sm text-amber-900">
-							<span className="shrink-0">→</span>
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
+							<span className="shrink-0 text-status-amber">→</span>
 							{tip}
 						</li>
 					))}
 				</ul>
-				<p className="mt-3 text-sm text-text-secondary">
+				<p className="mt-3 type-caption text-text-secondary">
 					{hotelsContent.foreignGuestWarning}
 				</p>
 			</div>
@@ -51,12 +51,12 @@ export default function HotelsPage() {
 								href={p.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 hover:underline"
+								className="inline-flex items-center gap-2 type-body font-medium text-primary-600 hover:underline"
 							>
 								{p.domain && <BrandLogo domain={p.domain} name={p.name} size={20} />}
 								{p.name} →
 							</a>
-							<p className="mt-1 text-sm text-text-secondary">
+							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>
 						</div>
@@ -87,8 +87,8 @@ export default function HotelsPage() {
 							key={item.title}
 							className="rounded-lg border border-border bg-bg-card p-3"
 						>
-							<p className="text-sm font-medium text-text-primary">{item.title}</p>
-							<p className="mt-1 text-sm text-text-secondary">
+							<p className="type-body font-medium text-text-primary">{item.title}</p>
+							<p className="mt-1 type-body text-text-secondary">
 								{item.description}
 							</p>
 						</div>
@@ -97,7 +97,7 @@ export default function HotelsPage() {
 			</SectionCard>
 
 			<SectionCard title="Tipping in China">
-				<p className="text-sm text-text-secondary">{hotelsContent.tippingNote}</p>
+				<p className="type-body text-text-secondary">{hotelsContent.tippingNote}</p>
 			</SectionCard>
 
 			<FaqSection faq={hotelsContent.faq} />

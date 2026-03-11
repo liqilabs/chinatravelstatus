@@ -50,6 +50,7 @@ Eastern/Chinese visual elements are **only** allowed in:
 |-------|-------|-------|
 | `primary-600` | `#4F46E5` | Primary buttons, important links, active states |
 | `primary-700` | `#4338CA` | Button hover |
+| `primary-200` | `#C7D2FE` | Subtle hover borders, focus-adjacent emphasis |
 | `primary-50` | `#EEF2FF` | Light backgrounds, selected states |
 | `primary-900` | `#312E81` | Small-area emphasis, link hover, brand accents only. **Not** for headlines or body text. |
 
@@ -85,6 +86,12 @@ Maps directly to business semantics across all panels.
 | `text-secondary` | `#64748B` | Secondary text (slate-500) |
 | `border` | `#E2E8F0` | Card borders, dividers (slate-200) |
 
+Rules:
+
+- Default page text, links, badges, and helper text should use documented tokens from this system
+- Do not introduce ad hoc Tailwind palette colors for text or status UI unless this document adds them first
+- Status colors are reserved for traveler status semantics, not for arbitrary content categories
+
 ---
 
 ## 2. Typography
@@ -108,9 +115,19 @@ Why Inter:
 | **H1** | 24px / 1.3 | 32px / 1.2 | 700 | Page headline (one per page). Color: `text-primary`, not `primary-900`. |
 | **H2** | 20px / 1.3 | 24px / 1.3 | 600 | Section title |
 | **H3** | 16px / 1.4 | 18px / 1.4 | 600 | Card title |
+| **Kicker** | 11px / 1.4 | 12px / 1.4 | 600 | Small uppercase section labels such as `Recent Updates`, `More Planning` |
 | **Body** | 15px / 1.6 | 16px / 1.6 | 400 | Body text |
 | **Caption** | 13px / 1.5 | 14px / 1.5 | 400 | Secondary info, sources, dates |
+| **Badge** | 11px / 1.3 | 12px / 1.3 | 600 | Inline badges, pills, compact labels |
 | **Verdict** | 18px / 1.4 | 20px / 1.4 | 600 | Quick Verdict (dedicated level) |
+
+### 2.3 Typography Usage Rules
+
+- Long paragraph copy, list items, explanatory text, and default table content use **Body**
+- **Caption** is for supporting detail only: dates, sources, helper notes, last-verified lines, short qualifiers
+- Do not use **Caption** for the main explanatory copy inside detail pages
+- **Kicker** is the only level that should default to uppercase tracking treatment
+- **Badge** is for pills and compact labels only; do not use badge styling for full-line headings
 
 ---
 
@@ -239,10 +256,12 @@ This is the core differentiator from competitors. Must be unified across all pan
 
 ### 5.2 Rules
 
-1. **Triple signal**: Dot + background color + text conclusion always appear together
-2. **Never color alone**: Always pair with text label for colorblind accessibility
-3. **Consistent mapping**: Same color = same semantic meaning across all panels
-4. **No mixing**: One card = one status level (don't show green and red in the same card)
+1. **Status signal is mandatory**: Always pair the status color with visible status text or conclusion
+2. **Never color alone**: Dot, bar, or tinted surface must not be the only semantic signal
+3. **Background tint is optional**: Use it for callouts or compact badges when it improves scanability, but do not require every status pattern to tint the full card
+4. **Consistent mapping**: Same color = same traveler-facing semantic meaning across all panels
+5. **No mixing**: One card = one dominant status level unless the component is explicitly comparative
+6. **Category vs status separation**: Content categories such as `Visa`, `Payment`, or `Internet` should use neutral or primary badge treatments unless they are also expressing status
 
 ---
 
