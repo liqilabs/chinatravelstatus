@@ -3,16 +3,19 @@ export const flightsContent = {
 		{
 			name: "Google Flights",
 			url: "https://www.google.com/travel/flights",
+			domain: "google.com",
 			description: "Best for comparing prices across airlines. Excellent fare calendar and price tracking.",
 		},
 		{
 			name: "Skyscanner",
 			url: "https://www.skyscanner.com",
+			domain: "skyscanner.com",
 			description: "Good for finding the cheapest dates to fly. Shows results from multiple booking sites.",
 		},
 		{
 			name: "Trip.com",
 			url: "https://www.trip.com",
+			domain: "trip.com",
 			description: "Best for booking Chinese domestic flights. Often has exclusive deals on Chinese carriers.",
 		},
 	],

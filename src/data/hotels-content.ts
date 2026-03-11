@@ -5,16 +5,19 @@ export const hotelsContent = {
 		{
 			name: "Trip.com / Ctrip",
 			url: "https://www.trip.com",
+			domain: "trip.com",
 			description: "Best overall for China hotels. Clearly marks foreign-guest-friendly properties. Book with international card.",
 		},
 		{
 			name: "Booking.com",
 			url: "https://www.booking.com",
+			domain: "booking.com",
 			description: "Good selection in major cities. Properties listed here generally accept foreigners. Free cancellation options available.",
 		},
 		{
 			name: "Agoda",
 			url: "https://www.agoda.com",
+			domain: "agoda.com",
 			description: "Strong in Asia-Pacific. Competitive prices for mid-range hotels. Accepts international cards.",
 		},
 	],

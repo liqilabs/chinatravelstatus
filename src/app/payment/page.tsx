@@ -6,6 +6,7 @@ import { StepList } from "@/components/content/StepList";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
 	title: "Payment in China — Alipay, WeChat Pay & Cash Guide | China Travel Status",
@@ -25,10 +26,18 @@ export default function PaymentPage() {
 			</h1>
 
 			<SectionCard title="Setting Up Alipay">
+				<div className="flex items-center gap-2 mb-4">
+					<BrandLogo domain="alipay.com" name="Alipay" size={24} />
+					<span className="text-sm font-medium text-text-primary">Alipay (支付宝)</span>
+				</div>
 				<StepList steps={paymentContent.alipaySteps} />
 			</SectionCard>
 
 			<SectionCard title="Setting Up WeChat Pay">
+				<div className="flex items-center gap-2 mb-4">
+					<BrandLogo domain="wechat.com" name="WeChat Pay" size={24} />
+					<span className="text-sm font-medium text-text-primary">WeChat Pay (微信支付)</span>
+				</div>
 				<p className="text-sm text-text-secondary mb-4">
 					{paymentContent.wechatPay.description}
 				</p>

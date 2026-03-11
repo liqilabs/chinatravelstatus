@@ -6,6 +6,7 @@ import { StatusGrid } from "@/components/content/StatusGrid";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
 	title: "Internet in China — VPN, eSIM & App Guide | China Travel Status",
@@ -31,7 +32,8 @@ export default function InternetPage() {
 			<SectionCard title="eSIM Options for China">
 				<ComparisonTable
 					headers={["Provider", "Coverage", "Price", "Notes"]}
-					rows={internetContent.esimComparison}
+					rows={internetContent.esimComparison.map((e) => e.cells)}
+					logoDomains={internetContent.esimComparison.map((e) => e.domain)}
 				/>
 			</SectionCard>
 
@@ -43,6 +45,9 @@ export default function InternetPage() {
 							className="rounded-lg border border-border bg-bg-card p-3"
 						>
 							<div className="flex items-center gap-2">
+								{app.domain && (
+									<BrandLogo domain={app.domain} name={app.name} size={20} type={app.logoType} />
+								)}
 								<span className="text-sm font-medium text-text-primary">
 									{app.name}
 								</span>
