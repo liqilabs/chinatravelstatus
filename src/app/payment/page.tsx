@@ -96,7 +96,7 @@ export default async function PaymentPage() {
 			</SectionCard>
 
 			<SectionCard title="Exchange Rate Tips">
-				<div className="rounded-xl border border-border bg-bg-card p-4 shadow-sm">
+				<div className="rounded-xl border border-border bg-bg-card p-4">
 					<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 						<div>
 							<p className="text-sm font-medium text-text-secondary">
@@ -116,7 +116,7 @@ export default async function PaymentPage() {
 					<p className="mt-2 text-xs text-text-secondary">{exchangeRateMeta}</p>
 				</div>
 
-				<ul className="space-y-2">
+				<ul className="mt-4 space-y-2">
 					{paymentContent.exchangeTips.map((tip) => (
 						<li key={tip} className="flex gap-2 text-sm text-text-primary">
 							<span className="text-text-secondary shrink-0">•</span>

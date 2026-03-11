@@ -125,7 +125,7 @@ export function CountryDetector({
 					{selected ? `${selected.emoji} ${selected.name}` : "Choose country"}
 				</span>
 				<button
-					className="text-primary-600"
+					className="cursor-pointer text-primary-600"
 					type="button"
 					onClick={() => {
 						setIsOpen(!isOpen);

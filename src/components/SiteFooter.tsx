@@ -20,10 +20,7 @@ export function SiteFooter() {
 						</div>
 
 						<div className="sm:justify-self-end">
-							<p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
-								Trust & Support
-							</p>
-							<div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm sm:flex-col sm:items-end sm:gap-y-1">
+							<div className="flex flex-wrap gap-x-4 gap-y-2 text-sm sm:flex-col sm:items-end sm:gap-y-1">
 								{trustShellLinks.map((link) => (
 									<Link
 										key={link.href}

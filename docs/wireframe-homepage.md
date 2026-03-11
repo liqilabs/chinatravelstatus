@@ -441,7 +441,7 @@ Rules:
 │ Short about line                                    │
 │                                                     │
 │ TRUST & SUPPORT                                     │
-│ About  Data sources  Contact  Updates archive       │
+│ About  Data Sources  Contact                        │
 │                                                     │
 │ Disclaimer: Travel rules and payment support can    │
 │ change. Check official sources before booking.      │
@@ -454,7 +454,7 @@ Rules:
 - Footer content priority is trust first, navigation second
 - Footer may contain a few trust/support links, but should not mirror the full header nav
 - Disclaimer text is required in the first footer iteration
-- About / Data sources / Contact / Updates archive must each resolve to an actual destination or an explicit temporary trust destination allowed by the PRD
+- About / Data Sources / Contact must each resolve to an actual destination or an explicit temporary trust destination allowed by the PRD
 - Footer should read as two levels: content block first, legal row second
 - The upper content block may rely on spacing and grid structure alone; avoid unnecessary card wrappers or heavy background treatment
 - Trust links may stack on desktop and wrap on mobile if that improves clarity
@@ -466,8 +466,7 @@ Rules:
 - [ ] Header does not outrank the homepage H1 visually
 - [ ] Header links remain readable on mobile without a hamburger menu
 - [ ] Active state is subtle and consistent
-- [ ] Footer includes About / Data sources / Contact
-- [ ] Footer includes Updates archive
+- [ ] Footer includes About / Data Sources / Contact
 - [ ] Footer includes disclaimer text
 - [ ] Footer includes short copyright text that stays readable on mobile
 - [ ] Footer does not become a duplicate sitemap
@@ -491,7 +490,7 @@ Section B: Live Updates Feed (Phase 2)
   - 3–5 recent items
 
 Section C: Footer
-  - About / Data sources / Contact
+  - About / Data Sources / Contact
   - Disclaimer text
   - Language selector (future)
 

@@ -8,7 +8,6 @@ export const primaryShellLinks = [
 
 export const trustShellLinks = [
 	{ href: "/about", label: "About" },
-	{ href: "/data-sources", label: "Data sources" },
+	{ href: "/data-sources", label: "Data Sources" },
 	{ href: "/contact", label: "Contact" },
-	{ href: "/updates", label: "Updates Archive" },
 ] as const;

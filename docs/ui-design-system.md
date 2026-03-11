@@ -322,7 +322,6 @@ Rules:
 - Footer should prioritize trust/support information over navigation density
 - Include disclaimer text in the first footer iteration
 - Avoid repeating the full primary navigation set
-- Updates archive belongs in the footer trust/support group rather than the primary header nav
 - A simple trust-group label such as `Trust & Support` is acceptable
 - Footer copy should feel calm and factual, not legalistic or promotional
 - Footer should resolve into two visual levels: upper content block and lower legal row
