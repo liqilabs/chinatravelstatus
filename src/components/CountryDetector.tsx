@@ -26,6 +26,7 @@ export function CountryDetector({
 	const containerRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
+	const shouldFocusSearchRef = useRef(true);
 
 	const selected = countries.find((c) => c.code === selectedCode);
 
@@ -54,9 +55,17 @@ export function CountryDetector({
 		}
 	}, [highlightIndex, isOpen]);
 
-	// Move focus into the combobox input when opened.
+	const shouldAutoFocusSearch = useCallback(() => {
+		if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+			return true;
+		}
+
+		return !window.matchMedia("(pointer: coarse)").matches;
+	}, []);
+
+	// Move focus into the combobox input when opened from keyboard or desktop pointer.
 	useEffect(() => {
-		if (isOpen) {
+		if (isOpen && shouldFocusSearchRef.current) {
 			inputRef.current?.focus();
 		}
 	}, [isOpen]);
@@ -87,6 +96,11 @@ export function CountryDetector({
 		},
 		[onSelect],
 	);
+
+	const toggleOpen = useCallback(() => {
+		setIsOpen((prev) => !prev);
+		setSearch("");
+	}, []);
 
 	const handleKeyDown = useCallback(
 		(e: React.KeyboardEvent) => {
@@ -127,10 +141,20 @@ export function CountryDetector({
 				<button
 					className="type-body cursor-pointer font-medium text-primary-600"
 					type="button"
-					onClick={() => {
-						setIsOpen(!isOpen);
-						setSearch("");
+					onPointerDown={(e) => {
+						shouldFocusSearchRef.current =
+							e.pointerType !== "touch" && shouldAutoFocusSearch();
 					}}
+					onKeyDown={(e) => {
+						if (
+							e.key === "Enter" ||
+							e.key === " " ||
+							e.key === "ArrowDown"
+						) {
+							shouldFocusSearchRef.current = true;
+						}
+					}}
+					onClick={toggleOpen}
 				>
 					{selected ? "Change" : "Choose"}
 				</button>
