@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { flightsContent } from "@/data/flights-content";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
+import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { StepList } from "@/components/content/StepList";
@@ -25,17 +26,7 @@ export default function FlightsPage() {
 				Flights to China: Where to Book & What to Know
 			</h1>
 
-			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
-				<ul className="space-y-1">
-					{flightsContent.quickAnswer.map((tip) => (
-						<li key={tip} className="type-body flex gap-2 text-text-primary">
-							<span className="shrink-0 text-primary-600">→</span>
-							{tip}
-						</li>
-					))}
-				</ul>
-			</div>
+			<IntroCallout title="Quick answer" items={flightsContent.quickAnswer} />
 
 			<SectionCard title="Where to Compare & Book">
 				<div className="space-y-3">

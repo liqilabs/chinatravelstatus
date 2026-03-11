@@ -17,36 +17,29 @@ const SOUTHERN_HEMISPHERE_CODES = new Set(["AU", "BR", "NZ", "ZA"]);
 
 type DetectorSource = "geo" | "stored" | "manual" | "none";
 
-function getDetectorSummary(
+function getDetectorLine(
 	source: DetectorSource,
 	countryName: string | null,
+	bestTime: string,
+	seasonalNote: string | null,
 ): string {
 	if (!countryName) {
 		return "Choose your passport country to see the right China travel status.";
 	}
 
+	const suffix = seasonalNote
+		? `Best time to visit: ${bestTime}. ${seasonalNote}`
+		: `Best time to visit: ${bestTime}.`;
+
 	switch (source) {
 		case "geo":
-			return `Looks like you're from ${countryName}.`;
+			return `Detected passport market: ${countryName}. ${suffix}`;
 		case "stored":
-			return `Showing your saved country: ${countryName}.`;
+			return `Using your saved country: ${countryName}. ${suffix}`;
 		case "manual":
-			return `Showing travel status for ${countryName}.`;
+			return `Showing travel status for ${countryName}. ${suffix}`;
 		case "none":
 			return "Choose your passport country to see the right China travel status.";
-	}
-}
-
-function getDetectorDetail(source: DetectorSource): string {
-	switch (source) {
-		case "geo":
-			return `Best time to visit: ${BEST_TIME_TO_VISIT}.`;
-		case "stored":
-			return `Best time to visit: ${BEST_TIME_TO_VISIT}.`;
-		case "manual":
-			return `Best time to visit: ${BEST_TIME_TO_VISIT}.`;
-		case "none":
-			return "We couldn't reliably detect your location.";
 	}
 }
 
@@ -81,18 +74,16 @@ export function HomePage({
 	const dashboard = countryData ? generateDashboard(countryData) : null;
 	const readiness = countryData ? getReadiness(countryData.code) : null;
 	const countryName = countryData?.name ?? null;
-	const detectorSummary = getDetectorSummary(detectorSource, countryName);
-	const detectorDetail = getDetectorDetail(detectorSource);
 	const seasonalNote =
 		countryData && SOUTHERN_HEMISPHERE_CODES.has(countryData.code)
 			? "China's winter (Dec–Feb) is opposite to your summer."
 			: null;
-	const detectorMetaLine =
-		countryData && detectorSource !== "none"
-			? seasonalNote
-				? `${detectorDetail} ${seasonalNote}`
-				: detectorDetail
-			: detectorDetail;
+	const detectorLine = getDetectorLine(
+		detectorSource,
+		countryName,
+		BEST_TIME_TO_VISIT,
+		seasonalNote,
+	);
 
 	const handleCountrySelect = (code: string) => {
 		const normalized = normalizeCountryCode(code);
@@ -112,10 +103,7 @@ export function HomePage({
 
 			{/* Block 2: Country Detector */}
 			<div className="mt-4 sm:mt-6">
-				<div className="mb-2">
-					<p className="type-body font-medium text-text-primary">{detectorSummary}</p>
-					<p className="mt-1 type-caption text-text-secondary">{detectorMetaLine}</p>
-				</div>
+				<p className="mb-2 type-caption text-text-secondary">{detectorLine}</p>
 				<CountryDetector
 					countries={countryList}
 					selectedCode={countryData?.code ?? null}
@@ -145,7 +133,7 @@ export function HomePage({
 			</div>
 
 			{/* Block 4: Readiness Cards */}
-			<div className="mt-4 sm:mt-6 grid grid-cols-1 min-[320px]:grid-cols-2 gap-4">
+			<div className="mt-4 sm:mt-6 grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 sm:gap-4">
 				<ReadinessCard
 					title="Payment"
 					status={readiness?.payment.status ?? "caution"}
@@ -173,7 +161,7 @@ export function HomePage({
 				<p className="mb-3 type-kicker text-text-secondary">
 					More Planning
 				</p>
-				<div className="grid grid-cols-1 min-[320px]:grid-cols-2 lg:grid-cols-3 gap-4">
+				<div className="grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 lg:grid-cols-3 sm:gap-4">
 					<ReadinessCard
 						title="Flights"
 						status="ready"

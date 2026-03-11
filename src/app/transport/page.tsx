@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { transportContent } from "@/data/transport-content";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
+import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { StepList } from "@/components/content/StepList";
@@ -26,17 +27,7 @@ export default function TransportPage() {
 				Transport in China: How Foreign Visitors Move Around
 			</h1>
 
-			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
-				<ul className="space-y-1">
-					{transportContent.quickAnswer.map((tip) => (
-						<li key={tip} className="type-body flex gap-2 text-text-primary">
-							<span className="shrink-0 text-primary-600">→</span>
-							{tip}
-						</li>
-					))}
-				</ul>
-			</div>
+			<IntroCallout title="Quick answer" items={transportContent.quickAnswer} />
 
 			<SectionCard title="Transport Snapshot">
 				<StatusGrid items={transportContent.statusOverview} />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { paymentContent } from "@/data/payment-content";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
 import { SectionCard } from "@/components/content/SectionCard";
+import { IntroCallout } from "@/components/content/IntroCallout";
 import { StepList } from "@/components/content/StepList";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { FaqSection } from "@/components/visa/FaqSection";
@@ -35,17 +36,7 @@ export default async function PaymentPage() {
 				Payment in China: A Foreign Tourist&apos;s Guide
 			</h1>
 
-			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
-				<p className="mb-2 type-caption font-semibold text-primary-700">Quick Answer</p>
-				<ul className="space-y-1">
-					{paymentContent.quickAnswer.map((tip) => (
-						<li key={tip} className="type-body flex gap-2 text-text-primary">
-							<span className="shrink-0 text-primary-600">→</span>
-							{tip}
-						</li>
-					))}
-				</ul>
-			</div>
+			<IntroCallout title="Quick answer" items={paymentContent.quickAnswer} />
 
 			<SectionCard title="Setting Up Alipay">
 				<div className="flex items-center gap-2 mb-4">
