@@ -103,9 +103,8 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 - Includes trust/support content before navigation density
 - Minimum content:
   - About
-  - Data sources
+  - Data Sources
   - Contact
-  - Updates archive
   - Disclaimer text
 - Includes a short copyright line
 - Trust/support links may be grouped under a simple label such as `Trust & Support`
@@ -133,8 +132,7 @@ Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-
 - Brand is visible, but the homepage H1 remains the primary visual focus
 - Header is useful for cross-page movement without overpowering page content
 - Footer provides trust/disclaimer support, not just repeated links
-- Footer minimum implementation includes actual destinations or explicit temporary destinations for About, Data sources, and Contact
-- Footer minimum implementation includes an Updates archive destination
+- Footer minimum implementation includes actual destinations or explicit temporary destinations for About, Data Sources, and Contact
 - Footer copyright remains short and readable on mobile
 - Shell behavior is consistent on homepage and detail pages
 - Shell does not introduce new product claims that exceed the documented data model or maintenance process

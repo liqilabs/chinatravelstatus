@@ -80,9 +80,8 @@ This iteration exists to define the first acceptable product shell before more U
 - One short about line
 - Trust links:
   - About
-  - Data sources
+  - Data Sources
   - Contact
-  - Updates archive
 - Trust-group label may use `Trust & Support`
 - Disclaimer text
 - Short copyright line

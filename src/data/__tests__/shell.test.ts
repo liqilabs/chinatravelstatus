@@ -19,10 +19,10 @@ describe("shell link configuration", () => {
 		);
 	});
 
-	test("updates archive lives in the trust footer links", () => {
+	test("trust footer links match documented order", () => {
 		assert.deepStrictEqual(
 			trustShellLinks.map((link) => link.href),
-			["/about", "/data-sources", "/contact", "/updates"],
+			["/about", "/data-sources", "/contact"],
 		);
 	});
 
