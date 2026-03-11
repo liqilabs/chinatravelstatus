@@ -5,11 +5,13 @@ export function ComparisonTable({
 	rows,
 	highlightColumn,
 	logoDomains,
+	providerUrls,
 }: {
 	headers: string[];
 	rows: string[][];
 	highlightColumn?: number;
 	logoDomains?: (string | undefined)[];
+	providerUrls?: (string | undefined)[];
 }) {
 	return (
 		<div className="overflow-x-auto">
@@ -37,7 +39,13 @@ export function ComparisonTable({
 									{i === 0 && logoDomains?.[rowIndex] ? (
 										<span className="inline-flex items-center gap-2">
 											<BrandLogo domain={logoDomains[rowIndex]!} name={cell} size={20} />
-											{cell}
+											{providerUrls?.[rowIndex] ? (
+												<a href={providerUrls[rowIndex]} target="_blank" rel="noopener noreferrer" className="underline decoration-border hover:decoration-text-primary">
+													{cell}
+												</a>
+											) : (
+												cell
+											)}
 										</span>
 									) : (
 										cell

@@ -4,14 +4,15 @@ import { DetailPageLayout } from "@/components/DetailPageLayout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
+import { StepList } from "@/components/content/StepList";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
-	title: "Internet in China — VPN, eSIM & App Guide | China Travel Status",
+	title: "Internet in China — eSIM & App Guide | China Travel Status",
 	description:
-		"What's blocked in China, which eSIM to use, essential apps to download, and how to prepare for internet restrictions.",
+		"What's blocked in China, which eSIM to use, essential apps to download, and how to stay connected as a tourist.",
 };
 
 export default function InternetPage() {
@@ -25,16 +26,50 @@ export default function InternetPage() {
 				Internet in China: What Works & What Doesn&apos;t
 			</h1>
 
-			<SectionCard title="Blocked & Available Services">
+			<div className="rounded-xl border border-primary-600 bg-primary-50 px-4 py-3">
+				<p className="text-sm font-medium text-primary-700 mb-2">Quick Answer</p>
+				<ul className="space-y-1">
+					{internetContent.quickAnswer.map((tip) => (
+						<li key={tip} className="flex gap-2 text-sm text-primary-700">
+							<span className="shrink-0">→</span>
+							{tip}
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<SectionCard title="Blocked & Available Services on Local Networks">
+				<p className="text-xs text-text-secondary mb-3">
+					Status on local mainland Chinese networks. With a roaming eSIM, most blocked services usually remain accessible.
+				</p>
 				<StatusGrid items={internetContent.blockedServices} />
+			</SectionCard>
+
+			<SectionCard title="Why eSIM Roaming Works">
+				<ul className="space-y-2">
+					{internetContent.whyEsim.map((point) => (
+						<li key={point} className="flex gap-2 text-sm text-text-primary">
+							<span className="text-primary-600 shrink-0">✓</span>
+							{point}
+						</li>
+					))}
+				</ul>
 			</SectionCard>
 
 			<SectionCard title="eSIM Options for China">
 				<ComparisonTable
-					headers={["Provider", "Coverage", "Price", "Notes"]}
+					headers={["Provider", "Data", "Duration", "Price"]}
 					rows={internetContent.esimComparison.map((e) => e.cells)}
 					logoDomains={internetContent.esimComparison.map((e) => e.domain)}
+					providerUrls={internetContent.esimComparison.map((e) => e.url)}
 				/>
+				<p className="mt-3 text-xs text-text-secondary">
+					Prices checked {internetContent.esimLastVerified}. Visit provider sites for current plans.
+				</p>
+			</SectionCard>
+
+			<SectionCard title="eSIM Setup Guide">
+				<StepList steps={internetContent.esimSetupSteps} />
 			</SectionCard>
 
 			<SectionCard title="Essential Apps">
