@@ -33,7 +33,7 @@ function getDetectorLine(
 
 	switch (source) {
 		case "geo":
-			return `Detected passport market: ${countryName}. ${suffix}`;
+			return `Looks like you're from ${countryName}. ${suffix}`;
 		case "stored":
 			return `Using your saved country: ${countryName}. ${suffix}`;
 		case "manual":

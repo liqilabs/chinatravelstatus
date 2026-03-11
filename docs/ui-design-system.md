@@ -115,7 +115,7 @@ Why Inter:
 | **H1** | 24px / 1.3 | 32px / 1.2 | 700 | Page headline (one per page). Color: `text-primary`, not `primary-900`. |
 | **H2** | 20px / 1.3 | 24px / 1.3 | 600 | Section title |
 | **H3** | 16px / 1.4 | 18px / 1.4 | 600 | Card title |
-| **Kicker** | 11px / 1.4 | 12px / 1.4 | 600 | Small uppercase section labels such as `Recent Updates`, `More Planning` |
+| **Kicker** | 12px / 1.45 | 13px / 1.45 | 600 | Small section labels such as `Recent Updates`, `More Planning`, `Quick answer` |
 | **Body** | 15px / 1.6 | 16px / 1.6 | 400 | Body text |
 | **Caption** | 13px / 1.5 | 14px / 1.5 | 400 | Secondary info, sources, dates |
 | **Badge** | 11px / 1.3 | 12px / 1.3 | 600 | Inline badges, pills, compact labels |
@@ -126,7 +126,7 @@ Why Inter:
 - Long paragraph copy, list items, explanatory text, and default table content use **Body**
 - **Caption** is for supporting detail only: dates, sources, helper notes, last-verified lines, short qualifiers
 - Do not use **Caption** for the main explanatory copy inside detail pages
-- **Kicker** is the only level that should default to uppercase tracking treatment
+- **Kicker** is a compact supporting heading in sentence case; avoid uppercase tracking treatment by default
 - **Badge** is for pills and compact labels only; do not use badge styling for full-line headings
 
 ---

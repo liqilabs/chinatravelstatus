@@ -28,7 +28,7 @@ export function ReadinessCard({
 				<span
 					className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${statusDotColor[status]}`}
 				/>
-				<span className="type-body font-semibold text-text-primary">
+				<span className="type-h3 text-text-primary">
 					{title}
 				</span>
 			</div>

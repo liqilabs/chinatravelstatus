@@ -32,8 +32,8 @@ export function IntroCallout({
 		>
 			<p className={`type-kicker ${styles.label}`}>{title}</p>
 			<ul className="mt-3 space-y-2">
-				{items.map((item) => (
-					<li key={item} className="type-body flex gap-3 text-text-primary">
+				{items.map((item, index) => (
+					<li key={`${index}-${item}`} className="type-body flex gap-3 text-text-primary">
 						<span
 							className={`mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full ${styles.bullet}`}
 						/>
