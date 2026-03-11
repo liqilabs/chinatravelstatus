@@ -57,6 +57,22 @@ Interpret them like this:
 - `docs/ui-design-system.md`: visual direction, card rules, typography, color system
 - `docs/visa-schema.md`: visa data shape, decision rules, validation expectations
 
+## File Roles And Reading Order
+
+When writing code, read context in this order:
+
+1. `AGENTS.md`
+2. the relevant source-of-truth docs above
+3. `CLAUDE.md` only as secondary implementation context
+
+Treat file roles like this:
+
+- `AGENTS.md`: stable product boundaries, frozen constraints, and implementation guardrails
+- source-of-truth docs: authoritative product, UI, and data requirements
+- `CLAUDE.md`: current code map, task entry points, and operational notes
+
+If `CLAUDE.md` conflicts with this file or the docs above, follow this file and the source-of-truth docs.
+
 ## Frozen Product Constraints
 
 Unless the docs themselves change, preserve these constraints:
