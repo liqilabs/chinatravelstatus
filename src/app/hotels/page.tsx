@@ -6,6 +6,7 @@ import { StepList } from "@/components/content/StepList";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
 	title: "Hotels in China — Foreign Guest Guide & Booking Tips | China Travel Status",
@@ -44,8 +45,9 @@ export default function HotelsPage() {
 								href={p.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="text-sm font-medium text-primary-600 hover:underline"
+								className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 hover:underline"
 							>
+								{p.domain && <BrandLogo domain={p.domain} name={p.name} size={20} />}
 								{p.name} →
 							</a>
 							<p className="mt-1 text-sm text-text-secondary">

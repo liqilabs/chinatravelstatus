@@ -1,11 +1,15 @@
+import { BrandLogo } from "@/components/BrandLogo";
+
 export function ComparisonTable({
 	headers,
 	rows,
 	highlightColumn,
+	logoDomains,
 }: {
 	headers: string[];
 	rows: string[][];
 	highlightColumn?: number;
+	logoDomains?: (string | undefined)[];
 }) {
 	return (
 		<div className="overflow-x-auto">
@@ -23,14 +27,21 @@ export function ComparisonTable({
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map((row) => (
+					{rows.map((row, rowIndex) => (
 						<tr key={row.join("-")} className="border-b border-border">
 							{row.map((cell, i) => (
 								<td
 									key={`${row[0]}-${headers[i]}`}
 									className={`py-3 pr-4 ${i === 0 ? "font-medium text-text-primary" : "text-text-secondary"}`}
 								>
-									{cell}
+									{i === 0 && logoDomains?.[rowIndex] ? (
+										<span className="inline-flex items-center gap-2">
+											<BrandLogo domain={logoDomains[rowIndex]!} name={cell} size={20} />
+											{cell}
+										</span>
+									) : (
+										cell
+									)}
 								</td>
 							))}
 						</tr>
