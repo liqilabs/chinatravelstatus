@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 	title: "Hotels in China — Foreign Guest Guide & Booking Tips | China Travel Status",
 	description:
 		"Which hotels accept foreign guests in China, how to check in, and where to book. Important tips for international travelers.",
+	alternates: {
+		canonical: "/hotels",
+	},
 };
 
 export default function HotelsPage() {

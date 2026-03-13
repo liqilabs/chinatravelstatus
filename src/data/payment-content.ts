@@ -1,3 +1,5 @@
+export const PAYMENT_CONTENT_UPDATED_AT = "2026-03-11";
+
 export const paymentContent = {
 	quickAnswer: [
 		"Set up Alipay and link your Visa / Mastercard — this covers most everyday payments",

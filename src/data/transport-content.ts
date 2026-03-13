@@ -1,3 +1,5 @@
+export const TRANSPORT_CONTENT_UPDATED_AT = "2026-03-11";
+
 export const transportContent = {
 	quickAnswer: [
 		"Use the official 12306 English site or Trip.com for high-speed rail booking.",

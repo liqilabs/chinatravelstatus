@@ -7,6 +7,9 @@ export const metadata: Metadata = {
 	title: "About China Travel Status",
 	description:
 		"About China Travel Status and how the site helps foreign visitors plan entry, payment, internet, and transport in China.",
+	alternates: {
+		canonical: "/about",
+	},
 };
 
 export default function AboutPage() {

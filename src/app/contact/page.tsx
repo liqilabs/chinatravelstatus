@@ -6,6 +6,9 @@ export const metadata: Metadata = {
 	title: "Contact | China Travel Status",
 	description:
 		"How to send corrections or source updates to China Travel Status.",
+	alternates: {
+		canonical: "/contact",
+	},
 };
 
 export default function ContactPage() {

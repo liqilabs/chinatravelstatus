@@ -37,8 +37,8 @@ const rawTravelUpdates: TravelUpdate[] = [
 		sourceName: "The State Council / Xinhua",
 		sourceUrl:
 			"https://english.www.gov.cn/news/202603/07/content_WS69aba1f9c6d00ca5f9a09b0f.html",
-		relatedHref: "/",
-		relatedLabel: "Home dashboard",
+		relatedHref: "/visa",
+		relatedLabel: "Visa guide",
 	},
 	{
 		date: "2026-02-28",
@@ -49,8 +49,8 @@ const rawTravelUpdates: TravelUpdate[] = [
 		sourceName: "The State Council / Xinhua",
 		sourceUrl:
 			"https://english.www.gov.cn/archive/statistics/202602/28/content_WS69a28310c6d00ca5f9a09646.html",
-		relatedHref: "/",
-		relatedLabel: "Entry overview",
+		relatedHref: "/visa",
+		relatedLabel: "Visa guide",
 	},
 	{
 		date: "2026-02-25",
@@ -73,8 +73,8 @@ const rawTravelUpdates: TravelUpdate[] = [
 		sourceName: "Ministry of Foreign Affairs",
 		sourceUrl:
 			"https://www.mfa.gov.cn/eng/xw/fyrbt/fyrbt/202602/t20260215_11860467.html",
-		relatedHref: "/",
-		relatedLabel: "Entry overview",
+		relatedHref: "/visa",
+		relatedLabel: "Visa guide",
 	},
 	{
 		date: "2026-02-05",
@@ -91,6 +91,10 @@ const rawTravelUpdates: TravelUpdate[] = [
 ];
 
 export const travelUpdates = [...rawTravelUpdates].sort(compareUpdatesByDateDesc);
+
+export function getLatestUpdateDate(): string {
+	return travelUpdates[0]?.date ?? "2026-03-11";
+}
 
 export function getRecentUpdates(
 	days: number,

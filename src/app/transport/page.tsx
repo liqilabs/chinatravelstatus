@@ -14,6 +14,9 @@ export const metadata: Metadata = {
 	title: "Transport in China — Trains, Metro & DiDi Guide | China Travel Status",
 	description:
 		"How foreigners can use high-speed rail, city metro, DiDi, taxis, and domestic flights in China.",
+	alternates: {
+		canonical: "/transport",
+	},
 };
 
 export default function TransportPage() {

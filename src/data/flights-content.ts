@@ -1,3 +1,5 @@
+export const FLIGHTS_CONTENT_UPDATED_AT = "2026-03-11";
+
 export const flightsContent = {
 	quickAnswer: [
 		"Use Google Flights or Skyscanner to compare fares, then book with the airline or Trip.com",

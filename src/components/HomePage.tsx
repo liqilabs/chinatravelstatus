@@ -10,6 +10,7 @@ import { CountryDetector } from "@/components/CountryDetector";
 import { VisaSummaryCard } from "@/components/VisaSummaryCard";
 import { ReadinessCard } from "@/components/ReadinessCard";
 import { UpdatesFeed } from "@/components/UpdatesFeed";
+import { getTopCountryGuides, homepageSeoGuideLinks } from "@/data/visa-navigation";
 
 const STORAGE_KEY = "cts-country";
 const BEST_TIME_TO_VISIT = "Mar–May, Sep–Nov";
@@ -50,6 +51,8 @@ export function HomePage({
 	detectedCountry: string | null;
 	recentUpdates: TravelUpdate[];
 }) {
+	const topCountryGuides = getTopCountryGuides();
+
 	// detectedCountry is already validated as a supported country (or null)
 	const [selectedCountryCode, setSelectedCountryCode] = useState<string | null>(
 		detectedCountry
@@ -201,6 +204,56 @@ export function HomePage({
 					emptyMessage="No major travel updates were added in the last 30 days."
 				/>
 			</div>
+
+			<section className="mt-6 scroll-mt-24 sm:mt-8">
+				<div className="sm:flex sm:items-center sm:gap-3">
+					<h2 className="type-h2 text-text-primary">
+						China Entry Guides by Passport
+					</h2>
+					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
+				</div>
+				<p className="mt-4 max-w-2xl type-body text-text-secondary">
+					Use the country guides below when you need a stable, passport-specific entry answer for China.
+					The detail pages cover visa-free, transit-only, and regular-visa cases for foreign travelers.
+				</p>
+				<div className="mt-4 rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
+					<div className="flex flex-wrap gap-x-4 gap-y-2">
+						{topCountryGuides.map((country) => (
+							<Link
+								key={country.code}
+								href={country.href}
+								className="type-body text-primary-600 hover:underline"
+							>
+								{country.emoji} {country.name}
+							</Link>
+						))}
+						<Link href="/visa" className="type-body font-medium text-primary-600 hover:underline">
+							All country guides →
+						</Link>
+					</div>
+					<div className="mt-5 border-t border-border pt-4">
+						<p className="mb-3 type-kicker text-text-secondary">
+							Core Planning Guides
+						</p>
+						<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+							{homepageSeoGuideLinks.map((guide) => (
+								<Link
+									key={guide.href}
+									href={guide.href}
+									className="rounded-lg border border-border bg-bg-page px-3 py-3 transition-colors hover:border-primary-200"
+								>
+									<span className="type-body font-medium text-primary-600">
+										{guide.label} →
+									</span>
+									<span className="mt-1 block type-caption text-text-secondary">
+										{guide.description}
+									</span>
+								</Link>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
 		</main>
 	);
 }

@@ -1,3 +1,5 @@
+export const HOTELS_CONTENT_UPDATED_AT = "2026-03-11";
+
 export const hotelsContent = {
 	quickAnswer: [
 		"Hotels in China should accept and register foreign guests, but some front desks still cannot process foreign-passport check-in smoothly.",

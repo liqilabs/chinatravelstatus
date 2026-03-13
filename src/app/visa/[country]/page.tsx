@@ -13,6 +13,7 @@ import { FaqSection } from "@/components/visa/FaqSection";
 import { SourceAttribution } from "@/components/visa/SourceAttribution";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import Link from "next/link";
+import { getRelatedCountryGuides } from "@/data/visa-navigation";
 
 interface PageProps {
 	params: Promise<{ country: string }>;
@@ -34,6 +35,9 @@ export async function generateMetadata({
 	return {
 		title: `${countryData.name} → China Visa & Entry Guide | China Travel Status`,
 		description: `Visa requirements and entry guide for ${countryData.name} passport holders visiting China. Updated ${countryData.lastVerified}.`,
+		alternates: {
+			canonical: `/visa/${normalizeCountryCode(countryData.code)}`,
+		},
 	};
 }
 
@@ -43,6 +47,7 @@ export default async function VisaCountryPage({ params }: PageProps) {
 	if (!countryData) notFound();
 
 	const detail = generateVisaDetail(countryData);
+	const relatedCountryGuides = getRelatedCountryGuides(countryData.code);
 
 	return (
 		<DetailPageLayout>
@@ -75,20 +80,54 @@ export default async function VisaCountryPage({ params }: PageProps) {
 				lastVerified={detail.lastVerified}
 			/>
 
-			<nav className="type-body flex flex-wrap gap-4">
-				<Link href="/payment" className="text-primary-600 hover:underline">
-					Payment Guide →
-				</Link>
-				<Link href="/internet" className="text-primary-600 hover:underline">
-					Internet Guide →
-				</Link>
-				<Link href="/flights" className="text-primary-600 hover:underline">
-					Flights →
-				</Link>
-				<Link href="/hotels" className="text-primary-600 hover:underline">
-					Hotels →
-				</Link>
-			</nav>
+			<section className="scroll-mt-24">
+				<div className="sm:flex sm:items-center sm:gap-3">
+					<h2 className="type-h2 text-text-primary">
+						Related Country Guides
+					</h2>
+					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
+				</div>
+				<p className="mt-4 type-body text-text-secondary">
+					Nearby passport guides with the same policy type or similar entry method.
+				</p>
+				<div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+					<Link href="/visa" className="type-body font-medium text-primary-600 hover:underline">
+						All country guides →
+					</Link>
+					{relatedCountryGuides.map((country) => (
+						<Link
+							key={country.code}
+							href={country.href}
+							className="type-body text-primary-600 hover:underline"
+						>
+							{country.emoji} {country.name}
+						</Link>
+					))}
+				</div>
+			</section>
+
+			<section className="scroll-mt-24">
+				<div className="sm:flex sm:items-center sm:gap-3">
+					<h2 className="type-h2 text-text-primary">
+						Related Planning Guides
+					</h2>
+					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
+				</div>
+				<nav className="mt-4 type-body flex flex-wrap gap-4">
+					<Link href="/payment" className="text-primary-600 hover:underline">
+						Payment Guide →
+					</Link>
+					<Link href="/internet" className="text-primary-600 hover:underline">
+						Internet Guide →
+					</Link>
+					<Link href="/flights" className="text-primary-600 hover:underline">
+						Flights →
+					</Link>
+					<Link href="/hotels" className="text-primary-600 hover:underline">
+						Hotels →
+					</Link>
+				</nav>
+			</section>
 		</DetailPageLayout>
 	);
 }
