@@ -3,41 +3,27 @@ import type {
 	TrustSource,
 	TrustVerificationItem,
 } from "@/data/non-visa-trust";
+import {
+	recordBackedSource,
+	urlBackedSource,
+} from "@/data/non-visa-trust";
 
 export const INTERNET_CONTENT_UPDATED_AT = "2026-03-11";
 
 const networkSources: TrustSource[] = [
-	{
-		label: "China Travel Status internet review record NET-BLOCK-2026-03-11",
-	},
-	{
-		label: "China Travel Status local-network availability check batch NET-BLOCK-BATCH-2026-03-11",
-	},
+	recordBackedSource("China Travel Status internet review record NET-BLOCK-2026-03-11"),
+	recordBackedSource("China Travel Status local-network availability check batch NET-BLOCK-BATCH-2026-03-11"),
 ];
 
 const esimSources: TrustSource[] = [
-	{
-		label: "Airalo China eSIM plans",
-		url: "https://www.airalo.com/china-esim",
-	},
-	{
-		label: "Holafly China eSIM plans",
-		url: "https://www.holafly.com/esim-china",
-	},
-	{
-		label: "Nomad China eSIM plans",
-		url: "https://www.getnomad.app/esim/china",
-	},
+	urlBackedSource("Airalo China eSIM plans", "https://www.airalo.com/china-esim"),
+	urlBackedSource("Holafly China eSIM plans", "https://www.holafly.com/esim-china"),
+	urlBackedSource("Nomad China eSIM plans", "https://www.getnomad.app/esim/china"),
 ];
 
 const appSources: TrustSource[] = [
-	{
-		label: "Apple App Store app pages and official provider product pages",
-		url: "https://apps.apple.com/",
-	},
-	{
-		label: "China Travel Status app review record NET-APPS-2026-03-11",
-	},
+	recordBackedSource("China Travel Status app review record NET-APPS-2026-03-11"),
+	recordBackedSource("China Travel Status app availability batch NET-APPS-BATCH-2026-03-11"),
 ];
 
 const maintained = (

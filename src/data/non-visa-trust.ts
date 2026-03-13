@@ -3,10 +3,18 @@ export type VerificationScope =
 	| "platform_rule"
 	| "maintained_practical_guidance";
 
-export interface NonVisaTrustSource {
+export interface UrlBackedTrustSource {
+	kind: "url";
 	label: string;
-	url?: string;
+	url: string;
 }
+
+export interface RecordBackedTrustSource {
+	kind: "record";
+	label: string;
+}
+
+export type NonVisaTrustSource = UrlBackedTrustSource | RecordBackedTrustSource;
 
 export type TrustSource = NonVisaTrustSource;
 
@@ -32,6 +40,21 @@ export type NonVisaTrustMetadata = MaintainedTrustMetadata | LiveQuoteTrustMetad
 export interface TrustVerificationItem {
 	label: string;
 	metadata: NonVisaTrustMetadata;
+}
+
+export function urlBackedSource(label: string, url: string): UrlBackedTrustSource {
+	return {
+		kind: "url",
+		label,
+		url,
+	};
+}
+
+export function recordBackedSource(label: string): RecordBackedTrustSource {
+	return {
+		kind: "record",
+		label,
+	};
 }
 
 export const VERIFICATION_SCOPE_LABELS: Record<VerificationScope, string> = {

@@ -7,16 +7,26 @@ export function TrustMetadata({
 	metadata,
 	title = "Source and verification",
 	claimLabel,
+	variant = "compact",
 }: {
 	metadata: NonVisaTrustMetadata;
-	title?: string;
+	title?: string | null;
 	claimLabel?: string;
+	variant?: "compact" | "boxed";
 }) {
-	return (
-		<section className="mt-4 rounded-xl border border-border bg-bg-page px-4 py-3">
-			<h3 className="type-kicker text-text-secondary">{title}</h3>
+	const rootClassName =
+		variant === "boxed"
+			? "mt-4 rounded-xl border border-border bg-bg-page px-4 py-3"
+			: "mt-4 border-t border-border pt-3";
 
-			<div className="mt-2 space-y-3">
+	const contentClassName =
+		variant === "boxed" ? "mt-2 space-y-3" : title || claimLabel ? "mt-2 space-y-2" : "space-y-2";
+
+	return (
+		<section data-trust-variant={variant} className={rootClassName}>
+			{title ? <h3 className="type-kicker text-text-secondary">{title}</h3> : null}
+
+			<div className={contentClassName}>
 				{claimLabel ? (
 					<p className="type-caption font-medium text-text-primary">{claimLabel}</p>
 				) : null}
@@ -26,10 +36,10 @@ export function TrustMetadata({
 					<ul className="mt-1 space-y-1">
 						{metadata.sources.map((source) => (
 							<li
-								key={`${source.label}-${source.url ?? ""}`}
+								key={`${source.kind}-${source.label}`}
 								className="type-caption text-text-primary"
 							>
-								{source.url ? (
+								{source.kind === "url" ? (
 									<a
 										href={source.url}
 										target="_blank"
@@ -39,7 +49,7 @@ export function TrustMetadata({
 										{source.label}
 									</a>
 								) : (
-									source.label
+									<span>{source.label}</span>
 								)}
 							</li>
 						))}

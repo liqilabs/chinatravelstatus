@@ -3,58 +3,36 @@ import type {
 	TrustSource,
 	TrustVerificationItem,
 } from "@/data/non-visa-trust";
+import {
+	recordBackedSource,
+	urlBackedSource,
+} from "@/data/non-visa-trust";
 
 export const TRANSPORT_CONTENT_UPDATED_AT = "2026-03-11";
 
 const railwaySources: TrustSource[] = [
-	{
-		label: "China Railway 12306 English booking channels",
-		url: "https://www.12306.cn/en/index.html",
-	},
-	{
-		label: "Trip.com train booking help",
-		url: "https://www.trip.com/trains/",
-	},
+	urlBackedSource("China Railway 12306 English booking channels", "https://www.12306.cn/en/index.html"),
+	urlBackedSource("Trip.com train booking help", "https://www.trip.com/trains/"),
 ];
 
 const metroSources: TrustSource[] = [
-	{
-		label: "China Travel Status metro review record TR-METRO-2026-03-11",
-	},
-	{
-		label: "Beijing Subway English guide",
-		url: "https://www.bjsubway.com/en/",
-	},
+	recordBackedSource("China Travel Status metro review record TR-METRO-2026-03-11"),
+	urlBackedSource("Beijing Subway English guide", "https://www.bjsubway.com/en/"),
 ];
 
 const didiSources: TrustSource[] = [
-	{
-		label: "DiDi rider product pages",
-		url: "https://www.didiglobal.com/",
-	},
-	{
-		label: "China Travel Status ride-hailing review record TR-DIDI-2026-03-11",
-	},
+	recordBackedSource("China Travel Status ride-hailing review record TR-DIDI-2026-03-11"),
+	recordBackedSource("China Travel Status DiDi booking-flow check batch TR-DIDI-BATCH-2026-03-11"),
 ];
 
 const taxiSources: TrustSource[] = [
-	{
-		label: "China Travel Status taxi review record TR-TAXI-2026-03-11",
-	},
-	{
-		label: "Beijing Capital Airport taxi guide",
-		url: "https://www.bcia.com.cn/",
-	},
+	recordBackedSource("China Travel Status taxi review record TR-TAXI-2026-03-11"),
+	recordBackedSource("China Travel Status airport-taxi queue check batch TR-TAXI-BATCH-2026-03-11"),
 ];
 
 const domesticFlightSources: TrustSource[] = [
-	{
-		label: "Trip.com flights booking page",
-		url: "https://www.trip.com/flights/",
-	},
-	{
-		label: "China Travel Status domestic-flight review record TR-FLT-2026-03-11",
-	},
+	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
+	recordBackedSource("China Travel Status domestic-flight review record TR-FLT-2026-03-11"),
 ];
 
 const maintained = (

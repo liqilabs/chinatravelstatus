@@ -15,6 +15,10 @@ import {
 	getUsdCnyExchangeRate,
 } from "@/data/exchange-rate";
 import { paymentExchangeRateQuoteTrust } from "@/data/payment-content";
+import {
+	recordBackedSource,
+	urlBackedSource,
+} from "@/data/non-visa-trust";
 
 export const metadata: Metadata = {
 	title: "Payment in China — Alipay, WeChat Pay & Cash Guide | China Travel Status",
@@ -32,12 +36,13 @@ export default async function PaymentPage() {
 		: `Rate date ${exchangeRate.rateDate}. Checked ${formatExchangeRateCheckedAt(exchangeRate.checkedAt)} via ${exchangeRate.provider}.`;
 	const exchangeRateTrust = {
 		...paymentExchangeRateQuoteTrust,
-		sources: [
-			{
-				label: exchangeRate.provider,
-				url: exchangeRate.sourceUrl ?? undefined,
-			},
-		],
+		sources: exchangeRate.sourceUrl
+			? [urlBackedSource(`${exchangeRate.provider} USD/CNY endpoint`, exchangeRate.sourceUrl)]
+			: [
+					recordBackedSource(
+						"China Travel Status exchange-rate fallback snapshot CTS-EXR-FALLBACK-2026-02-24",
+					),
+				],
 		updatedAt: formatExchangeRateCheckedAt(exchangeRate.checkedAt),
 		note: exchangeRate.isFallback
 			? "Live lookup unavailable. Showing the bundled fallback reference until the next successful refresh."
@@ -104,10 +109,12 @@ export default async function PaymentPage() {
 					<TrustMetadata
 						metadata={paymentContent.trust.cashLegalTender.metadata}
 						claimLabel={paymentContent.trust.cashLegalTender.label}
+						title={null}
 					/>
 					<TrustMetadata
 						metadata={paymentContent.trust.cashScenarios.metadata}
 						claimLabel={paymentContent.trust.cashScenarios.label}
+						title={null}
 					/>
 				</div>
 			</SectionCard>
@@ -149,6 +156,7 @@ export default async function PaymentPage() {
 				<TrustMetadata
 					metadata={exchangeRateTrust}
 					claimLabel="Live exchange-rate quote"
+					variant="boxed"
 				/>
 
 				<ul className="mt-4 space-y-2">
