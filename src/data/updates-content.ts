@@ -92,8 +92,8 @@ const rawTravelUpdates: TravelUpdate[] = [
 
 export const travelUpdates = [...rawTravelUpdates].sort(compareUpdatesByDateDesc);
 
-export function getLatestUpdateDate(): string {
-	return travelUpdates[0]?.date ?? "2026-03-11";
+export function getLatestUpdateDate(): string | undefined {
+	return travelUpdates[0]?.date;
 }
 
 export function getRecentUpdates(

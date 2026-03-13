@@ -2,8 +2,8 @@
 
 > The guide for foreigners visiting China
 
-**Version:** 1.3
-**Date:** 2026-03-11
+**Version:** 1.4
+**Date:** 2026-03-13
 **Status:** Draft
 
 ---
@@ -50,12 +50,14 @@ Homepage (Dashboard)
     ├── Flights Panel                ← NEW
     ├── Hotels Panel                 ← NEW
     ├── Transport Status Panel
-    └── Live Updates Feed
+    ├── Live Updates Feed
+    └── SEO Navigation Block         ← static country + core guide links
 
 Detail Pages (SEO)
 ├── Shared shell
 │   ├── Header navigation
 │   └── Footer trust block
+├── /visa                            ← visa hub route
 ├── /visa/:country-slug              ← per-country visa info
 ├── /flights                         ← flight info for foreigners
 ├── /hotels                          ← hotel booking guide
@@ -641,6 +643,34 @@ Manual curation from official Chinese government announcements and verified news
 
 ---
 
+### 3.9 Homepage SEO Navigation Block
+
+**Priority:** P2
+**Position:** Homepage below the fold, after `Live Updates Feed` and before footer
+
+#### Behavior
+
+- Add one static, crawlable navigation block for search and browse entry points
+- Keep homepage first-screen unchanged: headline, country detector, visa summary, payment, internet
+- Combine passport-country entry links and core guide links inside the same module
+- Keep the module compact and structured; do not turn it into a mini sitemap or article section
+
+#### Content Budget
+
+- 1 H2 only
+- 1 short support paragraph (maximum 2 sentences)
+- 6-10 priority country links plus one link to `/visa`
+- 5-6 core guide links for already-live planning routes
+
+#### Rules
+
+- Country links must be ordinary HTML links to `/visa/{iso-alpha-2-lowercase}`
+- Core guide links must point only to existing routes
+- The block must not duplicate the country detector's personalized logic
+- The block must stay visibly secondary to the homepage first-screen
+
+---
+
 ## 4. Status Indicator System
 
 All panels use a unified status system:
@@ -683,7 +713,8 @@ Each dashboard panel has a corresponding detail page:
 
 | Dashboard Panel | Detail Page | Target Keywords |
 |----------------|-------------|-----------------|
-| Entry Status | `/visa/:country` | china visa [country] |
+| Visa Hub | `/visa` | china visa guides, china entry guide by passport |
+| Entry Status | `/visa/:country-slug` | china visa [country] |
 | Flights | `/flights` | flights to china, cheap flights china |
 | Hotels | `/hotels` | hotels china foreigners, hotel booking china |
 | Payment | `/payment` | alipay foreigners, pay in china |
@@ -699,6 +730,9 @@ Detail pages should contain:
 - FAQ sections (for featured snippets)
 - Internal links between related pages
 - Naturally embedded affiliate links
+
+URL note:
+- `/visa/:country-slug` is implemented as lowercase ISO alpha-2, e.g. `/visa/us`, `/visa/gb`
 
 ---
 

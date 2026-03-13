@@ -3,7 +3,12 @@ import Link from "next/link";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
 import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
-import { coreGuideLinks, getTopCountryGuides, getVisaPolicyClusters } from "@/data/visa-navigation";
+import {
+	coreGuideLinks,
+	getTopCountryGuides,
+	getVisaPolicyClusters,
+} from "@/data/visa-navigation";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
 	title: "China Visa & Entry Guides by Passport | China Travel Status",
@@ -17,9 +22,28 @@ export const metadata: Metadata = {
 export default function VisaHubPage() {
 	const topCountryGuides = getTopCountryGuides();
 	const policyClusters = getVisaPolicyClusters();
+	const allCountryItems = policyClusters.flatMap((cluster) =>
+		cluster.countries.map((country) => ({
+			name: country.name,
+			path: country.href,
+		})),
+	);
 
 	return (
 		<DetailPageLayout backHref="/" backLabel="← Back to home">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: breadcrumbJsonLd([
+						{ name: "Home", path: "/" },
+						{ name: "Visa guides", path: "/visa" },
+					]),
+				}}
+			/>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: itemListJsonLd(allCountryItems) }}
+			/>
 			<h1 className="type-h1 text-text-primary">
 				China Visa & Entry Guides by Passport
 			</h1>
@@ -95,4 +119,3 @@ export default function VisaHubPage() {
 		</DetailPageLayout>
 	);
 }
-

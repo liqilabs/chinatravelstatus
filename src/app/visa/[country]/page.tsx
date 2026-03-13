@@ -11,9 +11,12 @@ import { EntryPortsSection } from "@/components/visa/EntryPortsSection";
 import { ApplicationGuideSection } from "@/components/visa/ApplicationGuideSection";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { SourceAttribution } from "@/components/visa/SourceAttribution";
-import { faqPageJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/jsonld";
 import Link from "next/link";
-import { getRelatedCountryGuides } from "@/data/visa-navigation";
+import {
+	getCountryGuideHref,
+	getRelatedCountryGuides,
+} from "@/data/visa-navigation";
 
 interface PageProps {
 	params: Promise<{ country: string }>;
@@ -53,6 +56,19 @@ export default async function VisaCountryPage({ params }: PageProps) {
 		<DetailPageLayout>
 			<script
 				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: breadcrumbJsonLd([
+						{ name: "Home", path: "/" },
+						{ name: "Visa guides", path: "/visa" },
+						{
+							name: `${detail.countryName} visa guide`,
+							path: getCountryGuideHref(countryData.code),
+						},
+					]),
+				}}
+			/>
+			<script
+				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(detail.faq) }}
 			/>
 			<EntrySection
@@ -88,7 +104,7 @@ export default async function VisaCountryPage({ params }: PageProps) {
 					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
 				</div>
 				<p className="mt-4 type-body text-text-secondary">
-					Nearby passport guides with the same policy type or similar entry method.
+					Nearby passport guides grouped by the same policy type, with deterministic fallback when needed.
 				</p>
 				<div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
 					<Link href="/visa" className="type-body font-medium text-primary-600 hover:underline">
