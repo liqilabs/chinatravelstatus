@@ -118,6 +118,23 @@ When changing the project:
 - preserve unrelated user changes
 - do not silently change product behavior that is frozen in the docs
 
+## Feature Planning Workflow
+
+When proposing or implementing a new feature, use this doc workflow:
+
+- If the change is still exploratory or under review, create a scoped doc in `docs/proposals/`
+- If the change affects page structure or visible UX flow, add or update the relevant wireframe alongside the proposal
+- Homepage first-screen layout changes should use `docs/wireframe-homepage.md` once accepted
+- Non-homepage wireframes should stay as proposal attachments unless they are explicitly promoted into the source-of-truth doc set
+- If the change only affects implementation detail without changing product behavior, information architecture, UI rules, or data rules, use `tasks/todo.md` for small tracked work and `docs/implementation/` for larger active implementation briefs
+- If the change affects internal module structure or implementation architecture but not user-facing behavior, document it in `docs/implementation/` or task notes, not in source-of-truth wireframes
+- Once a feature is accepted and becomes default product behavior, fold the durable decisions back into the source-of-truth docs before treating the feature as standard
+- Update `docs/PRD.md` for product behavior, routes, scope, and phase changes
+- Update `docs/wireframe-homepage.md` for accepted homepage first-screen structure changes
+- Update `docs/ui-design-system.md` for reusable visual or component-rule changes
+- Update `docs/visa-schema.md` when visa data shape or decision rules change
+- After the accepted decisions are folded back, simplify, archive, or delete the supporting proposal so proposals do not become long-term source of truth
+
 ## Skills
 
 Use repo-local skills in `.codex/skills/` when the task matches one of these maintenance workflows:
