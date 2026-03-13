@@ -2,7 +2,6 @@ import type {
 	MaintainedTrustMetadata,
 	TrustSource,
 	TrustVerificationItem,
-	LiveQuoteTrustMetadata,
 } from "@/data/non-visa-trust";
 import {
 	recordBackedSource,
@@ -10,16 +9,6 @@ import {
 } from "@/data/non-visa-trust";
 
 export const PAYMENT_CONTENT_UPDATED_AT = "2026-03-11";
-
-const alipaySources: TrustSource[] = [
-	recordBackedSource("China Travel Status payment review record PAY-ALI-2026-03-11"),
-	recordBackedSource("China Travel Status foreign-wallet setup batch PAY-ALI-BATCH-2026-03-11"),
-];
-
-const wechatPaySources: TrustSource[] = [
-	recordBackedSource("China Travel Status payment review record PAY-WXP-2026-03-11"),
-	recordBackedSource("China Travel Status foreign-wallet setup batch PAY-WXP-BATCH-2026-03-11"),
-];
 
 const cashPolicySources: TrustSource[] = [
 	urlBackedSource(
@@ -37,13 +26,6 @@ const foreignCardSources: TrustSource[] = [
 	recordBackedSource("China Travel Status payment review record PAY-CARD-2026-03-11"),
 ];
 
-const exchangeRateQuoteSources: TrustSource[] = [
-	urlBackedSource(
-		"Frankfurter USD/CNY latest endpoint",
-		"https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY",
-	),
-];
-
 const maintained = (
 	verificationScope: MaintainedTrustMetadata["verificationScope"],
 	sources: TrustSource[],
@@ -59,22 +41,6 @@ const maintained = (
 });
 
 const paymentTrust = {
-	alipaySetup: {
-		label: "Alipay foreign-card setup",
-		metadata: maintained(
-			"platform_rule",
-			alipaySources,
-			"Linking international cards and QR payment support",
-		),
-	} satisfies TrustVerificationItem,
-	wechatPaySetup: {
-		label: "WeChat Pay foreign-card setup",
-		metadata: maintained(
-			"platform_rule",
-			wechatPaySources,
-			"Linking international cards inside WeChat Pay",
-		),
-	} satisfies TrustVerificationItem,
 	cashLegalTender: {
 		label: "RMB cash legal-tender rule",
 		metadata: maintained(
@@ -83,30 +49,12 @@ const paymentTrust = {
 			"Cash acceptance as a legal obligation",
 		),
 	} satisfies TrustVerificationItem,
-	cashScenarios: {
-		label: "Common tourist cash fallback scenarios",
-		metadata: maintained(
-			"maintained_practical_guidance",
-			cashPolicySources,
-			"When travelers still benefit from carrying cash",
-			"Scene-level recommendations are maintained guidance, not a guaranteed merchant policy.",
-		),
-	} satisfies TrustVerificationItem,
 	foreignCardAcceptance: {
 		label: "Direct foreign-card acceptance by scene",
 		metadata: maintained(
 			"maintained_practical_guidance",
 			foreignCardSources,
 			"Typical direct card acceptance outside Alipay and WeChat Pay",
-		),
-	} satisfies TrustVerificationItem,
-	exchangeRateBasis: {
-		label: "Exchange-rate planning basis",
-		metadata: maintained(
-			"maintained_practical_guidance",
-			exchangeRateQuoteSources,
-			"Using mid-market USD/CNY as a planning reference",
-			"Planning guidance is not the same as your card settlement rate or cash-exchange rate.",
 		),
 	} satisfies TrustVerificationItem,
 } as const;
@@ -177,11 +125,3 @@ export const paymentContent = {
 		},
 	],
 };
-
-export const paymentExchangeRateQuoteTrust = {
-	kind: "live_quote",
-	sources: exchangeRateQuoteSources,
-	updatedAt: "",
-	covers: "Live USD/CNY quote shown on the payment page",
-	note: "Dynamic quote metadata. Final updated time is filled at render time.",
-} satisfies LiveQuoteTrustMetadata;

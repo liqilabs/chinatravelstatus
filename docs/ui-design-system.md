@@ -241,7 +241,7 @@ Tables used inside cards (e.g. AllOptionsTable, ComparisonTable) follow these ru
 
 ### 4.5 Detail-Page Trust Verification Patterns
 
-These patterns are for detail pages only. They provide the minimum trust metadata for traveler-facing claims in `Visa`, `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`.
+These patterns are for detail pages only. They provide optional trust metadata for selected high-value claims in `Visa`, `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`.
 
 Default compact pattern:
 ```
@@ -275,9 +275,10 @@ Expanded boxed pattern:
 | Density | Compact by default; should read as supporting evidence, not as the primary conclusion |
 
 Rules:
-- Always show the actual `Sources`, `Last verified`, and `Scope`; never compress them into a generic `Verified` badge
+- Current MVP pages use trust blocks selectively rather than exhaustively. Do not add them under every row or recommendation by default.
+- When a trust block is shown, always show the actual `Sources`, `Last verified`, and `Scope`; never compress them into a generic `Verified` badge
 - If a section combines multiple claim types, split trust metadata by claim or use multiple rows so the mapping stays explicit
-- Claim-level mapping does not mean every claim needs its own bordered card. Repeated platform rows, comparison rows, or stacked recommendations should normally use compact trust rows or a lightweight inset treatment
+- Claim-level mapping does not mean every claim needs its own bordered card. Repeated platform rows, comparison rows, or stacked recommendations may stay as plain body content when the page already reads clearly without extra trust chrome.
 - Use the boxed pattern only for a section-level primary claim, a live-quote widget, or a small group of tightly related claims where extra separation improves readability
 - `official_policy`, `platform_rule`, and `maintained_practical_guidance` are the only allowed `verificationScope` values; display them as `Official policy`, `Platform rule`, and `Maintained practical guidance`
 - If a claim has multiple sources, do not collapse them into a single generic source label; render each source distinctly

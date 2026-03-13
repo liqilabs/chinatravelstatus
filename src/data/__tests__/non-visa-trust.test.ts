@@ -10,10 +10,7 @@ import { hotelsContent } from "@/data/hotels-content";
 import { internetContent } from "@/data/internet-content";
 import PaymentPage from "@/app/payment/page";
 import TransportPage from "@/app/transport/page";
-import {
-	TrustMetadata,
-	TrustMetadataGroup,
-} from "@/components/content/TrustMetadata";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import {
 	type MaintainedTrustMetadata,
 	type NonVisaTrustMetadata,
@@ -21,10 +18,7 @@ import {
 	recordBackedSource,
 	urlBackedSource,
 } from "@/data/non-visa-trust";
-import {
-	paymentContent,
-	paymentExchangeRateQuoteTrust,
-} from "@/data/payment-content";
+import { paymentContent } from "@/data/payment-content";
 import { transportContent } from "@/data/transport-content";
 
 const VALID_SCOPES = new Set([
@@ -78,58 +72,50 @@ function assertTrustItem(item: TrustVerificationItem) {
 }
 
 describe("non-visa trust metadata", () => {
-	test("payment content separates maintained claims from the live exchange-rate quote", () => {
-		assertTrustItem(paymentContent.trust.alipaySetup);
-		assertTrustItem(paymentContent.trust.wechatPaySetup);
+	test("payment content keeps trust metadata only for the visible payment claims", () => {
+		assert.deepEqual(Object.keys(paymentContent.trust), [
+			"cashLegalTender",
+			"foreignCardAcceptance",
+		]);
 		assertTrustItem(paymentContent.trust.cashLegalTender);
-		assertTrustItem(paymentContent.trust.cashScenarios);
 		assertTrustItem(paymentContent.trust.foreignCardAcceptance);
-		assertTrustItem(paymentContent.trust.exchangeRateBasis);
-
-		assert.strictEqual(paymentExchangeRateQuoteTrust.kind, "live_quote");
-		assert.ok(
-			paymentExchangeRateQuoteTrust.sources.length >= 1,
-			"live quote must have at least one source",
-		);
 	});
 
-	test("internet content includes maintained trust metadata for key claims", () => {
-		assertTrustItem(internetContent.trust.blockedServices);
+	test("internet content keeps trust metadata only for the visible internet claim", () => {
+		assert.deepEqual(Object.keys(internetContent.trust), ["esimRoaming"]);
 		assertTrustItem(internetContent.trust.esimRoaming);
-		assertTrustItem(internetContent.trust.esimComparison);
-		assertTrustItem(internetContent.trust.topRecommendation);
-		assertTrustItem(internetContent.trust.recommendedApps);
 	});
 
-	test("transport content includes trust metadata for rail, metro, ride-hailing, taxi, and domestic flights", () => {
+	test("transport content keeps trust metadata only for the visible transport claims", () => {
+		assert.deepEqual(Object.keys(transportContent.trust), [
+			"railBooking",
+			"metroAccess",
+			"domesticFlights",
+		]);
 		assertTrustItem(transportContent.trust.railBooking);
 		assertTrustItem(transportContent.trust.metroAccess);
-		assertTrustItem(transportContent.trust.didiSupport);
-		assertTrustItem(transportContent.trust.taxiTips);
 		assertTrustItem(transportContent.trust.domesticFlights);
 	});
 
-	test("flights content includes per-platform trust metadata and section-level guidance", () => {
-		for (const platform of flightsContent.platforms) {
-			assertTrustItem(platform.trust);
-		}
-
+	test("flights content keeps trust metadata only for the visible flights claims", () => {
+		assert.ok(flightsContent.platforms.every((platform) => !("trust" in platform)));
+		assert.deepEqual(Object.keys(flightsContent.trust), [
+			"passportSuitability",
+			"directRoutes",
+			"arrivalGuide",
+		]);
 		assertTrustItem(flightsContent.trust.passportSuitability);
 		assertTrustItem(flightsContent.trust.directRoutes);
-		assertTrustItem(flightsContent.trust.majorAirports);
 		assertTrustItem(flightsContent.trust.arrivalGuide);
 	});
 
-	test("hotels content includes per-platform trust metadata and foreign-guest policy separation", () => {
-		for (const platform of hotelsContent.platforms) {
-			assertTrustItem(platform.trust);
-		}
-
+	test("hotels content keeps trust metadata only for the visible hotels claim", () => {
+		assert.ok(hotelsContent.platforms.every((platform) => !("trust" in platform)));
+		assert.deepEqual(Object.keys(hotelsContent.trust), ["foreignGuestPolicy"]);
 		assertTrustItem(hotelsContent.trust.foreignGuestPolicy);
-		assertTrustItem(hotelsContent.trust.foreignGuestWarning);
 	});
 
-	test("payment page renders a non-empty updatedAt value for the live exchange-rate quote", async () => {
+	test("payment page only renders the remaining payment trust rows", async () => {
 		const originalFetch = global.fetch;
 		global.fetch = async () =>
 			Response.json({
@@ -142,10 +128,85 @@ describe("non-visa trust metadata", () => {
 
 		try {
 			const html = renderToStaticMarkup(await PaymentPage());
-			assert.match(html, /Updated at:[\s\S]*2026/);
+			assert.equal((html.match(/Alipay foreign-card setup/g) ?? []).length, 0);
+			assert.equal((html.match(/WeChat Pay foreign-card setup/g) ?? []).length, 0);
+			assert.equal((html.match(/Common tourist cash fallback scenarios/g) ?? []).length, 0);
+			assert.equal((html.match(/Live exchange-rate quote/g) ?? []).length, 0);
+			assert.equal((html.match(/Exchange-rate planning basis/g) ?? []).length, 0);
+			assert.equal(
+				(html.match(/RMB cash legal-tender rule/g) ?? []).length,
+				1,
+			);
+			assert.equal(
+				(html.match(/Direct foreign-card acceptance by scene/g) ?? []).length,
+				1,
+			);
 		} finally {
 			global.fetch = originalFetch;
 		}
+	});
+
+	test("internet page only renders the remaining internet trust rows", () => {
+		const html = renderToStaticMarkup(InternetPage());
+
+		assert.equal((html.match(/Blocked and partially available services on local mainland networks/g) ?? []).length, 0);
+		assert.equal((html.match(/Recommended starting eSIM option/g) ?? []).length, 0);
+		assert.equal((html.match(/eSIM comparison table/g) ?? []).length, 0);
+		assert.equal((html.match(/Recommended apps for foreign visitors/g) ?? []).length, 0);
+		assert.equal((html.match(/Roaming eSIM practical outcome/g) ?? []).length, 1);
+	});
+
+	test("transport page removes didi and taxi trust rows", () => {
+		const html = renderToStaticMarkup(TransportPage());
+
+		assert.equal((html.match(/DiDi foreign-visitor usability/g) ?? []).length, 0);
+		assert.equal((html.match(/Street-taxi practical payment and communication tips/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status ride-hailing review record TR-DIDI-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status DiDi booking-flow check batch TR-DIDI-BATCH-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status taxi review record TR-TAXI-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status airport-taxi queue check batch TR-TAXI-BATCH-2026-03-11/g) ?? []).length, 0);
+	});
+
+	test("flights page removes platform and major-airport trust rows", () => {
+		const html = renderToStaticMarkup(FlightsPage());
+
+		assert.equal((html.match(/Google Flights recommendation basis/g) ?? []).length, 0);
+		assert.equal((html.match(/Skyscanner recommendation basis/g) ?? []).length, 0);
+		assert.equal((html.match(/Trip\\.com recommendation basis/g) ?? []).length, 0);
+		assert.equal((html.match(/Major airport and gateway planning guidance/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status flight-platform review record FL-GFL-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status flight-platform review record FL-SKY-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status flight-platform review record FL-TRP-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status airport review record FL-AIRPORT-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status gateway coverage batch FL-AIRPORT-BATCH-2026-03-11/g) ?? []).length, 0);
+	});
+
+	test("flights route guidance uses the current Air China destination guide source", () => {
+		const routeSource = flightsContent.trust.directRoutes.metadata.sources.find(
+			(source) => source.kind === "url",
+		);
+
+		assert.ok(routeSource && routeSource.kind === "url");
+		assert.equal(routeSource.label, "Air China destination guide");
+		assert.equal(
+			routeSource.url,
+			"https://www.airchina.com.cn/en/info/travel-preparation/destination-guide/",
+		);
+	});
+
+	test("hotels page removes platform recommendation rows and practical warning trust", () => {
+		const html = renderToStaticMarkup(HotelsPage());
+
+		assert.equal((html.match(/Trip\\.com recommendation basis/g) ?? []).length, 0);
+		assert.equal((html.match(/Booking\\.com recommendation basis/g) ?? []).length, 0);
+		assert.equal((html.match(/Agoda recommendation basis/g) ?? []).length, 0);
+		assert.equal((html.match(/Practical warning on foreign-passport check-in/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status hotel-platform review record HT-TRP-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status hotel-platform review record HT-BKG-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status hotel-platform review record HT-AGO-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status property-check review record HT-WARN-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/China Travel Status foreign-guest experience batch HT-GUEST-BATCH-2026-03-11/g) ?? []).length, 0);
+		assert.equal((html.match(/Foreign-guest accommodation registration policy/g) ?? []).length, 1);
 	});
 
 	test("trust metadata renders url-backed and record-backed sources differently", () => {
@@ -167,45 +228,6 @@ describe("non-visa trust metadata", () => {
 		assert.match(html, /href="https:\/\/example\.com\/support\/article"/);
 		assert.equal((html.match(/<a /g) ?? []).length, 1);
 		assert.match(html, /China Travel Status review record TEST-123/);
-	});
-
-	test("trust metadata group renders shared sources once for multiple claims", () => {
-		const html = renderToStaticMarkup(
-			createElement(TrustMetadataGroup, {
-				title: null,
-				items: [
-					{
-						label: "Claim A",
-						metadata: {
-							kind: "maintained",
-							sources: [
-								urlBackedSource("Shared support page", "https://example.com/support/article"),
-								recordBackedSource("China Travel Status review record TEST-SHARED-123"),
-							],
-							lastVerified: "2026-03-13",
-							verificationScope: "platform_rule",
-						},
-					},
-					{
-						label: "Claim B",
-						metadata: {
-							kind: "maintained",
-							sources: [
-								urlBackedSource("Shared support page", "https://example.com/support/article"),
-								recordBackedSource("China Travel Status review record TEST-SHARED-123"),
-							],
-							lastVerified: "2026-03-13",
-							verificationScope: "maintained_practical_guidance",
-						},
-					},
-				],
-			}),
-		);
-
-		assert.equal((html.match(/Shared support page/g) ?? []).length, 1);
-		assert.equal((html.match(/TEST-SHARED-123/g) ?? []).length, 1);
-		assert.match(html, /Claim A/);
-		assert.match(html, /Claim B/);
 	});
 
 	test("transport page maps domestic-flight trust metadata to the domestic flights section, not the snapshot", () => {
@@ -238,7 +260,7 @@ describe("non-visa trust metadata", () => {
 
 		try {
 			const paymentHtml = renderToStaticMarkup(await PaymentPage());
-			assert.equal((paymentHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 1);
+			assert.equal((paymentHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
 		} finally {
 			global.fetch = originalFetch;
 		}
@@ -254,7 +276,7 @@ describe("non-visa trust metadata", () => {
 		assert.equal((transportHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
 	});
 
-	test("payment and internet pages do not repeat identical shared-source labels inside grouped sections", async () => {
+	test("pages avoid re-listing source urls that are already linked in the section body", async () => {
 		const originalFetch = global.fetch;
 		global.fetch = async () =>
 			Response.json({
@@ -271,6 +293,7 @@ describe("non-visa trust metadata", () => {
 				(paymentHtml.match(/People&#x27;s Bank of China: RMB cash acceptance guidance/g) ?? []).length,
 				1,
 			);
+			assert.equal((paymentHtml.match(/Frankfurter USD\/CNY latest endpoint/g) ?? []).length, 0);
 		} finally {
 			global.fetch = originalFetch;
 		}
@@ -282,8 +305,22 @@ describe("non-visa trust metadata", () => {
 		assert.ok(esimSetupStart > esimOptionsStart);
 		const esimOptionsHtml = internetHtml.slice(esimOptionsStart, esimSetupStart);
 
-		assert.equal((esimOptionsHtml.match(/Airalo China eSIM plans/g) ?? []).length, 1);
-		assert.equal((esimOptionsHtml.match(/Holafly China eSIM plans/g) ?? []).length, 1);
-		assert.equal((esimOptionsHtml.match(/Nomad China eSIM plans/g) ?? []).length, 1);
+		assert.equal((esimOptionsHtml.match(/Airalo China eSIM plans/g) ?? []).length, 0);
+		assert.equal((esimOptionsHtml.match(/Holafly China eSIM plans/g) ?? []).length, 0);
+		assert.equal((esimOptionsHtml.match(/Nomad China eSIM plans/g) ?? []).length, 0);
+		assert.equal((internetHtml.match(/China Travel Status internet review record NET-BLOCK-2026-03-11/g) ?? []).length, 0);
+		assert.equal((internetHtml.match(/China Travel Status local-network availability check batch NET-BLOCK-BATCH-2026-03-11/g) ?? []).length, 0);
+		assert.equal((internetHtml.match(/China Travel Status app review record NET-APPS-2026-03-11/g) ?? []).length, 0);
+		assert.equal((internetHtml.match(/China Travel Status app availability batch NET-APPS-BATCH-2026-03-11/g) ?? []).length, 0);
+
+		const flightsHtml = renderToStaticMarkup(FlightsPage());
+		assert.equal((flightsHtml.match(/Google Flights product page/g) ?? []).length, 0);
+		assert.equal((flightsHtml.match(/Skyscanner flights search page/g) ?? []).length, 0);
+		assert.equal((flightsHtml.match(/Trip\\.com flights booking page/g) ?? []).length, 0);
+
+		const hotelsHtml = renderToStaticMarkup(HotelsPage());
+		assert.equal((hotelsHtml.match(/Trip\\.com hotels booking page/g) ?? []).length, 0);
+		assert.equal((hotelsHtml.match(/Booking\\.com China accommodation page/g) ?? []).length, 0);
+		assert.equal((hotelsHtml.match(/Agoda China hotels page/g) ?? []).length, 0);
 	});
 });

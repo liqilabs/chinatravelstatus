@@ -20,16 +20,6 @@ const metroSources: TrustSource[] = [
 	urlBackedSource("Beijing Subway English guide", "https://www.bjsubway.com/en/"),
 ];
 
-const didiSources: TrustSource[] = [
-	recordBackedSource("China Travel Status ride-hailing review record TR-DIDI-2026-03-11"),
-	recordBackedSource("China Travel Status DiDi booking-flow check batch TR-DIDI-BATCH-2026-03-11"),
-];
-
-const taxiSources: TrustSource[] = [
-	recordBackedSource("China Travel Status taxi review record TR-TAXI-2026-03-11"),
-	recordBackedSource("China Travel Status airport-taxi queue check batch TR-TAXI-BATCH-2026-03-11"),
-];
-
 const domesticFlightSources: TrustSource[] = [
 	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
 	recordBackedSource("China Travel Status domestic-flight review record TR-FLT-2026-03-11"),
@@ -65,22 +55,6 @@ const transportTrust = {
 			metroSources,
 			"Typical foreign-card, QR, and ticket-machine options by major city",
 			"City-level payment and gate access can change, so this is maintained guidance rather than a nationwide operator guarantee.",
-		),
-	} satisfies TrustVerificationItem,
-	didiSupport: {
-		label: "DiDi foreign-visitor usability",
-		metadata: maintained(
-			"platform_rule",
-			didiSources,
-			"English interface and app-based fare estimate workflow",
-		),
-	} satisfies TrustVerificationItem,
-	taxiTips: {
-		label: "Street-taxi practical payment and communication tips",
-		metadata: maintained(
-			"maintained_practical_guidance",
-			taxiSources,
-			"Typical friction points with cash, mobile payment, and destination communication",
 		),
 	} satisfies TrustVerificationItem,
 	domesticFlights: {

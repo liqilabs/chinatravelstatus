@@ -56,11 +56,6 @@ export default function HotelsPage() {
 							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>
-							<TrustMetadata
-								metadata={p.trust.metadata}
-								claimLabel={p.trust.label}
-								title={null}
-							/>
 						</div>
 					))}
 				</div>
@@ -80,11 +75,6 @@ export default function HotelsPage() {
 						<TrustMetadata
 							metadata={hotelsContent.trust.foreignGuestPolicy.metadata}
 							claimLabel={hotelsContent.trust.foreignGuestPolicy.label}
-							title={null}
-						/>
-						<TrustMetadata
-							metadata={hotelsContent.trust.foreignGuestWarning.metadata}
-							claimLabel={hotelsContent.trust.foreignGuestWarning.label}
 							title={null}
 						/>
 				</div>

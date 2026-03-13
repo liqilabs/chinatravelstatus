@@ -449,20 +449,20 @@ Live quote data is a separate case. It must expose `source attribution` plus `up
 
 #### Coverage by Module
 
-| Module | Minimum trust-verification coverage |
+| Module | Minimum visible trust-verification coverage in current MVP |
 |--------|------------------------------------|
-| `Payment` | Alipay, WeChat Pay, cash, foreign-card acceptance, exchange-rate basis claim, live exchange-rate quote metadata |
-| `Internet` | blocked services, working alternatives, eSIM comparison, top recommendation |
-| `Transport` | 12306, metro, DiDi, taxi, domestic-flight booking |
-| `Flights` | recommendation basis for each listed platform, foreign-passport suitability |
-| `Hotels` | foreign-guest acceptance warning, recommendation basis for each listed platform |
+| `Payment` | RMB cash legal-tender rule, direct foreign-card acceptance by scene |
+| `Internet` | roaming eSIM practical outcome |
+| `Transport` | 12306 foreign-passport rail booking, metro access, domestic-flight booking |
+| `Flights` | foreign-passport suitability, representative direct-route guidance, airport arrival process |
+| `Hotels` | foreign-guest accommodation registration policy |
 
 #### Display Rules
 
 - Homepage first-screen cards and homepage summary panels keep only verdicts, key conditions, and CTAs. Do not render full source blocks in homepage card bodies.
-- Detail pages must show trust metadata next to the relevant claim. Maintained claims use `sources + lastVerified + verificationScope`. Live quotes use `sources + updatedAt`.
+- Detail pages use trust metadata selectively for a small number of high-value claims. When a trust block is shown, maintained claims use `sources + lastVerified + verificationScope`. Live quotes use `sources + updatedAt`.
 - Source attribution supports `1..n` sources per claim. A footer-only citation list is not sufficient.
-- Claim-level mapping does not require a standalone boxed sub-card for every claim. When a section contains several repeated rows or platform items, use compact inline trust rows or a lightweight inset evidence pattern by default, as long as each trust row still maps clearly to the relevant claim.
+- Claim-level mapping does not require a standalone boxed sub-card for every claim, and current MVP pages do not attempt exhaustive coverage. Use trust blocks only where they materially improve trust, reduce ambiguity, or separate official policy from practical guidance.
 - Use a heavier boxed trust block only when a section has one primary claim, one small group of tightly related claims, or a live quote widget that needs its own metadata treatment.
 - `url-backed` sources render as clickable links and must resolve to the specific supporting page, notice, route page, product page, or endpoint behind the claim.
 - `record-backed` sources render as non-link text or an explicit internal-record reference. Do not fabricate a URL for them, and do not fall back to a homepage or category root.
@@ -472,21 +472,21 @@ Live quote data is a separate case. It must expose `source attribution` plus `up
 
 #### Granularity Examples
 
-- `Payment`: Alipay foreign-card support, cash legal-tender rule, foreign-card scene warning, and exchange-rate basis claim each need their own metadata row; the live exchange-rate quote uses separate quote metadata.
-- `Internet`: a blocked-services list may share one maintained-guidance row if it is presented as one maintained list; the top eSIM recommendation needs its own separate metadata row.
-- `Transport`: 12306 foreign-passport booking and taxi payment tips must not share one mixed trust row.
-- `Flights`: each recommended platform row needs its own recommendation-basis metadata; a generic page-level block is insufficient, but each row may use a compact inline trust treatment instead of a full boxed block.
-- `Hotels`: the official foreign-guest registration policy and the practical warning about individual properties must render as separate claims with separate metadata; platform recommendation rows may use compact trust rows rather than full repeated sub-cards.
+- `Payment`: keep an explicit trust row for the official RMB cash rule and for direct foreign-card acceptance by scene; Alipay / WeChat setup and exchange-rate planning copy may remain instructional body copy in the current MVP.
+- `Internet`: keep one explicit trust row for the roaming eSIM practical outcome; blocked-services lists, provider comparison tables, and app suggestions may remain unsourced body content in the current MVP.
+- `Transport`: keep explicit trust rows for rail booking, metro access, and domestic-flight booking; DiDi and taxi tips may remain plain guidance copy.
+- `Flights`: keep explicit trust rows for foreign-passport suitability, direct-route guidance, and arrival process; per-platform recommendation notes and major-airport planning copy may remain plain body content.
+- `Hotels`: keep an explicit trust row for the official foreign-guest accommodation registration policy; platform recommendations and practical warnings may remain plain body content.
 
 #### Acceptance Criteria
 
-- `Payment / Internet / Transport / Flights / Hotels` each have a clear trust-verification treatment on their detail pages
+- `Payment / Internet / Transport / Flights / Hotels` each have at least one clear trust-verification treatment on their detail pages
 - Users can distinguish `Official policy`, `Platform rule`, and `Maintained practical guidance`
-- Each key traveler-facing claim has a traceable source
+- Each displayed trust block has a traceable source
 - Source attribution resolves to a claim-specific supporting page, endpoint, or identifiable maintenance record; generic homepage links do not satisfy this requirement
 - Maintained claims have `lastVerified`; live quotes have `updatedAt`
 - Pages do not collapse unrelated claims into one generic trust block when separate claims are shown
-- Pages do not create unnecessary boxed trust cards under every repeated item when a compact claim-level mapping is sufficient
+- Pages do not create unnecessary boxed trust cards under every repeated item when selective trust coverage is sufficient
 - Homepage information density stays within the existing card constraints
 
 ---
@@ -524,10 +524,10 @@ Full guide covering:
 
 #### Trust Verification Requirements
 
-- Each recommended platform must explain why it is recommended and whether it is suitable for foreign-passport travelers
+- The current MVP surfaces trust metadata for foreign-passport suitability, representative direct-route guidance, and arrival-process guidance
+- Per-platform recommendation notes may remain plain body copy without standalone trust rows in the current MVP
 - Recommendation rationale should normally use `platform_rule` or `maintained_practical_guidance`; only use `official_policy` when the claim actually comes from an official authority
-- Recommendation criteria and passport-suitability notes are maintained claims, so they must surface `sources + lastVerified + verificationScope`
-- Recommendation criteria and passport-suitability notes may each cite `1..n` sources
+- Visible trust rows may cite `1..n` sources
 
 **SEO Target Keywords:**
 - `flights to china`
@@ -577,8 +577,9 @@ Full guide covering:
 #### Trust Verification Requirements
 
 - Separate official accommodation-registration policy from the practical warning that some properties still fail foreign-passport check-in
-- Platform recommendation rationale and foreign-guest-acceptance warnings must each surface source attribution, `lastVerified`, and `verificationScope`
-- Official policy, platform recommendation criteria, and maintained practical warnings may each cite `1..n` sources
+- The current MVP surfaces trust metadata for the official accommodation-registration policy
+- Platform recommendation rationale and practical warning copy may remain plain body content without standalone trust rows in the current MVP
+- Visible trust rows may cite `1..n` sources
 - Never generalize a platform-level recommendation into a property-level guarantee
 
 **SEO Target Keywords:**
@@ -610,8 +611,8 @@ Full guide covering:
 #### Data Sources and Trust Verification
 
 - Exchange-rate quote: Free API (ExchangeRate-API or similar)
-- Live exchange-rate quote metadata must show `sources + updatedAt`; this is dynamic quote metadata, not a maintained-claim trust row
-- Exchange-rate basis claim, if shown in copy such as "reference rate used for examples" or "USD baseline used in comparisons", must show `sources + lastVerified + verificationScope`
+- The current MVP may show exchange-rate freshness inline inside the quote card instead of a standalone trust block
+- Exchange-rate basis copy may remain inline planning guidance in the current MVP
 - Payment status: Manual maintenance with source attribution, `lastVerified`, and `verificationScope`
 - Card support: Manual maintenance with source attribution, `lastVerified`, and `verificationScope`
 - Cash guidance must separate the official RMB acceptance rule from practical merchant-acceptance patterns
@@ -628,9 +629,9 @@ Full guide covering:
 
 #### Trust Verification Requirements
 
-- Alipay, WeChat Pay, cash, foreign-card acceptance, and exchange-rate basis claim each need an explicit maintained-claim trust-verification treatment
-- The live exchange-rate quote is a dynamic quote and uses `sources + updatedAt`, not `lastVerified`
-- When a section combines official policy and traveler practice, show them as separate trust rows instead of one blended claim
+- The current MVP surfaces trust metadata for the official RMB cash rule and for direct foreign-card acceptance by scene
+- Alipay setup, WeChat Pay setup, cash fallback scenarios, and exchange-rate planning copy may remain body content without standalone trust rows in the current MVP
+- When a section combines official policy and traveler practice, show separate trust rows only for the claims that are explicitly surfaced
 
 **SEO Target Keywords:**
 - `can foreigners use alipay`
@@ -679,9 +680,9 @@ Full guide covering:
 
 #### Trust Verification Requirements
 
-- Blocked-services, working-alternatives, eSIM comparison, and top-recommendation claims are maintained claims, so they must surface `sources + lastVerified + verificationScope`
+- The current MVP surfaces trust metadata for the roaming eSIM practical-outcome claim
+- Blocked-services lists, provider comparison tables, top-recommendation copy, and recommended-app lists may remain body content without standalone trust rows in the current MVP
 - Blocked-services and working-alternatives claims are normally `maintained_practical_guidance` unless backed by an official operator or platform announcement
-- eSIM comparison rows normally use `platform_rule`; the top recommendation normally uses `maintained_practical_guidance`
 - Do not imply that a manually maintained recommendation is an official telecom guarantee
 
 **SEO Target Keywords:**
@@ -716,7 +717,8 @@ Full guide covering:
 
 #### Trust Verification Requirements
 
-- 12306, metro, DiDi, taxi, and domestic-flight-booking claims must each expose source attribution, `lastVerified`, and `verificationScope`
+- The current MVP surfaces trust metadata for 12306 rail booking, metro access, and domestic-flight booking
+- DiDi and taxi tips may remain body content without standalone trust rows in the current MVP
 - Separate operator or platform feature claims from maintained practical tips such as payment friction or onboarding workarounds
 - Do not collapse city-level variability into an unlabeled nationwide rule
 
@@ -821,7 +823,7 @@ Each dashboard panel has a corresponding detail page:
 
 Detail pages should contain:
 - Enough structured sections to answer the user's decision questions clearly; no fixed word-count target
-- Visible trust verification metadata for the page's key traveler-facing claims: `1..n` sources plus `lastVerified` and `verificationScope` for maintained claims, or `updatedAt` for live quotes
+- Visible trust verification metadata for selected high-value traveler-facing claims: `1..n` sources plus `lastVerified` and `verificationScope` for maintained claims, or `updatedAt` for live quotes when surfaced
 - Step-by-step guides with visual aids
 - FAQ sections (for featured snippets)
 - Internal links between related pages
@@ -926,7 +928,7 @@ This section defines scope buckets and phase boundaries for the product.
 - [ ] Transport Status panel + `/transport` detail page
 - [ ] Live Updates feed + `/updates` archive
 - [ ] Global shell alignment: shared header/footer with trust-oriented footer content
-- [ ] Non-visa trust verification across `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`: `sources` + `lastVerified` + `verificationScope` for maintained claims, plus `updatedAt` for live quotes on detail pages
+- [ ] Selective non-visa trust verification across `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`: source-backed trust blocks on the current MVP's chosen high-value detail-page claims
 - [ ] All countries visa data (~200 countries) with minimum per-country completeness: deterministic verdict, deterministic best method, source attribution, lastVerified, and category-appropriate detail-page coverage
 
 ### Phase 3 — Growth

@@ -3,27 +3,14 @@ import type {
 	TrustSource,
 	TrustVerificationItem,
 } from "@/data/non-visa-trust";
-import {
-	recordBackedSource,
-	urlBackedSource,
-} from "@/data/non-visa-trust";
+import { urlBackedSource } from "@/data/non-visa-trust";
 
 export const INTERNET_CONTENT_UPDATED_AT = "2026-03-11";
-
-const networkSources: TrustSource[] = [
-	recordBackedSource("China Travel Status internet review record NET-BLOCK-2026-03-11"),
-	recordBackedSource("China Travel Status local-network availability check batch NET-BLOCK-BATCH-2026-03-11"),
-];
 
 const esimSources: TrustSource[] = [
 	urlBackedSource("Airalo China eSIM plans", "https://www.airalo.com/china-esim"),
 	urlBackedSource("Holafly China eSIM plans", "https://www.holafly.com/esim-china"),
 	urlBackedSource("Nomad China eSIM plans", "https://www.getnomad.app/esim/china"),
-];
-
-const appSources: TrustSource[] = [
-	recordBackedSource("China Travel Status app review record NET-APPS-2026-03-11"),
-	recordBackedSource("China Travel Status app availability batch NET-APPS-BATCH-2026-03-11"),
 ];
 
 const maintained = (
@@ -41,46 +28,12 @@ const maintained = (
 });
 
 const internetTrust = {
-	blockedServices: {
-		label: "Blocked and partially available services on local mainland networks",
-		metadata: maintained(
-			"maintained_practical_guidance",
-			networkSources,
-			"Observed service reachability on local mainland networks",
-			"Service availability can change without notice and may vary by network and location.",
-		),
-	} satisfies TrustVerificationItem,
 	esimRoaming: {
 		label: "Roaming eSIM practical outcome",
 		metadata: maintained(
 			"maintained_practical_guidance",
 			esimSources,
 			"Why roaming eSIMs usually keep common foreign apps working",
-		),
-	} satisfies TrustVerificationItem,
-	esimComparison: {
-		label: "eSIM comparison table",
-		metadata: maintained(
-			"platform_rule",
-			esimSources,
-			"Published plan sizes, durations, and prices from the listed providers",
-		),
-	} satisfies TrustVerificationItem,
-	topRecommendation: {
-		label: "Recommended starting eSIM option",
-		metadata: maintained(
-			"maintained_practical_guidance",
-			esimSources,
-			"Best starting point for typical short tourist trips",
-			"This is a maintained recommendation based on current entry-level plan value, not a provider guarantee.",
-		),
-	} satisfies TrustVerificationItem,
-	recommendedApps: {
-		label: "Recommended apps for foreign visitors",
-		metadata: maintained(
-			"maintained_practical_guidance",
-			appSources,
-			"Commonly useful apps for navigation, ride-hailing, payments, and travel booking",
 		),
 	} satisfies TrustVerificationItem,
 } as const;
