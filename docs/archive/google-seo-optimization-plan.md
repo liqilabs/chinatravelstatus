@@ -1,13 +1,12 @@
 # ChinaTravelStatus Google SEO 优化方案
 
-> 面向代码与信息架构的实施方案，供团队 review。
+> Archived on 2026-03-13 after the accepted SEO information-architecture decisions were folded into `docs/PRD.md` and the corresponding implementation landed in code.
 >
-> Doc role: proposal under review. This file is not source of truth until accepted decisions are folded into `docs/PRD.md` and other core docs.
-> Implementation snapshot and assumptions in this doc are scoped to 2026-03-13 and should be re-verified before execution.
+> Historical reference only. Use `docs/PRD.md` and the current codebase as the active source of truth.
 
 **Version:** 0.1  
 **Date:** 2026-03-13  
-**Status:** Draft for Review
+**Status:** Archived
 
 ---
 

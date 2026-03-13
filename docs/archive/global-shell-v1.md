@@ -1,12 +1,12 @@
 # Global Shell v1
 
-> Iteration brief for the first documented header/footer pass.
+> Archived on 2026-03-13 after shell rules were folded back into `docs/PRD.md`, `docs/wireframe-homepage.md`, and `docs/ui-design-system.md`.
 >
-> Doc role: active implementation brief. PRD, wireframe, and design-system docs remain the source of truth.
+> Historical reference only. Do not use this file as source of truth for new implementation work.
 
 **Version:** 0.2
 **Date:** 2026-03-11
-**Status:** Draft
+**Status:** Archived
 
 ---
 
