@@ -76,7 +76,7 @@ Detail Pages (SEO)
 **Position:** Outside homepage first-screen scope; shared across homepage and detail pages
 
 The platform shell provides navigation and trust support for the whole site. It must stay visually secondary to the homepage first-screen and must not absorb any visa, payment, or country-detector logic.
-Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/iterations/global-shell-v1.md) as the implementation brief for the first shell pass; PRD, wireframe, and design-system rules remain the source of truth.
+Use [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/implementation/global-shell-v1.md) as the implementation brief for the first shell pass; PRD, wireframe, and design-system rules remain the source of truth.
 
 #### Header
 
