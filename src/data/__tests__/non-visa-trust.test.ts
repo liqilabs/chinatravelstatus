@@ -1,15 +1,22 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import FlightsPage from "@/app/flights/page";
+import HotelsPage from "@/app/hotels/page";
+import InternetPage from "@/app/internet/page";
 import { flightsContent } from "@/data/flights-content";
 import { hotelsContent } from "@/data/hotels-content";
 import { internetContent } from "@/data/internet-content";
 import PaymentPage from "@/app/payment/page";
 import TransportPage from "@/app/transport/page";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import {
 	type MaintainedTrustMetadata,
 	type NonVisaTrustMetadata,
 	type TrustVerificationItem,
+	recordBackedSource,
+	urlBackedSource,
 } from "@/data/non-visa-trust";
 import {
 	paymentContent,
@@ -21,6 +28,18 @@ const VALID_SCOPES = new Set([
 	"official_policy",
 	"platform_rule",
 	"maintained_practical_guidance",
+]);
+const DISALLOWED_SOURCE_URLS = new Set([
+	"https://www.alipay.com/",
+	"https://pay.weixin.qq.com/",
+	"https://www.trip.com",
+	"https://www.booking.com",
+	"https://www.agoda.com",
+	"https://apps.apple.com/",
+	"https://www.didiglobal.com/",
+	"https://www.bcia.com.cn/",
+	"https://www.shanghai-airport.com/",
+	"https://en.nia.gov.cn/",
 ]);
 
 function assertMaintainedMetadata(metadata: NonVisaTrustMetadata) {
@@ -36,11 +55,16 @@ function assertMaintainedMetadata(metadata: NonVisaTrustMetadata) {
 function assertTraceableSources(item: TrustVerificationItem) {
 	assert.ok(
 		item.metadata.sources.every(
-			(source) =>
-				Boolean(source.url) ||
-				/source page|record|batch|endpoint/i.test(source.label),
+			(source) => {
+				if (source.kind === "url") {
+					const url = new URL(source.url);
+					return url.pathname !== "/" && !DISALLOWED_SOURCE_URLS.has(source.url);
+				}
+
+				return /record|batch|snapshot/i.test(source.label);
+			},
 		),
-		`${item.label}: every source must have a concrete URL or a traceable maintenance identifier`,
+		`${item.label}: every source must be a claim-specific URL or an identifiable maintenance record`,
 	);
 }
 
@@ -121,6 +145,27 @@ describe("non-visa trust metadata", () => {
 		}
 	});
 
+	test("trust metadata renders url-backed and record-backed sources differently", () => {
+		const html = renderToStaticMarkup(
+			createElement(TrustMetadata, {
+				title: null,
+				metadata: {
+					kind: "maintained",
+					sources: [
+						urlBackedSource("Specific support page", "https://example.com/support/article"),
+						recordBackedSource("China Travel Status review record TEST-123"),
+					],
+					lastVerified: "2026-03-13",
+					verificationScope: "platform_rule",
+				},
+			}),
+		);
+
+		assert.match(html, /href="https:\/\/example\.com\/support\/article"/);
+		assert.equal((html.match(/<a /g) ?? []).length, 1);
+		assert.match(html, /China Travel Status review record TEST-123/);
+	});
+
 	test("transport page maps domestic-flight trust metadata to the domestic flights section, not the snapshot", () => {
 		const html = renderToStaticMarkup(TransportPage());
 		const snapshotStart = html.indexOf("Transport Snapshot");
@@ -135,6 +180,35 @@ describe("non-visa trust metadata", () => {
 		assert.ok(
 			!html.slice(snapshotStart, railStart).includes("Domestic-flight booking with foreign passports"),
 			"domestic-flight trust metadata must not appear inside the transport snapshot section",
-		);
+			);
+		});
+
+	test("compact-first pages avoid repeated boxed trust cards", async () => {
+		const originalFetch = global.fetch;
+		global.fetch = async () =>
+			Response.json({
+				base: "USD",
+				date: "2026-03-11",
+				rates: {
+					CNY: 6.91,
+				},
+			});
+
+		try {
+			const paymentHtml = renderToStaticMarkup(await PaymentPage());
+			assert.equal((paymentHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 1);
+		} finally {
+			global.fetch = originalFetch;
+		}
+
+		const flightsHtml = renderToStaticMarkup(FlightsPage());
+		const hotelsHtml = renderToStaticMarkup(HotelsPage());
+		const internetHtml = renderToStaticMarkup(InternetPage());
+		const transportHtml = renderToStaticMarkup(TransportPage());
+
+		assert.equal((flightsHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
+		assert.equal((hotelsHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
+		assert.equal((internetHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
+		assert.equal((transportHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
 	});
 });

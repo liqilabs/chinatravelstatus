@@ -54,6 +54,7 @@ export default function FlightsPage() {
 							<TrustMetadata
 								metadata={p.trust.metadata}
 								claimLabel={p.trust.label}
+								title={null}
 							/>
 						</div>
 					))}

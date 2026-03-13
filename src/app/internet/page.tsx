@@ -71,6 +71,7 @@ export default function InternetPage() {
 				<TrustMetadata
 					metadata={internetContent.trust.topRecommendation.metadata}
 					claimLabel={internetContent.trust.topRecommendation.label}
+					title={null}
 				/>
 				<ComparisonTable
 					headers={["Provider", "Data", "Duration", "Price"]}
@@ -84,6 +85,7 @@ export default function InternetPage() {
 				<TrustMetadata
 					metadata={internetContent.trust.esimComparison.metadata}
 					claimLabel={internetContent.trust.esimComparison.label}
+					title={null}
 				/>
 			</SectionCard>
 

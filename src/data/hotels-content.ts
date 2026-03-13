@@ -3,56 +3,43 @@ import type {
 	TrustSource,
 	TrustVerificationItem,
 } from "@/data/non-visa-trust";
+import {
+	recordBackedSource,
+	urlBackedSource,
+} from "@/data/non-visa-trust";
 
 export const HOTELS_CONTENT_UPDATED_AT = "2026-03-11";
 
 const registrationPolicySources: TrustSource[] = [
-	{
-		label: "National Immigration Administration accommodation-registration guidance",
-		url: "https://en.nia.gov.cn/",
-	},
-	{
-		label: "China Travel Status hotel-policy review record HT-POL-2026-03-11",
-	},
+	urlBackedSource(
+		"National Immigration Administration: Regulations on Filing Accommodation Registration for Foreigners",
+		"https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
+	),
+	urlBackedSource(
+		"National Immigration Administration: Policy interpretation on accommodation registration",
+		"https://en.nia.gov.cn/n147418/n147463/c156110/content.html",
+	),
+	recordBackedSource("China Travel Status hotel-policy review record HT-POL-2026-03-11"),
 ];
 
 const foreignGuestWarningSources: TrustSource[] = [
-	{
-		label: "China Travel Status property-check review record HT-WARN-2026-03-11",
-	},
-	{
-		label: "China Travel Status foreign-guest experience batch HT-GUEST-BATCH-2026-03-11",
-	},
+	recordBackedSource("China Travel Status property-check review record HT-WARN-2026-03-11"),
+	recordBackedSource("China Travel Status foreign-guest experience batch HT-GUEST-BATCH-2026-03-11"),
 ];
 
 const tripComSources: TrustSource[] = [
-	{
-		label: "Trip.com hotels booking page",
-		url: "https://www.trip.com/hotels/",
-	},
-	{
-		label: "China Travel Status hotel-platform review record HT-TRP-2026-03-11",
-	},
+	urlBackedSource("Trip.com hotels booking page", "https://www.trip.com/hotels/"),
+	recordBackedSource("China Travel Status hotel-platform review record HT-TRP-2026-03-11"),
 ];
 
 const bookingSources: TrustSource[] = [
-	{
-		label: "Booking.com accommodation search page",
-		url: "https://www.booking.com",
-	},
-	{
-		label: "China Travel Status hotel-platform review record HT-BKG-2026-03-11",
-	},
+	urlBackedSource("Booking.com China accommodation page", "https://www.booking.com/country/cn.html"),
+	recordBackedSource("China Travel Status hotel-platform review record HT-BKG-2026-03-11"),
 ];
 
 const agodaSources: TrustSource[] = [
-	{
-		label: "Agoda accommodation search page",
-		url: "https://www.agoda.com",
-	},
-	{
-		label: "China Travel Status hotel-platform review record HT-AGO-2026-03-11",
-	},
+	urlBackedSource("Agoda China hotels page", "https://www.agoda.com/country/china.html"),
+	recordBackedSource("China Travel Status hotel-platform review record HT-AGO-2026-03-11"),
 ];
 
 const maintained = (
@@ -80,7 +67,7 @@ export const hotelsContent = {
 	platforms: [
 		{
 			name: "Trip.com",
-			url: "https://www.trip.com",
+			url: "https://www.trip.com/hotels/",
 			domain: "trip.com",
 			description: "Usually the easiest booking option for many foreign travelers in China, with English support and international card payment.",
 			trust: {
@@ -94,7 +81,7 @@ export const hotelsContent = {
 		},
 		{
 			name: "Booking.com",
-			url: "https://www.booking.com",
+			url: "https://www.booking.com/country/cn.html",
 			domain: "booking.com",
 			description: "Good selection in major cities. Often easier to find foreign-guest-friendly properties here, especially with free cancellation.",
 			trust: {
@@ -108,7 +95,7 @@ export const hotelsContent = {
 		},
 		{
 			name: "Agoda",
-			url: "https://www.agoda.com",
+			url: "https://www.agoda.com/country/china.html",
 			domain: "agoda.com",
 			description: "Strong in Asia-Pacific. Useful for price comparison on mid-range hotels and flexible booking options.",
 			trust: {

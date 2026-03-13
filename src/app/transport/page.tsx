@@ -82,10 +82,12 @@ export default function TransportPage() {
 					<TrustMetadata
 						metadata={transportContent.trust.didiSupport.metadata}
 						claimLabel={transportContent.trust.didiSupport.label}
+						title={null}
 					/>
 					<TrustMetadata
 						metadata={transportContent.trust.taxiTips.metadata}
 						claimLabel={transportContent.trust.taxiTips.label}
+						title={null}
 					/>
 				</div>
 			</SectionCard>

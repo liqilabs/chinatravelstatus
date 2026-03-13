@@ -3,77 +3,49 @@ import type {
 	TrustSource,
 	TrustVerificationItem,
 } from "@/data/non-visa-trust";
+import {
+	recordBackedSource,
+	urlBackedSource,
+} from "@/data/non-visa-trust";
 
 export const FLIGHTS_CONTENT_UPDATED_AT = "2026-03-11";
 
 const googleFlightsSources: TrustSource[] = [
-	{
-		label: "Google Flights product page",
-		url: "https://www.google.com/travel/flights",
-	},
-	{
-		label: "China Travel Status flight-platform review record FL-GFL-2026-03-11",
-	},
+	urlBackedSource("Google Flights product page", "https://www.google.com/travel/flights"),
+	recordBackedSource("China Travel Status flight-platform review record FL-GFL-2026-03-11"),
 ];
 
 const skyscannerSources: TrustSource[] = [
-	{
-		label: "Skyscanner flights search page",
-		url: "https://www.skyscanner.com",
-	},
-	{
-		label: "China Travel Status flight-platform review record FL-SKY-2026-03-11",
-	},
+	urlBackedSource("Skyscanner flights search page", "https://www.skyscanner.com/flights"),
+	recordBackedSource("China Travel Status flight-platform review record FL-SKY-2026-03-11"),
 ];
 
 const tripComSources: TrustSource[] = [
-	{
-		label: "Trip.com flights booking page",
-		url: "https://www.trip.com/flights/",
-	},
-	{
-		label: "China Travel Status flight-platform review record FL-TRP-2026-03-11",
-	},
+	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
+	recordBackedSource("China Travel Status flight-platform review record FL-TRP-2026-03-11"),
 ];
 
 const platformSuitabilitySources: TrustSource[] = [
-	{
-		label: "Trip.com flights booking page",
-		url: "https://www.trip.com/flights/",
-	},
-	{
-		label: "China Travel Status foreign-passport platform review record FL-SUIT-2026-03-11",
-	},
+	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
+	recordBackedSource("China Travel Status foreign-passport platform review record FL-SUIT-2026-03-11"),
 ];
 
 const routeSources: TrustSource[] = [
-	{
-		label: "Air China route map",
-		url: "https://www.airchina.us/US/GB/info-and-services/route-map/",
-	},
-	{
-		label: "China Travel Status route-pattern review record FL-ROUTE-2026-03-11",
-	},
+	urlBackedSource("Air China route map", "https://www.airchina.us/US/GB/info-and-services/route-map/"),
+	recordBackedSource("China Travel Status route-pattern review record FL-ROUTE-2026-03-11"),
 ];
 
 const airportSources: TrustSource[] = [
-	{
-		label: "Shanghai Pudong Airport transport and airport guide",
-		url: "https://www.shanghai-airport.com/",
-	},
-	{
-		label: "China Travel Status airport review record FL-AIRPORT-2026-03-11",
-	},
+	recordBackedSource("China Travel Status airport review record FL-AIRPORT-2026-03-11"),
+	recordBackedSource("China Travel Status gateway coverage batch FL-AIRPORT-BATCH-2026-03-11"),
 ];
 
 const arrivalSources: TrustSource[] = [
-	{
-		label: "National Immigration Administration arrival guidance",
-		url: "https://en.nia.gov.cn/",
-	},
-	{
-		label: "China Travel Status airport-arrival review record FL-ARRIVE-2026-03-11",
-	},
+	urlBackedSource(
+		"National Immigration Administration: Exit-Entry Border Inspection",
+		"https://en.nia.gov.cn/n147423/n147478/n147725/c158388/content.html",
+	),
+	recordBackedSource("China Travel Status airport-arrival review record FL-ARRIVE-2026-03-11"),
 ];
 
 const maintained = (
@@ -115,7 +87,7 @@ export const flightsContent = {
 		},
 		{
 			name: "Skyscanner",
-			url: "https://www.skyscanner.com",
+			url: "https://www.skyscanner.com/flights",
 			domain: "skyscanner.com",
 			description: "Compare fares across multiple booking sites. Flexible date search helps find the cheapest travel window. Redirects to provider for booking.",
 			trust: {
@@ -130,7 +102,7 @@ export const flightsContent = {
 		},
 		{
 			name: "Trip.com",
-			url: "https://www.trip.com",
+			url: "https://www.trip.com/flights/",
 			domain: "trip.com",
 			description: "Book directly — strong coverage for China routes and domestic flights. Accepts international credit cards.",
 			trust: {

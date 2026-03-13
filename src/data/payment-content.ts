@@ -4,53 +4,44 @@ import type {
 	TrustVerificationItem,
 	LiveQuoteTrustMetadata,
 } from "@/data/non-visa-trust";
+import {
+	recordBackedSource,
+	urlBackedSource,
+} from "@/data/non-visa-trust";
 
 export const PAYMENT_CONTENT_UPDATED_AT = "2026-03-11";
 
 const alipaySources: TrustSource[] = [
-	{
-		label: "Alipay Help Center: TourCard and international cards",
-		url: "https://www.alipay.com/",
-	},
-	{
-		label: "China Travel Status payment review record PAY-ALI-2026-03-11",
-	},
+	recordBackedSource("China Travel Status payment review record PAY-ALI-2026-03-11"),
+	recordBackedSource("China Travel Status foreign-wallet setup batch PAY-ALI-BATCH-2026-03-11"),
 ];
 
 const wechatPaySources: TrustSource[] = [
-	{
-		label: "Weixin Pay merchant and wallet guidance",
-		url: "https://pay.weixin.qq.com/",
-	},
-	{
-		label: "China Travel Status payment review record PAY-WXP-2026-03-11",
-	},
+	recordBackedSource("China Travel Status payment review record PAY-WXP-2026-03-11"),
+	recordBackedSource("China Travel Status foreign-wallet setup batch PAY-WXP-BATCH-2026-03-11"),
 ];
 
 const cashPolicySources: TrustSource[] = [
-	{
-		label: "People's Bank of China: RMB cash acceptance guidance",
-		url: "http://www.pbc.gov.cn/",
-	},
-	{
-		label: "China Travel Status payment review record PAY-CASH-2026-03-11",
-	},
+	urlBackedSource(
+		"People's Bank of China: RMB cash acceptance guidance",
+		"https://www.pbc.gov.cn/en/3688006/5275451/5275456/2025080817513872456/index.html",
+	),
+	recordBackedSource("China Travel Status payment review record PAY-CASH-2026-03-11"),
 ];
 
 const foreignCardSources: TrustSource[] = [
-	{
-		label: "China Travel Status payment review record PAY-CARD-2026-03-11",
-	},
-	{
-		label: "Trip.com Payment Methods help",
-		url: "https://www.trip.com/pages/support/",
-	},
+	urlBackedSource(
+		"Trip.com payment methods support article",
+		"https://www.trip.com/ask/questions/trip.com-payment-methods.html",
+	),
+	recordBackedSource("China Travel Status payment review record PAY-CARD-2026-03-11"),
 ];
 
 const exchangeRateQuoteSources: TrustSource[] = [
-	{
-		label: "Frankfurter USD/CNY latest endpoint",
-	},
+	urlBackedSource(
+		"Frankfurter USD/CNY latest endpoint",
+		"https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY",
+	),
 ];
 
 const maintained = (
