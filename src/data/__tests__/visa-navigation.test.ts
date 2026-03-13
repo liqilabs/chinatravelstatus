@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
+	getCountryGuideHref,
 	getRelatedCountryGuides,
 	getTopCountryGuides,
 	getVisaPolicyClusters,
@@ -24,13 +25,18 @@ describe("visa navigation helpers", () => {
 		);
 	});
 
-	test("related country guides exclude the current country and stay within the policy cluster", () => {
-		const relatedToUs = getRelatedCountryGuides("US");
-		assert.ok(relatedToUs.length > 0, "expected related guides for US");
-		assert.ok(!relatedToUs.some((country) => country.code === "US"));
+	test("country guide hrefs use lowercase ISO alpha-2 canonical paths", () => {
+		assert.strictEqual(getCountryGuideHref("US"), "/visa/us");
+		assert.strictEqual(getCountryGuideHref("gb"), "/visa/gb");
+	});
+
+	test("related country guides use deterministic canonical-key ordering", () => {
+		const relatedToGb = getRelatedCountryGuides("GB");
+		assert.ok(relatedToGb.length > 0, "expected related guides for GB");
+		assert.ok(!relatedToGb.some((country) => country.code === "GB"));
 		assert.deepStrictEqual(
-			relatedToUs.map((country) => country.code),
-			["ID", "MX"],
+			relatedToGb.map((country) => country.code),
+			["AT", "AU", "BR", "CA"],
 		);
 	});
 });

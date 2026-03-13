@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SITE_METADATA_BASE } from "@/lib/seo";
+import { organizationJsonLd, webSiteJsonLd } from "@/lib/jsonld";
+import { SITE_DESCRIPTION, SITE_METADATA_BASE } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,8 +14,7 @@ const inter = Inter({
 export const metadata: Metadata = {
 	metadataBase: SITE_METADATA_BASE,
 	title: "China Travel Status — Can You Visit China?",
-	description:
-		"Structured, regularly maintained travel status dashboard for foreign visitors to China. Visa, payment, internet, transport, and practical guidance.",
+	description: `${SITE_DESCRIPTION} Visa, payment, internet, transport, and practical guidance.`,
 	alternates: {
 		canonical: "/",
 	},
@@ -24,11 +24,19 @@ export default function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
-}>) {
+	}>) {
 	return (
 		<html lang="en">
 			<head>
 				<link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: webSiteJsonLd() }}
+				/>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: organizationJsonLd() }}
+				/>
 			</head>
 			<body
 				className={`${inter.variable} flex min-h-screen flex-col bg-bg-page antialiased`}

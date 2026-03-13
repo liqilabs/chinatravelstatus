@@ -1,4 +1,5 @@
 import { countries, countryList, normalizeCountryCode } from "@/data/countries";
+import { getBestEntryMethod } from "@/data/rules";
 
 export type VisaPolicyClusterId =
 	| "unilateral"
@@ -123,6 +124,13 @@ function compareCountryGuideLinksAlphabetically(a: CountryGuideLink, b: CountryG
 	return a.name.localeCompare(b.name);
 }
 
+function compareCountryGuideLinksByCanonicalKey(
+	a: CountryGuideLink,
+	b: CountryGuideLink,
+): number {
+	return normalizeCountryCode(a.code).localeCompare(normalizeCountryCode(b.code));
+}
+
 export function getCountryGuideHref(code: string): string {
 	return `/visa/${normalizeCountryCode(code)}`;
 }
@@ -153,6 +161,10 @@ export function getVisaPolicyClusterId(code: string): VisaPolicyClusterId {
 
 function getAllCountryGuideLinks(): CountryGuideLink[] {
 	return countryList.map((country) => getCountryGuideLink(country.code));
+}
+
+export function getAllCountryGuides(): CountryGuideLink[] {
+	return getAllCountryGuideLinks();
 }
 
 export function getTopCountryGuides(limit = topCountryGuideCodes.length): CountryGuideLink[] {
@@ -202,11 +214,35 @@ export function getRelatedCountryGuides(
 ): CountryGuideLink[] {
 	const normalized = normalizeCountryCode(currentCode);
 	const currentCountry = countries[normalized];
-	const currentClusterId = getVisaPolicyClusterId(currentCountry.code);
+	if (!currentCountry) {
+		return [];
+	}
 
-	return getAllCountryGuideLinks()
-		.filter((country) => normalizeCountryCode(country.code) !== normalized)
-		.filter((country) => getVisaPolicyClusterId(country.code) === currentClusterId)
-		.sort(compareCountryGuideLinksByTopRank)
+	const currentClusterId = getVisaPolicyClusterId(currentCountry.code);
+	const currentBestMethodPriority = getBestEntryMethod(currentCountry).priority;
+	const availableGuides = getAllCountryGuideLinks().filter(
+		(country) => normalizeCountryCode(country.code) !== normalized,
+	);
+
+	const sameClusterGuides = availableGuides.filter(
+		(country) => getVisaPolicyClusterId(country.code) === currentClusterId,
+	);
+
+	const fallbackGuides =
+		sameClusterGuides.length >= limit
+			? []
+			: availableGuides.filter(
+					(country) =>
+						!sameClusterGuides.some(
+							(candidate) =>
+								normalizeCountryCode(candidate.code) ===
+								normalizeCountryCode(country.code),
+						) &&
+						getBestEntryMethod(countries[normalizeCountryCode(country.code)]).priority ===
+							currentBestMethodPriority,
+				);
+
+	return [...sameClusterGuides, ...fallbackGuides]
+		.sort(compareCountryGuideLinksByCanonicalKey)
 		.slice(0, limit);
 }
