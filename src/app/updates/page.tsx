@@ -14,6 +14,9 @@ export const metadata: Metadata = {
 	title: "China Travel Updates — Policy & Service Archive | China Travel Status",
 	description:
 		"Chronological archive of policy and traveler-service updates that affect foreigners traveling to China.",
+	alternates: {
+		canonical: "/updates",
+	},
 };
 
 export default function UpdatesPage() {
@@ -51,8 +54,11 @@ export default function UpdatesPage() {
 
 			<SectionCard title="Related Guides">
 				<div className="type-body flex flex-wrap gap-x-4 gap-y-2">
+					<Link href="/visa" className="text-primary-600 hover:underline">
+						Visa guide →
+					</Link>
 					<Link href="/" className="text-primary-600 hover:underline">
-						Home dashboard →
+						Entry overview →
 					</Link>
 					<Link href="/transport" className="text-primary-600 hover:underline">
 						Transport guide →

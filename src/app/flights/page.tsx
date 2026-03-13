@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 	title: "Flights to China — Booking Guide & Tips | China Travel Status",
 	description:
 		"Compare flight platforms, find the best fares, and learn which airports to fly into when visiting China.",
+	alternates: {
+		canonical: "/flights",
+	},
 };
 
 export default function FlightsPage() {

@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 	title: "Payment in China — Alipay, WeChat Pay & Cash Guide | China Travel Status",
 	description:
 		"How to pay in China as a foreign tourist. Set up Alipay and WeChat Pay, use cash, and understand card acceptance.",
+	alternates: {
+		canonical: "/payment",
+	},
 };
 
 export default async function PaymentPage() {

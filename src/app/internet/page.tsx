@@ -14,6 +14,9 @@ export const metadata: Metadata = {
 	title: "Internet in China — eSIM & App Guide | China Travel Status",
 	description:
 		"What's blocked in China, which eSIM to use, essential apps to download, and how to stay connected as a tourist.",
+	alternates: {
+		canonical: "/internet",
+	},
 };
 
 export default function InternetPage() {

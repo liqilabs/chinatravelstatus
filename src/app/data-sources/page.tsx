@@ -7,6 +7,9 @@ export const metadata: Metadata = {
 	title: "Data Sources | China Travel Status",
 	description:
 		"How China Travel Status uses official and verified sources for visa, payment, internet, transport, and travel updates.",
+	alternates: {
+		canonical: "/data-sources",
+	},
 };
 
 export default function DataSourcesPage() {

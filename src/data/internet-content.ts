@@ -1,3 +1,5 @@
+export const INTERNET_CONTENT_UPDATED_AT = "2026-03-11";
+
 export const internetContent = {
 	quickAnswer: [
 		"Use a travel eSIM (not a local Chinese SIM) — your traffic bypasses China's firewall, so most blocked apps like Google and WhatsApp usually work",

@@ -25,7 +25,11 @@ export function SiteFooter() {
 							</div>
 							<p className="mt-2 max-w-xl type-caption text-text-secondary">
 								Structured travel guidance for foreign visitors planning entry,
-								payment, internet, and transport in China.
+								payment, internet, and transport in China. Browse{" "}
+								<Link href="/visa" className="text-primary-600 hover:text-primary-700">
+									country visa guides
+								</Link>{" "}
+								for passport-specific entry rules.
 							</p>
 						</div>
 
