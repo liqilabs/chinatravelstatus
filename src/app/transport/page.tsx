@@ -78,18 +78,6 @@ export default function TransportPage() {
 						</div>
 					))}
 				</div>
-				<div className="mt-4 space-y-3">
-					<TrustMetadata
-						metadata={transportContent.trust.didiSupport.metadata}
-						claimLabel={transportContent.trust.didiSupport.label}
-						title={null}
-					/>
-					<TrustMetadata
-						metadata={transportContent.trust.taxiTips.metadata}
-						claimLabel={transportContent.trust.taxiTips.label}
-						title={null}
-					/>
-				</div>
 			</SectionCard>
 
 			<SectionCard title="Airport Transfers">

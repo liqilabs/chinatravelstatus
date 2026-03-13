@@ -57,9 +57,9 @@ export default function DataSourcesPage() {
 					</li>
 					<li>
 						Payment, internet, transport, flights, and hotels detail pages now
-						show per-claim source metadata. Maintained guidance uses sources,
-						last-verified date, and scope; live quote widgets show sources and
-						update time.
+						show source metadata on selected high-value claims rather than every
+						row. When shown, maintained guidance uses sources, last-verified
+						date, and scope.
 					</li>
 					<li>
 						The updates archive explains when items are based on official

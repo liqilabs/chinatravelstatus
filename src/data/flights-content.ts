@@ -10,34 +10,14 @@ import {
 
 export const FLIGHTS_CONTENT_UPDATED_AT = "2026-03-11";
 
-const googleFlightsSources: TrustSource[] = [
-	urlBackedSource("Google Flights product page", "https://www.google.com/travel/flights"),
-	recordBackedSource("China Travel Status flight-platform review record FL-GFL-2026-03-11"),
-];
-
-const skyscannerSources: TrustSource[] = [
-	urlBackedSource("Skyscanner flights search page", "https://www.skyscanner.com/flights"),
-	recordBackedSource("China Travel Status flight-platform review record FL-SKY-2026-03-11"),
-];
-
-const tripComSources: TrustSource[] = [
-	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
-	recordBackedSource("China Travel Status flight-platform review record FL-TRP-2026-03-11"),
-];
-
 const platformSuitabilitySources: TrustSource[] = [
 	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
 	recordBackedSource("China Travel Status foreign-passport platform review record FL-SUIT-2026-03-11"),
 ];
 
 const routeSources: TrustSource[] = [
-	urlBackedSource("Air China route map", "https://www.airchina.us/US/GB/info-and-services/route-map/"),
+	urlBackedSource("Air China destination guide", "https://www.airchina.com.cn/en/info/travel-preparation/destination-guide/"),
 	recordBackedSource("China Travel Status route-pattern review record FL-ROUTE-2026-03-11"),
-];
-
-const airportSources: TrustSource[] = [
-	recordBackedSource("China Travel Status airport review record FL-AIRPORT-2026-03-11"),
-	recordBackedSource("China Travel Status gateway coverage batch FL-AIRPORT-BATCH-2026-03-11"),
 ];
 
 const arrivalSources: TrustSource[] = [
@@ -75,44 +55,18 @@ export const flightsContent = {
 			url: "https://www.google.com/travel/flights",
 			domain: "google.com",
 			description: "Search and compare prices across airlines. Useful fare calendar and price tracking. Redirects to airline or OTA to complete booking.",
-			trust: {
-				label: "Google Flights recommendation basis",
-				metadata: maintained(
-					"platform_rule",
-					googleFlightsSources,
-					"Fare search and comparison for flights to China",
-					"Useful for search and price tracking, but it does not complete most bookings itself.",
-				),
-			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Skyscanner",
 			url: "https://www.skyscanner.com/flights",
 			domain: "skyscanner.com",
 			description: "Compare fares across multiple booking sites. Flexible date search helps find the cheapest travel window. Redirects to provider for booking.",
-			trust: {
-				label: "Skyscanner recommendation basis",
-				metadata: maintained(
-					"platform_rule",
-					skyscannerSources,
-					"Comparing OTA and airline fares across multiple sellers",
-					"Useful for price comparison, but final booking quality still depends on the seller you choose.",
-				),
-			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Trip.com",
 			url: "https://www.trip.com/flights/",
 			domain: "trip.com",
 			description: "Book directly — strong coverage for China routes and domestic flights. Accepts international credit cards.",
-			trust: {
-				label: "Trip.com recommendation basis",
-				metadata: maintained(
-					"platform_rule",
-					tripComSources,
-					"Direct booking coverage for China routes and domestic flights",
-				),
-			} satisfies TrustVerificationItem,
 		},
 	],
 	bookingTips: [
@@ -170,14 +124,6 @@ export const flightsContent = {
 				routeSources,
 				"Representative nonstop route patterns by major region",
 				"These are planning examples, not a live schedule feed.",
-			),
-		} satisfies TrustVerificationItem,
-		majorAirports: {
-			label: "Major airport and gateway planning guidance",
-			metadata: maintained(
-				"maintained_practical_guidance",
-				airportSources,
-				"Which airports function as the main international gateways for trip planning",
 			),
 		} satisfies TrustVerificationItem,
 		arrivalGuide: {

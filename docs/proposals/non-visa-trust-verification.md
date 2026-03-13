@@ -3,6 +3,8 @@
 > 专项 proposal，已完成 review 并同步到核心文档。
 >
 > Doc role: proposal archive. Source-of-truth decisions have been folded into `docs/PRD.md` and `docs/ui-design-system.md`.
+>
+> Historical note: the current MVP pages use selective visible trust blocks for chosen high-value claims rather than exhaustive per-claim UI coverage.
 
 **Version:** 1.2  
 **Date:** 2026-03-13  

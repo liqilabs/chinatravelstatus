@@ -1,6 +1,5 @@
 import {
 	type NonVisaTrustMetadata,
-	type TrustVerificationItem,
 	VERIFICATION_SCOPE_LABELS,
 } from "@/data/non-visa-trust";
 
@@ -73,127 +72,34 @@ export function TrustMetadata({
 					<p className="type-caption font-medium text-text-primary">{claimLabel}</p>
 				) : null}
 
-				<div>
-					<p className="type-caption text-text-secondary">Sources</p>
-					<ul className="mt-1 space-y-1">
-						{metadata.sources.map((source) => (
-							<li
-								key={`${source.kind}-${source.label}`}
-								className="type-caption text-text-primary"
-							>
-								{source.kind === "url" ? (
-									<a
-										href={source.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="text-primary-600 hover:underline"
-									>
-										{source.label}
-									</a>
-								) : (
-									<span>{source.label}</span>
-								)}
-							</li>
-						))}
-					</ul>
-				</div>
+				{metadata.sources.length > 0 ? (
+					<div>
+						<p className="type-caption text-text-secondary">Sources</p>
+						<ul className="mt-1 space-y-1">
+							{metadata.sources.map((source) => (
+								<li
+									key={`${source.kind}-${source.label}`}
+									className="type-caption text-text-primary"
+								>
+									{source.kind === "url" ? (
+										<a
+											href={source.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="text-primary-600 hover:underline"
+										>
+											{source.label}
+										</a>
+									) : (
+										<span>{source.label}</span>
+									)}
+								</li>
+							))}
+						</ul>
+					</div>
+				) : null}
 
 				{renderMetadataFields(metadata)}
-			</div>
-		</section>
-	);
-}
-
-export function TrustMetadataGroup({
-	items,
-	title = "Source and verification",
-	variant = "compact",
-}: {
-	items: readonly TrustVerificationItem[];
-	title?: string | null;
-	variant?: "compact" | "boxed";
-}) {
-	if (items.length === 0) {
-		return null;
-	}
-
-	const firstSources = items[0].metadata.sources;
-	const canShareSources = items.every(
-		(item) =>
-			item.metadata.sources.length === firstSources.length &&
-			item.metadata.sources.every((source, index) => {
-				const first = firstSources[index];
-				if (!first || source.kind !== first.kind || source.label !== first.label) {
-					return false;
-				}
-
-				if (source.kind === "record" && first.kind === "record") {
-					return true;
-				}
-
-				if (source.kind === "url" && first.kind === "url") {
-					return source.url === first.url;
-				}
-
-				return false;
-			}),
-	);
-
-	if (!canShareSources) {
-		return (
-			<>
-				{items.map((item, index) => (
-					<TrustMetadata
-						key={item.label}
-						metadata={item.metadata}
-						claimLabel={item.label}
-						title={index === 0 ? title : null}
-						variant={variant}
-					/>
-				))}
-			</>
-		);
-	}
-
-	const rootClassName = buildRootClassName(variant);
-	const contentClassName =
-		variant === "boxed" ? "mt-2 space-y-3" : title ? "mt-2 space-y-3" : "space-y-3";
-
-	return (
-		<section data-trust-variant={variant} className={rootClassName}>
-			{title ? <h3 className="type-kicker text-text-secondary">{title}</h3> : null}
-
-			<div className={contentClassName}>
-				<div>
-					<p className="type-caption text-text-secondary">Sources</p>
-					<ul className="mt-1 space-y-1">
-						{firstSources.map((source) => (
-							<li key={`${source.kind}-${source.label}`} className="type-caption text-text-primary">
-								{source.kind === "url" ? (
-									<a
-										href={source.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="text-primary-600 hover:underline"
-									>
-										{source.label}
-									</a>
-								) : (
-									<span>{source.label}</span>
-								)}
-							</li>
-						))}
-					</ul>
-				</div>
-
-				<div className="space-y-3">
-					{items.map((item) => (
-						<div key={item.label} className="space-y-2 border-t border-border pt-3 first:border-t-0 first:pt-0">
-							<p className="type-caption font-medium text-text-primary">{item.label}</p>
-							{renderMetadataFields(item.metadata)}
-						</div>
-					))}
-				</div>
 			</div>
 		</section>
 	);

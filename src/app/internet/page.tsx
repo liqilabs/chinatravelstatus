@@ -6,10 +6,7 @@ import { IntroCallout } from "@/components/content/IntroCallout";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { StepList } from "@/components/content/StepList";
-import {
-	TrustMetadata,
-	TrustMetadataGroup,
-} from "@/components/content/TrustMetadata";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -41,10 +38,6 @@ export default function InternetPage() {
 					Status on local mainland Chinese networks. With a roaming eSIM, most blocked services usually remain accessible.
 				</p>
 				<StatusGrid items={internetContent.blockedServices} />
-				<TrustMetadata
-					metadata={internetContent.trust.blockedServices.metadata}
-					claimLabel={internetContent.trust.blockedServices.label}
-				/>
 			</SectionCard>
 
 			<SectionCard title="Why eSIM Roaming Works">
@@ -80,13 +73,6 @@ export default function InternetPage() {
 				<p className="mt-3 type-caption text-text-secondary">
 					Prices checked {internetContent.esimLastVerified}. Visit provider sites for current plans.
 				</p>
-				<TrustMetadataGroup
-					title={null}
-					items={[
-						internetContent.trust.topRecommendation,
-						internetContent.trust.esimComparison,
-					]}
-				/>
 			</SectionCard>
 
 			<SectionCard title="eSIM Setup Guide">
@@ -117,10 +103,6 @@ export default function InternetPage() {
 						</div>
 					))}
 				</div>
-				<TrustMetadata
-					metadata={internetContent.trust.recommendedApps.metadata}
-					claimLabel={internetContent.trust.recommendedApps.label}
-				/>
 			</SectionCard>
 
 			<SectionCard title="Offline Preparation">

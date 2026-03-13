@@ -22,26 +22,6 @@ const registrationPolicySources: TrustSource[] = [
 	recordBackedSource("China Travel Status hotel-policy review record HT-POL-2026-03-11"),
 ];
 
-const foreignGuestWarningSources: TrustSource[] = [
-	recordBackedSource("China Travel Status property-check review record HT-WARN-2026-03-11"),
-	recordBackedSource("China Travel Status foreign-guest experience batch HT-GUEST-BATCH-2026-03-11"),
-];
-
-const tripComSources: TrustSource[] = [
-	urlBackedSource("Trip.com hotels booking page", "https://www.trip.com/hotels/"),
-	recordBackedSource("China Travel Status hotel-platform review record HT-TRP-2026-03-11"),
-];
-
-const bookingSources: TrustSource[] = [
-	urlBackedSource("Booking.com China accommodation page", "https://www.booking.com/country/cn.html"),
-	recordBackedSource("China Travel Status hotel-platform review record HT-BKG-2026-03-11"),
-];
-
-const agodaSources: TrustSource[] = [
-	urlBackedSource("Agoda China hotels page", "https://www.agoda.com/country/china.html"),
-	recordBackedSource("China Travel Status hotel-platform review record HT-AGO-2026-03-11"),
-];
-
 const maintained = (
 	verificationScope: MaintainedTrustMetadata["verificationScope"],
 	sources: TrustSource[],
@@ -70,42 +50,18 @@ export const hotelsContent = {
 			url: "https://www.trip.com/hotels/",
 			domain: "trip.com",
 			description: "Usually the easiest booking option for many foreign travelers in China, with English support and international card payment.",
-			trust: {
-				label: "Trip.com recommendation basis",
-				metadata: maintained(
-					"platform_rule",
-					tripComSources,
-					"English-friendly booking flow and international-card support",
-				),
-			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Booking.com",
 			url: "https://www.booking.com/country/cn.html",
 			domain: "booking.com",
 			description: "Good selection in major cities. Often easier to find foreign-guest-friendly properties here, especially with free cancellation.",
-			trust: {
-				label: "Booking.com recommendation basis",
-				metadata: maintained(
-					"platform_rule",
-					bookingSources,
-					"Global hotel inventory and easier foreign-guest filtering in major cities",
-				),
-			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Agoda",
 			url: "https://www.agoda.com/country/china.html",
 			domain: "agoda.com",
 			description: "Strong in Asia-Pacific. Useful for price comparison on mid-range hotels and flexible booking options.",
-			trust: {
-				label: "Agoda recommendation basis",
-				metadata: maintained(
-					"platform_rule",
-					agodaSources,
-					"Asia-focused pricing and flexible booking comparisons",
-				),
-			} satisfies TrustVerificationItem,
 		},
 	],
 	checkInGuide: [
@@ -144,15 +100,6 @@ export const hotelsContent = {
 				"official_policy",
 				registrationPolicySources,
 				"Hotels and hosts registering foreign guests",
-			),
-		} satisfies TrustVerificationItem,
-		foreignGuestWarning: {
-			label: "Practical warning on foreign-passport check-in",
-			metadata: maintained(
-				"maintained_practical_guidance",
-				foreignGuestWarningSources,
-				"Why some properties still mishandle foreign-passport check-in",
-				"This is maintained practice guidance and does not mean every property on a platform will accept foreign guests.",
 			),
 		} satisfies TrustVerificationItem,
 	},

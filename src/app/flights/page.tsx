@@ -51,11 +51,6 @@ export default function FlightsPage() {
 							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>
-							<TrustMetadata
-								metadata={p.trust.metadata}
-								claimLabel={p.trust.label}
-								title={null}
-							/>
 						</div>
 					))}
 				</div>
@@ -134,10 +129,6 @@ export default function FlightsPage() {
 						</p>
 					))}
 				</div>
-				<TrustMetadata
-					metadata={flightsContent.trust.majorAirports.metadata}
-					claimLabel={flightsContent.trust.majorAirports.label}
-				/>
 			</SectionCard>
 
 			<SectionCard title="Arriving at the Airport">
