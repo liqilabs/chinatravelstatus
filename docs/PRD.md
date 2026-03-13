@@ -2,7 +2,7 @@
 
 > The guide for foreigners visiting China
 
-**Version:** 1.4
+**Version:** 1.6
 **Date:** 2026-03-13
 **Status:** Draft
 
@@ -413,6 +413,71 @@ Source: Ministry of Foreign Affairs | Verified: 2026-03-01
 
 ---
 
+### 3.2A Non-Visa Trust Verification
+
+**Priority:** P1
+**Applies to:** `/payment`, `/internet`, `/transport`, `/flights`, `/hotels`
+
+The 5 non-visa modules must reach visa-level trust transparency for their key traveler-facing claims. They do not need to reuse the visa data structure, but they must expose the same minimum trust signals on detail pages so users can tell what is policy, what is a platform rule, and what is maintained practical guidance.
+
+#### Minimum Definition
+
+Every key maintained claim shown on a non-visa detail page must include:
+
+- `sources` supporting `1..n` sources
+- `lastVerified`
+- `verificationScope`
+
+Live quote data is a separate case. It must expose `source attribution` plus `updatedAt`, and it must not be mislabeled as a manually verified claim.
+
+#### Verification Scope Enum
+
+`verificationScope` is a closed enum. Stored values and display labels are fixed:
+
+| Stored value | Display label | Meaning | Examples |
+|--------------|---------------|---------|----------|
+| `official_policy` | `Official policy` | Government, regulator, or official operator policy | cash legal-tender rule, accommodation registration policy |
+| `platform_rule` | `Platform rule` | Platform, operator, or product rule/feature claim | Alipay foreign-card support, 12306 foreign-passport booking flow, Trip.com passport handling |
+| `maintained_practical_guidance` | `Maintained practical guidance` | Manual, traceable traveler guidance based on observed practice or repeated maintenance review | taxi payment tips, foreign-guest acceptance warning, top recommendation rationale |
+
+#### Coverage by Module
+
+| Module | Minimum trust-verification coverage |
+|--------|------------------------------------|
+| `Payment` | Alipay, WeChat Pay, cash, foreign-card acceptance, exchange-rate basis claim, live exchange-rate quote metadata |
+| `Internet` | blocked services, working alternatives, eSIM comparison, top recommendation |
+| `Transport` | 12306, metro, DiDi, taxi, domestic-flight booking |
+| `Flights` | recommendation basis for each listed platform, foreign-passport suitability |
+| `Hotels` | foreign-guest acceptance warning, recommendation basis for each listed platform |
+
+#### Display Rules
+
+- Homepage first-screen cards and homepage summary panels keep only verdicts, key conditions, and CTAs. Do not render full source blocks in homepage card bodies.
+- Detail pages must show trust metadata next to the relevant claim. Maintained claims use `sources + lastVerified + verificationScope`. Live quotes use `sources + updatedAt`.
+- Source attribution supports `1..n` sources per claim. A footer-only citation list is not sufficient.
+- Do not use a generic `Verified` badge or any black-box trust score in place of explicit trust metadata.
+- Do not present maintained practical guidance as if it were official policy.
+- When one section mixes official policy and real-world practice, show them as separate claims or separate trust rows.
+
+#### Granularity Examples
+
+- `Payment`: Alipay foreign-card support, cash legal-tender rule, foreign-card scene warning, and exchange-rate basis claim each need their own metadata row; the live exchange-rate quote uses separate quote metadata.
+- `Internet`: a blocked-services list may share one maintained-guidance row if it is presented as one maintained list; the top eSIM recommendation needs its own separate metadata row.
+- `Transport`: 12306 foreign-passport booking and taxi payment tips must not share one mixed trust row.
+- `Flights`: each recommended platform row needs its own recommendation-basis metadata; a generic page-level block is insufficient.
+- `Hotels`: the official foreign-guest registration policy and the practical warning about individual properties must render as separate claims with separate metadata.
+
+#### Acceptance Criteria
+
+- `Payment / Internet / Transport / Flights / Hotels` each have a clear trust-verification treatment on their detail pages
+- Users can distinguish `Official policy`, `Platform rule`, and `Maintained practical guidance`
+- Each key traveler-facing claim has a traceable source
+- Maintained claims have `lastVerified`; live quotes have `updatedAt`
+- Pages do not collapse unrelated claims into one generic trust block when separate claims are shown
+- Homepage information density stays within the existing card constraints
+
+---
+
 ### 3.3 Flights Panel
 
 **Priority:** P1
@@ -443,6 +508,13 @@ Full guide covering:
 - Direct flight routes from major countries
 - Airline overview (major carriers vs budget)
 - Airport arrival guide (immigration, customs)
+
+#### Trust Verification Requirements
+
+- Each recommended platform must explain why it is recommended and whether it is suitable for foreign-passport travelers
+- Recommendation rationale should normally use `platform_rule` or `maintained_practical_guidance`; only use `official_policy` when the claim actually comes from an official authority
+- Recommendation criteria and passport-suitability notes may each cite `1..n` sources
+- The detail page must surface source attribution and `lastVerified` for recommendation criteria and passport-suitability notes
 
 **SEO Target Keywords:**
 - `flights to china`
@@ -489,6 +561,13 @@ Full guide covering:
 - Hotel check-in process with foreign passport
 - Tipping culture (not expected in China)
 
+#### Trust Verification Requirements
+
+- Separate official accommodation-registration policy from the practical warning that some properties still fail foreign-passport check-in
+- Platform recommendation rationale and foreign-guest-acceptance warnings must each surface source attribution, `lastVerified`, and `verificationScope`
+- Official policy, platform recommendation criteria, and maintained practical warnings may each cite `1..n` sources
+- Never generalize a platform-level recommendation into a property-level guarantee
+
 **SEO Target Keywords:**
 - `hotels in china for foreigners`
 - `can foreigners stay in any hotel in china`
@@ -515,11 +594,15 @@ Full guide covering:
 | Live exchange rate | Number | 1 USD = ¥7.23 |
 | Rate update time | Timestamp | Updated 5 min ago |
 
-#### Data Sources
+#### Data Sources and Trust Verification
 
-- Exchange rate: Free API (ExchangeRate-API or similar)
-- Payment status: Manual maintenance (changes infrequently)
-- Card support: Manual maintenance
+- Exchange-rate quote: Free API (ExchangeRate-API or similar)
+- Live exchange-rate quote metadata must show `sources + updatedAt`; this is dynamic quote metadata, not a maintained-claim trust row
+- Exchange-rate basis claim, if shown in copy such as "reference rate used for examples" or "USD baseline used in comparisons", must show `sources + lastVerified + verificationScope`
+- Payment status: Manual maintenance with source attribution, `lastVerified`, and `verificationScope`
+- Card support: Manual maintenance with source attribution, `lastVerified`, and `verificationScope`
+- Cash guidance must separate the official RMB acceptance rule from practical merchant-acceptance patterns
+- Do not present scene-based manual guidance as if it were an official platform or bank policy
 
 #### Detail Page: `/payment`
 
@@ -529,6 +612,12 @@ Full guide covering:
 - Where cash is still needed
 - ATM withdrawal tips
 - Common payment scenarios and solutions
+
+#### Trust Verification Requirements
+
+- Alipay, WeChat Pay, cash, foreign-card acceptance, and exchange-rate basis claim each need an explicit maintained-claim trust-verification treatment
+- The live exchange-rate quote is a dynamic quote and uses `sources + updatedAt`, not `lastVerified`
+- When a section combines official policy and traveler practice, show them as separate trust rows instead of one blended claim
 
 **SEO Target Keywords:**
 - `can foreigners use alipay`
@@ -575,6 +664,12 @@ Full guide covering:
 - Essential China apps every tourist should download
 - Offline tips (downloading maps, translation packs)
 
+#### Trust Verification Requirements
+
+- Blocked-services and working-alternatives claims are `maintained_practical_guidance` unless backed by an official operator or platform announcement
+- eSIM comparison rows and the top recommendation must show source attribution, `lastVerified`, and the basis for the recommendation
+- Do not imply that a manually maintained recommendation is an official telecom guarantee
+
 **SEO Target Keywords:**
 - `internet in china for tourists`
 - `best esim for china`
@@ -604,6 +699,12 @@ Full guide covering:
 - Using DiDi (Chinese Uber)
 - Airport transportation options
 - Practical tips for getting around
+
+#### Trust Verification Requirements
+
+- 12306, metro, DiDi, taxi, and domestic-flight-booking claims must each expose source attribution, `lastVerified`, and `verificationScope`
+- Separate operator or platform feature claims from maintained practical tips such as payment friction or onboarding workarounds
+- Do not collapse city-level variability into an unlabeled nationwide rule
 
 **SEO Target Keywords:**
 - `china high speed rail foreigner`
@@ -706,6 +807,7 @@ Each dashboard panel has a corresponding detail page:
 
 Detail pages should contain:
 - Enough structured sections to answer the user's decision questions clearly; no fixed word-count target
+- Visible trust verification metadata for the page's key traveler-facing claims: `1..n` sources plus `lastVerified` and `verificationScope` for maintained claims, or `updatedAt` for live quotes
 - Step-by-step guides with visual aids
 - FAQ sections (for featured snippets)
 - Internal links between related pages
@@ -734,6 +836,15 @@ URL note:
 **User-Generated Signals (Future)**
 - Community-reported status updates
 - "Is this still accurate?" feedback buttons
+
+### 6.1A Trust Metadata Rule
+
+- Visa and non-visa modules may use different internal storage shapes
+- However, all key traveler-facing maintained claims in `Visa`, `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels` must preserve traceable `sources`, `lastVerified`, and `verificationScope`
+- `sources` supports `1..n` sources per claim
+- `verificationScope` is a closed enum with exactly 3 stored values: `official_policy`, `platform_rule`, `maintained_practical_guidance`
+- Dynamic live quotes may use `updatedAt` instead of `lastVerified` when they are not maintained claims
+- Derived recommendations such as "best platform" or "top recommendation" must not be stored as unsupported raw facts; the factual basis must remain traceable
 
 ### 6.2 Data Update Frequency
 
@@ -801,6 +912,7 @@ This section defines scope buckets and phase boundaries for the product.
 - [ ] Transport Status panel + `/transport` detail page
 - [ ] Live Updates feed + `/updates` archive
 - [ ] Global shell alignment: shared header/footer with trust-oriented footer content
+- [ ] Non-visa trust verification across `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`: `sources` + `lastVerified` + `verificationScope` for maintained claims, plus `updatedAt` for live quotes on detail pages
 - [ ] All countries visa data (~200 countries) with minimum per-country completeness: deterministic verdict, deterministic best method, source attribution, lastVerified, and category-appropriate detail-page coverage
 
 ### Phase 3 — Growth

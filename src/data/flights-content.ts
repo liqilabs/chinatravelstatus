@@ -1,4 +1,94 @@
+import type {
+	MaintainedTrustMetadata,
+	TrustSource,
+	TrustVerificationItem,
+} from "@/data/non-visa-trust";
+
 export const FLIGHTS_CONTENT_UPDATED_AT = "2026-03-11";
+
+const googleFlightsSources: TrustSource[] = [
+	{
+		label: "Google Flights product page",
+		url: "https://www.google.com/travel/flights",
+	},
+	{
+		label: "China Travel Status flight-platform review record FL-GFL-2026-03-11",
+	},
+];
+
+const skyscannerSources: TrustSource[] = [
+	{
+		label: "Skyscanner flights search page",
+		url: "https://www.skyscanner.com",
+	},
+	{
+		label: "China Travel Status flight-platform review record FL-SKY-2026-03-11",
+	},
+];
+
+const tripComSources: TrustSource[] = [
+	{
+		label: "Trip.com flights booking page",
+		url: "https://www.trip.com/flights/",
+	},
+	{
+		label: "China Travel Status flight-platform review record FL-TRP-2026-03-11",
+	},
+];
+
+const platformSuitabilitySources: TrustSource[] = [
+	{
+		label: "Trip.com flights booking page",
+		url: "https://www.trip.com/flights/",
+	},
+	{
+		label: "China Travel Status foreign-passport platform review record FL-SUIT-2026-03-11",
+	},
+];
+
+const routeSources: TrustSource[] = [
+	{
+		label: "Air China route map",
+		url: "https://www.airchina.us/US/GB/info-and-services/route-map/",
+	},
+	{
+		label: "China Travel Status route-pattern review record FL-ROUTE-2026-03-11",
+	},
+];
+
+const airportSources: TrustSource[] = [
+	{
+		label: "Shanghai Pudong Airport transport and airport guide",
+		url: "https://www.shanghai-airport.com/",
+	},
+	{
+		label: "China Travel Status airport review record FL-AIRPORT-2026-03-11",
+	},
+];
+
+const arrivalSources: TrustSource[] = [
+	{
+		label: "National Immigration Administration arrival guidance",
+		url: "https://en.nia.gov.cn/",
+	},
+	{
+		label: "China Travel Status airport-arrival review record FL-ARRIVE-2026-03-11",
+	},
+];
+
+const maintained = (
+	verificationScope: MaintainedTrustMetadata["verificationScope"],
+	sources: TrustSource[],
+	covers?: string,
+	note?: string,
+): MaintainedTrustMetadata => ({
+	kind: "maintained",
+	sources,
+	lastVerified: FLIGHTS_CONTENT_UPDATED_AT,
+	verificationScope,
+	covers,
+	note,
+});
 
 export const flightsContent = {
 	quickAnswer: [
@@ -13,18 +103,44 @@ export const flightsContent = {
 			url: "https://www.google.com/travel/flights",
 			domain: "google.com",
 			description: "Search and compare prices across airlines. Useful fare calendar and price tracking. Redirects to airline or OTA to complete booking.",
+			trust: {
+				label: "Google Flights recommendation basis",
+				metadata: maintained(
+					"platform_rule",
+					googleFlightsSources,
+					"Fare search and comparison for flights to China",
+					"Useful for search and price tracking, but it does not complete most bookings itself.",
+				),
+			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Skyscanner",
 			url: "https://www.skyscanner.com",
 			domain: "skyscanner.com",
 			description: "Compare fares across multiple booking sites. Flexible date search helps find the cheapest travel window. Redirects to provider for booking.",
+			trust: {
+				label: "Skyscanner recommendation basis",
+				metadata: maintained(
+					"platform_rule",
+					skyscannerSources,
+					"Comparing OTA and airline fares across multiple sellers",
+					"Useful for price comparison, but final booking quality still depends on the seller you choose.",
+				),
+			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Trip.com",
 			url: "https://www.trip.com",
 			domain: "trip.com",
 			description: "Book directly — strong coverage for China routes and domestic flights. Accepts international credit cards.",
+			trust: {
+				label: "Trip.com recommendation basis",
+				metadata: maintained(
+					"platform_rule",
+					tripComSources,
+					"Direct booking coverage for China routes and domestic flights",
+				),
+			} satisfies TrustVerificationItem,
 		},
 	],
 	bookingTips: [
@@ -65,6 +181,42 @@ export const flightsContent = {
 		{ city: "Chengdu", airports: "TFU (Tianfu), CTU (Shuangliu)", hub: "Western China", note: "TFU handles most international flights; CTU is mainly domestic" },
 		{ city: "Shenzhen", airports: "SZX (Bao'an)", hub: "Guangdong / Hong Kong gateway", note: "Alternative to Hong Kong; good for Guangdong destinations" },
 	],
+	trust: {
+		passportSuitability: {
+			label: "Foreign-passport suitability for listed booking platforms",
+			metadata: maintained(
+				"maintained_practical_guidance",
+				platformSuitabilitySources,
+				"Why these platforms are the safest default options for foreign-passport travelers",
+				"Suitability guidance is maintained from current platform behavior and support coverage, not from an official border-policy source.",
+			),
+		} satisfies TrustVerificationItem,
+		directRoutes: {
+			label: "Representative direct-route guidance",
+			metadata: maintained(
+				"maintained_practical_guidance",
+				routeSources,
+				"Representative nonstop route patterns by major region",
+				"These are planning examples, not a live schedule feed.",
+			),
+		} satisfies TrustVerificationItem,
+		majorAirports: {
+			label: "Major airport and gateway planning guidance",
+			metadata: maintained(
+				"maintained_practical_guidance",
+				airportSources,
+				"Which airports function as the main international gateways for trip planning",
+			),
+		} satisfies TrustVerificationItem,
+		arrivalGuide: {
+			label: "Airport arrival process guidance",
+			metadata: maintained(
+				"maintained_practical_guidance",
+				arrivalSources,
+				"Typical immigration, baggage, customs, and onward-transfer flow",
+			),
+		} satisfies TrustVerificationItem,
+	},
 	faq: [
 		{
 			question: "What's the cheapest way to fly to China?",

@@ -1,4 +1,103 @@
+import type {
+	MaintainedTrustMetadata,
+	TrustSource,
+	TrustVerificationItem,
+} from "@/data/non-visa-trust";
+
 export const INTERNET_CONTENT_UPDATED_AT = "2026-03-11";
+
+const networkSources: TrustSource[] = [
+	{
+		label: "China Travel Status internet review record NET-BLOCK-2026-03-11",
+	},
+	{
+		label: "China Travel Status local-network availability check batch NET-BLOCK-BATCH-2026-03-11",
+	},
+];
+
+const esimSources: TrustSource[] = [
+	{
+		label: "Airalo China eSIM plans",
+		url: "https://www.airalo.com/china-esim",
+	},
+	{
+		label: "Holafly China eSIM plans",
+		url: "https://www.holafly.com/esim-china",
+	},
+	{
+		label: "Nomad China eSIM plans",
+		url: "https://www.getnomad.app/esim/china",
+	},
+];
+
+const appSources: TrustSource[] = [
+	{
+		label: "Apple App Store app pages and official provider product pages",
+		url: "https://apps.apple.com/",
+	},
+	{
+		label: "China Travel Status app review record NET-APPS-2026-03-11",
+	},
+];
+
+const maintained = (
+	verificationScope: MaintainedTrustMetadata["verificationScope"],
+	sources: TrustSource[],
+	covers?: string,
+	note?: string,
+): MaintainedTrustMetadata => ({
+	kind: "maintained",
+	sources,
+	lastVerified: INTERNET_CONTENT_UPDATED_AT,
+	verificationScope,
+	covers,
+	note,
+});
+
+const internetTrust = {
+	blockedServices: {
+		label: "Blocked and partially available services on local mainland networks",
+		metadata: maintained(
+			"maintained_practical_guidance",
+			networkSources,
+			"Observed service reachability on local mainland networks",
+			"Service availability can change without notice and may vary by network and location.",
+		),
+	} satisfies TrustVerificationItem,
+	esimRoaming: {
+		label: "Roaming eSIM practical outcome",
+		metadata: maintained(
+			"maintained_practical_guidance",
+			esimSources,
+			"Why roaming eSIMs usually keep common foreign apps working",
+		),
+	} satisfies TrustVerificationItem,
+	esimComparison: {
+		label: "eSIM comparison table",
+		metadata: maintained(
+			"platform_rule",
+			esimSources,
+			"Published plan sizes, durations, and prices from the listed providers",
+		),
+	} satisfies TrustVerificationItem,
+	topRecommendation: {
+		label: "Recommended starting eSIM option",
+		metadata: maintained(
+			"maintained_practical_guidance",
+			esimSources,
+			"Best starting point for typical short tourist trips",
+			"This is a maintained recommendation based on current entry-level plan value, not a provider guarantee.",
+		),
+	} satisfies TrustVerificationItem,
+	recommendedApps: {
+		label: "Recommended apps for foreign visitors",
+		metadata: maintained(
+			"maintained_practical_guidance",
+			appSources,
+			"Commonly useful apps for navigation, ride-hailing, payments, and travel booking",
+		),
+	} satisfies TrustVerificationItem,
+} as const;
 
 export const internetContent = {
 	quickAnswer: [
@@ -45,6 +144,11 @@ export const internetContent = {
 		{ cells: ["Nomad", "1 GB", "7 days", "from $4"], domain: "getnomad.app", url: "https://www.getnomad.app/esim/china" },
 	],
 	esimLastVerified: "2026-03",
+	topRecommendation: {
+		title: "Best starting point",
+		description:
+			"Airalo's small China plan is the simplest starting option for most short trips if you want a low-cost roaming eSIM before arrival.",
+	},
 	recommendedApps: [
 		{
 			name: "Amap (高德地图)",
@@ -84,6 +188,7 @@ export const internetContent = {
 		"Download a translation app with offline language packs",
 		"Save emergency contacts: police (110), ambulance (120), fire (119)",
 	],
+	trust: internetTrust,
 	faq: [
 		{
 			question: "Do I need a VPN in China?",

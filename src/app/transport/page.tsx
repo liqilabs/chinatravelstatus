@@ -7,6 +7,7 @@ import { SectionCard } from "@/components/content/SectionCard";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { StepList } from "@/components/content/StepList";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 
@@ -38,6 +39,10 @@ export default function TransportPage() {
 
 			<SectionCard title="How to Book High-Speed Rail">
 				<StepList steps={transportContent.railBookingSteps} />
+				<TrustMetadata
+					metadata={transportContent.trust.railBooking.metadata}
+					claimLabel={transportContent.trust.railBooking.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Metro in Major Cities">
@@ -52,6 +57,10 @@ export default function TransportPage() {
 						city.commonOptions,
 						city.notes,
 					])}
+				/>
+				<TrustMetadata
+					metadata={transportContent.trust.metroAccess.metadata}
+					claimLabel={transportContent.trust.metroAccess.label}
 				/>
 			</SectionCard>
 
@@ -69,6 +78,16 @@ export default function TransportPage() {
 						</div>
 					))}
 				</div>
+				<div className="mt-4 space-y-3">
+					<TrustMetadata
+						metadata={transportContent.trust.didiSupport.metadata}
+						claimLabel={transportContent.trust.didiSupport.label}
+					/>
+					<TrustMetadata
+						metadata={transportContent.trust.taxiTips.metadata}
+						claimLabel={transportContent.trust.taxiTips.label}
+					/>
+				</div>
 			</SectionCard>
 
 			<SectionCard title="Airport Transfers">
@@ -85,6 +104,21 @@ export default function TransportPage() {
 						</div>
 					))}
 				</div>
+			</SectionCard>
+
+			<SectionCard title="Domestic Flights Inside China">
+				<ul className="space-y-2">
+					{transportContent.domesticFlightsGuide.map((tip) => (
+						<li key={tip} className="type-body flex gap-2 text-text-primary">
+							<span className="shrink-0 text-text-secondary">•</span>
+							{tip}
+						</li>
+					))}
+				</ul>
+				<TrustMetadata
+					metadata={transportContent.trust.domesticFlights.metadata}
+					claimLabel={transportContent.trust.domesticFlights.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Practical Tips">

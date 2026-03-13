@@ -1,4 +1,119 @@
+import type {
+	MaintainedTrustMetadata,
+	TrustSource,
+	TrustVerificationItem,
+} from "@/data/non-visa-trust";
+
 export const TRANSPORT_CONTENT_UPDATED_AT = "2026-03-11";
+
+const railwaySources: TrustSource[] = [
+	{
+		label: "China Railway 12306 English booking channels",
+		url: "https://www.12306.cn/en/index.html",
+	},
+	{
+		label: "Trip.com train booking help",
+		url: "https://www.trip.com/trains/",
+	},
+];
+
+const metroSources: TrustSource[] = [
+	{
+		label: "China Travel Status metro review record TR-METRO-2026-03-11",
+	},
+	{
+		label: "Beijing Subway English guide",
+		url: "https://www.bjsubway.com/en/",
+	},
+];
+
+const didiSources: TrustSource[] = [
+	{
+		label: "DiDi rider product pages",
+		url: "https://www.didiglobal.com/",
+	},
+	{
+		label: "China Travel Status ride-hailing review record TR-DIDI-2026-03-11",
+	},
+];
+
+const taxiSources: TrustSource[] = [
+	{
+		label: "China Travel Status taxi review record TR-TAXI-2026-03-11",
+	},
+	{
+		label: "Beijing Capital Airport taxi guide",
+		url: "https://www.bcia.com.cn/",
+	},
+];
+
+const domesticFlightSources: TrustSource[] = [
+	{
+		label: "Trip.com flights booking page",
+		url: "https://www.trip.com/flights/",
+	},
+	{
+		label: "China Travel Status domestic-flight review record TR-FLT-2026-03-11",
+	},
+];
+
+const maintained = (
+	verificationScope: MaintainedTrustMetadata["verificationScope"],
+	sources: TrustSource[],
+	covers?: string,
+	note?: string,
+): MaintainedTrustMetadata => ({
+	kind: "maintained",
+	sources,
+	lastVerified: TRANSPORT_CONTENT_UPDATED_AT,
+	verificationScope,
+	covers,
+	note,
+});
+
+const transportTrust = {
+	railBooking: {
+		label: "12306 and Trip.com foreign-passport rail booking",
+		metadata: maintained(
+			"platform_rule",
+			railwaySources,
+			"Foreign-passport ticket booking and passport matching requirements",
+		),
+	} satisfies TrustVerificationItem,
+	metroAccess: {
+		label: "Metro access in major cities",
+		metadata: maintained(
+			"maintained_practical_guidance",
+			metroSources,
+			"Typical foreign-card, QR, and ticket-machine options by major city",
+			"City-level payment and gate access can change, so this is maintained guidance rather than a nationwide operator guarantee.",
+		),
+	} satisfies TrustVerificationItem,
+	didiSupport: {
+		label: "DiDi foreign-visitor usability",
+		metadata: maintained(
+			"platform_rule",
+			didiSources,
+			"English interface and app-based fare estimate workflow",
+		),
+	} satisfies TrustVerificationItem,
+	taxiTips: {
+		label: "Street-taxi practical payment and communication tips",
+		metadata: maintained(
+			"maintained_practical_guidance",
+			taxiSources,
+			"Typical friction points with cash, mobile payment, and destination communication",
+		),
+	} satisfies TrustVerificationItem,
+	domesticFlights: {
+		label: "Domestic-flight booking with foreign passports",
+		metadata: maintained(
+			"platform_rule",
+			domesticFlightSources,
+			"Booking-channel suitability and passport-entry expectations",
+		),
+	} satisfies TrustVerificationItem,
+} as const;
 
 export const transportContent = {
 	quickAnswer: [
@@ -73,12 +188,18 @@ export const transportContent = {
 				"Often cheaper than airport taxis, but pickup points can be harder to find at very large airports. Follow app signs carefully.",
 		},
 	],
+	domesticFlightsGuide: [
+		"Use Trip.com or the airline's own site if you need a simpler foreign-passport booking flow inside China.",
+		"Enter your passport details exactly as shown on your document and keep the same document for check-in.",
+		"International cards usually work on Trip.com, but budget carrier payment options can vary by airline.",
+	],
 	practicalTips: [
 		"Save your hotel name and address in Chinese characters before landing.",
 		"During major holidays, book intercity trains and flights as early as possible.",
 		"Large stations require passport checks and security screening, so arrive earlier than you would in Europe or North America.",
 		"Keep one backup payment method ready in case a kiosk or transit gate rejects your foreign card.",
 	],
+	trust: transportTrust,
 	faq: [
 		{
 			question: "Can foreigners book high-speed rail tickets in China?",

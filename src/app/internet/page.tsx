@@ -6,6 +6,7 @@ import { IntroCallout } from "@/components/content/IntroCallout";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { StepList } from "@/components/content/StepList";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -37,6 +38,10 @@ export default function InternetPage() {
 					Status on local mainland Chinese networks. With a roaming eSIM, most blocked services usually remain accessible.
 				</p>
 				<StatusGrid items={internetContent.blockedServices} />
+				<TrustMetadata
+					metadata={internetContent.trust.blockedServices.metadata}
+					claimLabel={internetContent.trust.blockedServices.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Why eSIM Roaming Works">
@@ -48,9 +53,25 @@ export default function InternetPage() {
 						</li>
 					))}
 				</ul>
+				<TrustMetadata
+					metadata={internetContent.trust.esimRoaming.metadata}
+					claimLabel={internetContent.trust.esimRoaming.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="eSIM Options for China">
+				<div className="rounded-xl border border-primary-200 bg-primary-50 p-4">
+					<p className="type-kicker text-primary-700">
+						{internetContent.topRecommendation.title}
+					</p>
+					<p className="mt-1 type-body text-text-primary">
+						{internetContent.topRecommendation.description}
+					</p>
+				</div>
+				<TrustMetadata
+					metadata={internetContent.trust.topRecommendation.metadata}
+					claimLabel={internetContent.trust.topRecommendation.label}
+				/>
 				<ComparisonTable
 					headers={["Provider", "Data", "Duration", "Price"]}
 					rows={internetContent.esimComparison.map((e) => e.cells)}
@@ -60,6 +81,10 @@ export default function InternetPage() {
 				<p className="mt-3 type-caption text-text-secondary">
 					Prices checked {internetContent.esimLastVerified}. Visit provider sites for current plans.
 				</p>
+				<TrustMetadata
+					metadata={internetContent.trust.esimComparison.metadata}
+					claimLabel={internetContent.trust.esimComparison.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="eSIM Setup Guide">
@@ -90,6 +115,10 @@ export default function InternetPage() {
 						</div>
 					))}
 				</div>
+				<TrustMetadata
+					metadata={internetContent.trust.recommendedApps.metadata}
+					claimLabel={internetContent.trust.recommendedApps.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Offline Preparation">
