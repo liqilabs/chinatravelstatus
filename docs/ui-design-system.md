@@ -123,8 +123,8 @@ Why Inter:
 
 ### 2.3 Typography Usage Rules
 
-- Long paragraph copy, list items, explanatory text, and default table content use **Body**
-- **Caption** is for supporting detail only: dates, sources, helper notes, last-verified lines, short qualifiers
+- Long paragraph copy, list items, primary explanatory text, and default table content use **Body**
+- **Caption** is for supporting detail only: dates, sources, helper notes, last-verified lines, short qualifiers, and brief section-intro lines that support a heading without carrying core decision content
 - Do not use **Caption** for the main explanatory copy inside detail pages
 - **Kicker** is a compact supporting heading in sentence case; avoid uppercase tracking treatment by default
 - **Badge** is for pills and compact labels only; do not use badge styling for full-line headings

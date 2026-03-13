@@ -156,7 +156,7 @@ export default function DesignSystemPage() {
 					</TypeRow>
 					<TypeRow label="Caption" className="type-caption text-text-secondary">
 						Last verified March 11, 2026. Use for secondary detail, dates, sources,
-						and helper notes only.
+						helper notes, and brief section-intro lines.
 					</TypeRow>
 					<TypeRow label="Kicker" className="type-kicker text-text-secondary">
 						Recent updates
