@@ -428,6 +428,13 @@ Every key maintained claim shown on a non-visa detail page must include:
 - `lastVerified`
 - `verificationScope`
 
+`sources` must be specific enough to trace the claim. Acceptable source targets include a claim-relevant help page, notice, product-detail page, route page, API endpoint, or an identifiable internal maintenance record. A generic site homepage or unrelated root directory is not sufficient unless that root page is itself the exact cited source.
+
+There are only 2 valid source presentation types:
+
+- `url-backed source`: has a public URL and renders as a clickable link. It must resolve directly to the claim-relevant supporting page, notice, help article, route page, product page, or endpoint.
+- `record-backed source`: has no public URL and renders as non-link text or an explicit internal-record reference. It must not be disguised as an external link, and it must never fall back to a homepage or root URL placeholder.
+
 Live quote data is a separate case. It must expose `source attribution` plus `updatedAt`, and it must not be mislabeled as a manually verified claim.
 
 #### Verification Scope Enum
@@ -455,6 +462,10 @@ Live quote data is a separate case. It must expose `source attribution` plus `up
 - Homepage first-screen cards and homepage summary panels keep only verdicts, key conditions, and CTAs. Do not render full source blocks in homepage card bodies.
 - Detail pages must show trust metadata next to the relevant claim. Maintained claims use `sources + lastVerified + verificationScope`. Live quotes use `sources + updatedAt`.
 - Source attribution supports `1..n` sources per claim. A footer-only citation list is not sufficient.
+- Claim-level mapping does not require a standalone boxed sub-card for every claim. When a section contains several repeated rows or platform items, use compact inline trust rows or a lightweight inset evidence pattern by default, as long as each trust row still maps clearly to the relevant claim.
+- Use a heavier boxed trust block only when a section has one primary claim, one small group of tightly related claims, or a live quote widget that needs its own metadata treatment.
+- `url-backed` sources render as clickable links and must resolve to the specific supporting page, notice, route page, product page, or endpoint behind the claim.
+- `record-backed` sources render as non-link text or an explicit internal-record reference. Do not fabricate a URL for them, and do not fall back to a homepage or category root.
 - Do not use a generic `Verified` badge or any black-box trust score in place of explicit trust metadata.
 - Do not present maintained practical guidance as if it were official policy.
 - When one section mixes official policy and real-world practice, show them as separate claims or separate trust rows.
@@ -464,16 +475,18 @@ Live quote data is a separate case. It must expose `source attribution` plus `up
 - `Payment`: Alipay foreign-card support, cash legal-tender rule, foreign-card scene warning, and exchange-rate basis claim each need their own metadata row; the live exchange-rate quote uses separate quote metadata.
 - `Internet`: a blocked-services list may share one maintained-guidance row if it is presented as one maintained list; the top eSIM recommendation needs its own separate metadata row.
 - `Transport`: 12306 foreign-passport booking and taxi payment tips must not share one mixed trust row.
-- `Flights`: each recommended platform row needs its own recommendation-basis metadata; a generic page-level block is insufficient.
-- `Hotels`: the official foreign-guest registration policy and the practical warning about individual properties must render as separate claims with separate metadata.
+- `Flights`: each recommended platform row needs its own recommendation-basis metadata; a generic page-level block is insufficient, but each row may use a compact inline trust treatment instead of a full boxed block.
+- `Hotels`: the official foreign-guest registration policy and the practical warning about individual properties must render as separate claims with separate metadata; platform recommendation rows may use compact trust rows rather than full repeated sub-cards.
 
 #### Acceptance Criteria
 
 - `Payment / Internet / Transport / Flights / Hotels` each have a clear trust-verification treatment on their detail pages
 - Users can distinguish `Official policy`, `Platform rule`, and `Maintained practical guidance`
 - Each key traveler-facing claim has a traceable source
+- Source attribution resolves to a claim-specific supporting page, endpoint, or identifiable maintenance record; generic homepage links do not satisfy this requirement
 - Maintained claims have `lastVerified`; live quotes have `updatedAt`
 - Pages do not collapse unrelated claims into one generic trust block when separate claims are shown
+- Pages do not create unnecessary boxed trust cards under every repeated item when a compact claim-level mapping is sufficient
 - Homepage information density stays within the existing card constraints
 
 ---
@@ -513,8 +526,8 @@ Full guide covering:
 
 - Each recommended platform must explain why it is recommended and whether it is suitable for foreign-passport travelers
 - Recommendation rationale should normally use `platform_rule` or `maintained_practical_guidance`; only use `official_policy` when the claim actually comes from an official authority
+- Recommendation criteria and passport-suitability notes are maintained claims, so they must surface `sources + lastVerified + verificationScope`
 - Recommendation criteria and passport-suitability notes may each cite `1..n` sources
-- The detail page must surface source attribution and `lastVerified` for recommendation criteria and passport-suitability notes
 
 **SEO Target Keywords:**
 - `flights to china`
@@ -666,8 +679,9 @@ Full guide covering:
 
 #### Trust Verification Requirements
 
-- Blocked-services and working-alternatives claims are `maintained_practical_guidance` unless backed by an official operator or platform announcement
-- eSIM comparison rows and the top recommendation must show source attribution, `lastVerified`, and the basis for the recommendation
+- Blocked-services, working-alternatives, eSIM comparison, and top-recommendation claims are maintained claims, so they must surface `sources + lastVerified + verificationScope`
+- Blocked-services and working-alternatives claims are normally `maintained_practical_guidance` unless backed by an official operator or platform announcement
+- eSIM comparison rows normally use `platform_rule`; the top recommendation normally uses `maintained_practical_guidance`
 - Do not imply that a manually maintained recommendation is an official telecom guarantee
 
 **SEO Target Keywords:**
