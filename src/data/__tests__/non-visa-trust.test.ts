@@ -10,7 +10,10 @@ import { hotelsContent } from "@/data/hotels-content";
 import { internetContent } from "@/data/internet-content";
 import PaymentPage from "@/app/payment/page";
 import TransportPage from "@/app/transport/page";
-import { TrustMetadata } from "@/components/content/TrustMetadata";
+import {
+	TrustMetadata,
+	TrustMetadataGroup,
+} from "@/components/content/TrustMetadata";
 import {
 	type MaintainedTrustMetadata,
 	type NonVisaTrustMetadata,
@@ -166,6 +169,45 @@ describe("non-visa trust metadata", () => {
 		assert.match(html, /China Travel Status review record TEST-123/);
 	});
 
+	test("trust metadata group renders shared sources once for multiple claims", () => {
+		const html = renderToStaticMarkup(
+			createElement(TrustMetadataGroup, {
+				title: null,
+				items: [
+					{
+						label: "Claim A",
+						metadata: {
+							kind: "maintained",
+							sources: [
+								urlBackedSource("Shared support page", "https://example.com/support/article"),
+								recordBackedSource("China Travel Status review record TEST-SHARED-123"),
+							],
+							lastVerified: "2026-03-13",
+							verificationScope: "platform_rule",
+						},
+					},
+					{
+						label: "Claim B",
+						metadata: {
+							kind: "maintained",
+							sources: [
+								urlBackedSource("Shared support page", "https://example.com/support/article"),
+								recordBackedSource("China Travel Status review record TEST-SHARED-123"),
+							],
+							lastVerified: "2026-03-13",
+							verificationScope: "maintained_practical_guidance",
+						},
+					},
+				],
+			}),
+		);
+
+		assert.equal((html.match(/Shared support page/g) ?? []).length, 1);
+		assert.equal((html.match(/TEST-SHARED-123/g) ?? []).length, 1);
+		assert.match(html, /Claim A/);
+		assert.match(html, /Claim B/);
+	});
+
 	test("transport page maps domestic-flight trust metadata to the domestic flights section, not the snapshot", () => {
 		const html = renderToStaticMarkup(TransportPage());
 		const snapshotStart = html.indexOf("Transport Snapshot");
@@ -210,5 +252,38 @@ describe("non-visa trust metadata", () => {
 		assert.equal((hotelsHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
 		assert.equal((internetHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
 		assert.equal((transportHtml.match(/data-trust-variant="boxed"/g) ?? []).length, 0);
+	});
+
+	test("payment and internet pages do not repeat identical shared-source labels inside grouped sections", async () => {
+		const originalFetch = global.fetch;
+		global.fetch = async () =>
+			Response.json({
+				base: "USD",
+				date: "2026-03-11",
+				rates: {
+					CNY: 6.91,
+				},
+			});
+
+		try {
+			const paymentHtml = renderToStaticMarkup(await PaymentPage());
+			assert.equal(
+				(paymentHtml.match(/People&#x27;s Bank of China: RMB cash acceptance guidance/g) ?? []).length,
+				1,
+			);
+		} finally {
+			global.fetch = originalFetch;
+		}
+
+		const internetHtml = renderToStaticMarkup(InternetPage());
+		const esimOptionsStart = internetHtml.indexOf("eSIM Options for China");
+		const esimSetupStart = internetHtml.indexOf("eSIM Setup Guide");
+		assert.ok(esimOptionsStart >= 0);
+		assert.ok(esimSetupStart > esimOptionsStart);
+		const esimOptionsHtml = internetHtml.slice(esimOptionsStart, esimSetupStart);
+
+		assert.equal((esimOptionsHtml.match(/Airalo China eSIM plans/g) ?? []).length, 1);
+		assert.equal((esimOptionsHtml.match(/Holafly China eSIM plans/g) ?? []).length, 1);
+		assert.equal((esimOptionsHtml.match(/Nomad China eSIM plans/g) ?? []).length, 1);
 	});
 });

@@ -6,7 +6,10 @@ import { IntroCallout } from "@/components/content/IntroCallout";
 import { StatusGrid } from "@/components/content/StatusGrid";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { StepList } from "@/components/content/StepList";
-import { TrustMetadata } from "@/components/content/TrustMetadata";
+import {
+	TrustMetadata,
+	TrustMetadataGroup,
+} from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -68,11 +71,6 @@ export default function InternetPage() {
 						{internetContent.topRecommendation.description}
 					</p>
 				</div>
-				<TrustMetadata
-					metadata={internetContent.trust.topRecommendation.metadata}
-					claimLabel={internetContent.trust.topRecommendation.label}
-					title={null}
-				/>
 				<ComparisonTable
 					headers={["Provider", "Data", "Duration", "Price"]}
 					rows={internetContent.esimComparison.map((e) => e.cells)}
@@ -82,10 +80,12 @@ export default function InternetPage() {
 				<p className="mt-3 type-caption text-text-secondary">
 					Prices checked {internetContent.esimLastVerified}. Visit provider sites for current plans.
 				</p>
-				<TrustMetadata
-					metadata={internetContent.trust.esimComparison.metadata}
-					claimLabel={internetContent.trust.esimComparison.label}
+				<TrustMetadataGroup
 					title={null}
+					items={[
+						internetContent.trust.topRecommendation,
+						internetContent.trust.esimComparison,
+					]}
 				/>
 			</SectionCard>
 
