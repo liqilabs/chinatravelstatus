@@ -1,6 +1,8 @@
 # Global Shell v1
 
 > Iteration brief for the first documented header/footer pass.
+>
+> Doc role: active implementation brief. PRD, wireframe, and design-system docs remain the source of truth.
 
 **Version:** 0.2
 **Date:** 2026-03-11

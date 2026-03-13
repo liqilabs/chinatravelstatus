@@ -1,6 +1,8 @@
 # UI Optimization Plan v1
 
 > Internal follow-up plan for improving visual quality without breaking the frozen product structure.
+>
+> Doc role: archived planning note. Historical context only; do not use this file for new implementation.
 
 **Date:** 2026-03-11  
 **Status:** Draft  
@@ -8,16 +10,16 @@
 
 ---
 
-## 1. Goal
+## 1. Original Goal
 
-Improve the visual quality of ChinaTravelStatus while preserving the current product constraints:
+This plan aimed to improve the visual quality of ChinaTravelStatus while preserving the current product constraints:
 
 - keep the homepage first-screen structure frozen
 - keep visa summary as the primary card
 - keep the product calm, trustworthy, structured, and mobile-first
 - avoid turning the site into a marketing page, blog, or generic design showcase
 
-This plan exists to raise visual quality and consistency, not to redesign the product.
+This plan existed to raise visual quality and consistency, not to redesign the product.
 
 Priority note:
 
@@ -26,9 +28,9 @@ Priority note:
 
 ---
 
-## 2. Reference Baseline
+## 2. Historical Reference Baseline
 
-Use these as the active UI reference set:
+At the time, this plan treated these as the active UI reference set:
 
 1. `docs/ui-design-system.md`
 2. `docs/wireframe-homepage.md`
@@ -46,16 +48,16 @@ Source-of-truth order:
 2. frozen source-of-truth docs
 3. `/design-system` implementation reference
 
-Important rule:
+Historical rule:
 
 - If `/design-system` differs from `docs/ui-design-system.md` or `docs/wireframe-homepage.md`, the docs win
-- New pages should reference the canonical patterns on `/design-system`, not invent local typography, card spacing, or status treatments
+- New pages were expected to reference the canonical patterns on `/design-system`, not invent local typography, card spacing, or status treatments
 
 ---
 
-## 3. Current Diagnosis
+## 3. Historical Diagnosis
 
-The current UI is directionally correct but still has three quality gaps:
+At the time, the UI was directionally correct but still had three quality gaps:
 
 ### 3.1 Too Correct, Not Sharp Enough
 
@@ -69,7 +71,7 @@ Symptoms:
 
 ### 3.2 Canonical Patterns Need Stronger Enforcement
 
-The project now has a design reference page, but production pages still need to converge on it more strictly.
+The project then had a design reference page, but production pages still needed to converge on it more strictly.
 
 Symptoms:
 
@@ -78,7 +80,7 @@ Symptoms:
 
 ### 3.3 Preview vs Product Needs Clear Separation
 
-The design reference page should guide implementation, not become an ornamental showcase.
+The design reference page was intended to guide implementation, not become an ornamental showcase.
 
 Rule:
 
@@ -87,9 +89,9 @@ Rule:
 
 ---
 
-## 4. Optimization Principles
+## 4. Historical Optimization Principles
 
-All future UI refinement should follow these principles:
+This archived plan proposed the following principles:
 
 1. Prefer stronger hierarchy over more decoration.
 2. Prefer spacing, rhythm, and grouping over extra colors.

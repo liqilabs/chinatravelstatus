@@ -1,6 +1,9 @@
 # ChinaTravelStatus Google SEO 优化方案
 
 > 面向代码与信息架构的实施方案，供团队 review。
+>
+> Doc role: proposal under review. This file is not source of truth until accepted decisions are folded into `docs/PRD.md` and other core docs.
+> Implementation snapshot and assumptions in this doc are scoped to 2026-03-13 and should be re-verified before execution.
 
 **Version:** 0.1  
 **Date:** 2026-03-13  
@@ -9,6 +12,8 @@
 ---
 
 ## 1. 背景
+
+以下现状判断基于 2026-03-13 的 implementation snapshot，用于说明 why now，不应视为长期稳定事实。
 
 ChinaTravelStatus 当前已经具备基础 SEO 能力：
 
@@ -127,13 +132,14 @@ SEO 优化必须继续遵守现有产品约束：
 
 ### 6.2 方案
 
-新增一个静态 `visa` hub 页，例如：
+新增一个静态 `visa` hub 页：
 
 - `/visa`
 
 信息架构说明：
 
 - 当前 PRD 已定义 `/visa/:country-slug`，但未定义 `visa` hub route
+- 本方案将 `/visa` 定义为 canonical visa hub route
 - 若本方案获批，`/visa` 应视为新增 SEO information-architecture route
 - 实施前需同步更新 PRD 中的 detail-page / SEO route 列表
 
@@ -168,10 +174,7 @@ Header 约束说明：
 Related guides 规则：
 
 - 关系生成必须 deterministic，不采用手工编辑推荐
-- 默认优先级建议：
-  - 同 canonical policy type
-  - 同 best entry method priority
-  - 再按预设重点国家排序
+- 具体排序与回退规则以 `13. Deterministic Rules And Testability` 为准
 
 ### 6.4 预期收益
 
@@ -182,7 +185,7 @@ Related guides 规则：
 
 ### 6.5 验收标准
 
-- 从首页、header、footer、updates 至少都能通过普通 HTML 链接访问 `/visa`
+- 从首页、footer、updates、country pages 至少都能通过普通 HTML 链接访问 `/visa`
 - `/visa` 页面可通过普通 HTML 链接访问全部已支持国家页
 - 任一国家页从首页点击不超过 3 步可达
 
@@ -212,6 +215,11 @@ Related guides 规则：
 - 强调 “for foreign visitors / foreign passport holders”
 - 不和国家选择器重复业务逻辑
 
+信息架构说明：
+
+- 该模块属于新增 homepage below-the-fold information-architecture block
+- 若本方案获批，实施前需同步更新 PRD 中的 below-the-fold 模块列表与放置规则
+
 模块定义：
 
 - 首页只允许新增 1 个 SEO-oriented 静态导航模块
@@ -227,7 +235,7 @@ Related guides 规则：
 
 - 该模块位于 homepage below-the-fold 区域
 - 默认放在文档定义的 `Live Updates Feed` 之后、footer 之前
-- 如后续产品文档决定放在其他 below-the-fold 面板之后，应同步更新 PRD / wireframe
+- 如后续产品文档决定放在其他 below-the-fold 面板之后，应同步更新 PRD
 
 ### 7.4 预期收益
 
@@ -347,14 +355,22 @@ URL contract：
 
 ### 10.2 方案
 
-将 `lastModified` 改为真实来源：
+将 `lastModified` 改为真实来源。
+
+字段 owner 约束：
+
+- 每类页面的 freshness 字段必须来自该页面现有的 canonical content data source
+- 如果某类页面当前没有稳定维护的内容元数据来源，不为 SEO 单独发明一套并行 schema
+- 因此，只有在页面对应数据源已经稳定暴露维护字段时，才启用该页面的特化 `lastModified` 逻辑
+
+当前来源策略：
 
 - `/visa/[country]`：使用该国家的 `lastVerified`
 - `/updates`：使用最近一条 update 的日期
-- 静态功能页：使用对应内容数据的维护时间字段
+- 静态功能页：仅在对应 canonical content data source 已有维护字段时，使用该字段
 - 首页：在存在单一、可验证的数据源前，不单独声明特制 freshness 逻辑；默认沿用站点级维护时间或省略首页特化规则
 
-必要时在内容数据层补充：
+如后续确需补充内容维护字段，应先在对应 canonical content data source 中定义，再由 sitemap 消费：
 
 - `updatedAt`
 - `publishedAt`
@@ -369,6 +385,7 @@ URL contract：
 - sitemap 中不同页面的 `lastModified` 不再全部相同
 - 国家页更新时间与数据层 `lastVerified` 一致
 - 更新页更新时间与 archive 中最新条目一致
+- 静态功能页只有在已有 canonical content metadata 时才输出特化 `lastModified`
 
 ---
 
@@ -382,15 +399,15 @@ URL contract：
 
 调整 update item 的 `relatedHref` 策略：
 
-- Visa 类更新优先指向 `/visa` hub 或具体国家页
+- Visa 类更新优先指向 canonical visa hub route (`/visa`) 或具体国家页
 - Payment 类更新指向 `/payment`
 - Internet 类更新指向 `/internet`
 - Transport 类更新指向 `/transport` 或相关功能页
 
 同时在 `/updates` 页加上：
 
-- Visa guide link
-- Entry overview link
+- Visa hub link（指向 canonical visa hub route `/visa`）
+- Homepage entry overview link（文案可使用 `Entry overview`，但 route 仍指向 `/`）
 
 ### 11.3 预期收益
 
@@ -400,7 +417,7 @@ URL contract：
 ### 11.4 验收标准
 
 - 新增的 Visa 类 update 不再默认回链首页
-- `/updates` 页面存在指向 `visa` hub 的稳定链接
+- `/updates` 页面存在指向 canonical visa hub route (`/visa`) 的稳定链接
 
 ---
 
@@ -435,7 +452,45 @@ URL contract：
 
 ---
 
-## 13. 建议实施顺序
+## 13. Deterministic Rules And Testability
+
+### 13.1 Related Country Guides
+
+- related country guides 的生成必须 deterministic
+- 默认排序规则：
+  - 先筛选同 canonical policy type 的国家
+  - 排除当前国家
+  - 若结果不足，可补充同 best entry method priority 的国家
+  - 最终按 canonical country URL key 升序输出，即 lowercase ISO alpha-2 code
+- 如未来需要人工维护的重点国家白名单，只能作为明确的数据输入参与排序，不能由 UI 手工写死推荐结果
+
+### 13.2 Sitemap `lastModified` Field Priority
+
+- `/visa/[country]`
+  - 优先使用 `lastVerified`
+  - 若缺失，则阻止该记录进入 sitemap，不能伪造构建时间
+- `/updates`
+  - 优先使用最新一条 update 的发布日期
+  - 若 archive 为空，则省略该页面的特化 freshness 值，回退到站点级维护时间或不输出 `lastModified`
+- 静态功能页
+  - 仅在对应 canonical content data source 已有维护字段时启用特化 freshness
+  - 优先使用对应内容数据的 `updatedAt`
+  - 若无 `updatedAt`，则使用 `publishedAt`
+  - 若两者都不存在，则省略该页面的特化 freshness 值，不能回退到本次构建时间
+- 首页
+  - 不定义独立于数据源之外的特制 freshness 逻辑
+  - 若没有单一、可验证的数据来源，则沿用站点级维护时间或省略 `lastModified`
+
+### 13.3 Regression Test Expectations
+
+- 必须有回归测试覆盖 canonical country URL format：`/visa/{iso-alpha-2-lowercase}`
+- 必须有回归测试覆盖 related country guides 的 deterministic 输出与排序
+- 必须有回归测试覆盖 sitemap `lastModified` 的字段来源与缺失字段回退规则
+- 新增规则不得只靠人工检查 HTML 或 sitemap 文件验证
+
+---
+
+## 14. 建议实施顺序
 
 ### SEO Batch 1：索引与发现
 
@@ -457,9 +512,9 @@ URL contract：
 
 ---
 
-## 14. 验证方式
+## 15. 验证方式
 
-### 14.1 技术验证
+### 15.1 技术验证
 
 - `npm run build`
 - 检查生成页面的 canonical
@@ -467,7 +522,7 @@ URL contract：
 - 检查 JSON-LD 输出是否合法
 - 检查首页和 `/visa` hub 在无交互时的 HTML 输出
 
-### 14.2 Search Console 验证
+### 15.2 Search Console 验证
 
 上线后重点观察：
 
@@ -477,7 +532,7 @@ URL contract：
 - `visa` 相关 query 的 impressions / clicks
 - 国家页的抓取频率与索引稳定性
 
-### 14.3 业务验证
+### 15.3 业务验证
 
 - 首页到国家页点击率
 - `/visa` hub 到国家页点击率
@@ -485,20 +540,19 @@ URL contract：
 
 ---
 
-## 15. Review 重点问题
+## 16. Review 重点问题
 
 本方案在评审时建议重点讨论以下问题：
 
-1. `Visa` hub 的命名是否直接使用 `/visa`，还是使用 `/entry`
-2. Header 是否应新增 `Visa` 导航，还是通过首页与 footer 入口承接
-3. 首页 below-the-fold 的静态 SEO 模块，是否固定放在 `Live Updates Feed` 之后
-4. `visa` hub 是按字母排序，还是按 canonical policy type 分组
-5. preview / staging 的 noindex 策略采用 metadata 还是响应头
-6. 国家页之间的 related links 是按 canonical policy type 分组，还是按重点国家优先
+1. Header 是否应新增 `Visa` 导航，还是通过首页与 footer 入口承接
+2. 首页 below-the-fold 的静态 SEO 模块，是否固定放在 `Live Updates Feed` 之后
+3. `visa` hub 是按字母排序，还是按 canonical policy type 分组
+4. preview / staging 的 noindex 策略采用 metadata 还是响应头
+5. 国家页之间是否需要重点国家白名单；若需要，应如何作为显式数据输入参与 deterministic 排序
 
 ---
 
-## 16. 推荐首批落地范围
+## 17. 推荐首批落地范围
 
 如果本轮只做第一批高收益改动，建议范围限定为：
 

@@ -1,13 +1,13 @@
 # CLAUDE.md
 
-> 为外国游客访华提供结构化旅行状态仪表板
+> A structured travel status dashboard for foreigners visiting China
 
-> 写代码前先阅读 `AGENTS.md` 与其中列出的 source-of-truth docs；如果本文件与它们冲突，以 `AGENTS.md` 和相关 docs 为准，本文件仅作为当前实现的辅助导航。
+> Read `AGENTS.md` and the source-of-truth docs listed there before writing code. If this file conflicts with them, follow `AGENTS.md` and the relevant docs. This file is implementation support only.
 
 ## Reading Order
 
 1. `AGENTS.md`
-2. relevant source-of-truth docs (`docs/PRD.md`, `docs/wireframe-homepage.md`, `docs/ui-design-system.md`, `docs/visa-schema.md`)
+2. Relevant source-of-truth docs (`docs/PRD.md`, `docs/wireframe-homepage.md`, `docs/ui-design-system.md`, `docs/visa-schema.md`)
 3. `CLAUDE.md`
 
 ## Usage Boundaries
@@ -15,149 +15,152 @@
 - Use this file for current code layout, common task entry points, and verification commands.
 - Do not treat this file as the source of truth for product scope, frozen UI behavior, or visa decision rules.
 - Prefer stable rules from `AGENTS.md` and the docs when this file becomes stale.
+- See `docs/README.md` for the current doc-role split between source-of-truth docs, implementation briefs, proposals, and archive notes.
 
-## 项目概述
+## Project Overview
 
-**产品定位**：结构化数据驱动的旅行决策工具，而非传统博客
-**核心价值**：打开网站 → 立即看到你的国家状态 → 知道该准备什么
-**技术栈**：Next.js 16 + React 19 + Tailwind CSS 4 + Cloudflare Workers
+**Product positioning**: a structured, data-driven travel decision tool, not a traditional blog  
+**Core value**: open the site, instantly see your country status, know what to prepare  
+**Tech stack**: Next.js 16 + React 19 + Tailwind CSS 4 + Cloudflare Workers
 
-## 当前状态
+## Current Status
 
-### 已完成功能
+### Implemented Features
 
-- ✅ **首页仪表板**：CF-IPCountry geo 检测 + localStorage 持久化；首页首屏遵循 4 Block（Headline, CountryDetector, VisaSummary, Payment/Internet），站内另包含 flights/hotels 相关页面与内容
-- ✅ **多国签证数据**：覆盖 P1/P2/P3/P4 四种入境方式，每国有 sources + lastVerified
-- ✅ **Detail Pages**：`/visa/[country]` (多国), `/payment`, `/internet`, `/flights`, `/hotels`
-- ✅ **品牌 Logo**：Brandfetch CDN 集成，detail pages 品牌图标展示
-- ✅ **SEO 基础设施**：sitemap.xml, robots.txt, FAQ JSON-LD, per-page metadata
-- ✅ **测试覆盖**：包含 rules 层 + 全量国家回归测试
+- Home dashboard: CF-IPCountry geo detection + localStorage persistence; homepage first screen follows the 4-block layout (Headline, CountryDetector, VisaSummary, Payment/Internet), with additional flights/hotels pages and content elsewhere on the site
+- Multi-country visa data: covers all four entry paths across P1/P2/P3/P4, with `sources` + `lastVerified` per country
+- Detail pages: `/visa/[country]` (multiple countries), `/payment`, `/internet`, `/flights`, `/hotels`
+- Brand logo support: Brandfetch CDN integration for brand icons on detail pages
+- SEO foundation: `sitemap.xml`, `robots.txt`, FAQ JSON-LD, per-page metadata
+- Test coverage: rules-layer tests plus full-country regression coverage
 
-### 技术架构
+### Technical Architecture
 
-```
+```text
 src/
 ├── app/
-│   ├── page.tsx                    # 首页（动态路由，读 CF-IPCountry header）
-│   ├── visa/[country]/page.tsx     # 签证 detail page（静态生成，支持多国）
-│   ├── payment/page.tsx            # 支付指南（静态）
-│   ├── internet/page.tsx           # 网络指南（静态）
-│   ├── flights/page.tsx            # 机票指南（静态）
-│   ├── hotels/page.tsx             # 酒店指南（静态）
-│   ├── sitemap.ts                  # 自动生成 sitemap
+│   ├── page.tsx                    # Homepage (dynamic route, reads CF-IPCountry header)
+│   ├── visa/[country]/page.tsx     # Visa detail page (statically generated, multiple countries)
+│   ├── payment/page.tsx            # Payment guide (static)
+│   ├── internet/page.tsx           # Internet guide (static)
+│   ├── flights/page.tsx            # Flights guide (static)
+│   ├── hotels/page.tsx             # Hotels guide (static)
+│   ├── sitemap.ts                  # Sitemap generator
 │   └── robots.ts                   # robots.txt
 ├── components/
-│   ├── HomePage.tsx                # 首页主组件（localStorage > supported geo > neutral state）
-│   ├── CountryDetector.tsx         # 国家选择器（searchable combobox）
-│   ├── VisaSummaryCard.tsx         # 签证状态卡片
-│   ├── ReadinessCard.tsx           # Payment/Internet/Flights/Hotels 卡片
-│   ├── DetailPageLayout.tsx        # Detail page 共用布局
-│   ├── BrandLogo.tsx               # 品牌 logo 组件（Brandfetch CDN）
-│   ├── visa/                       # 8 个签证 section 组件
-│   └── content/                    # 4 个共用内容组件
+│   ├── HomePage.tsx                # Homepage controller (localStorage > supported geo > neutral state)
+│   ├── CountryDetector.tsx         # Country selector (searchable combobox)
+│   ├── VisaSummaryCard.tsx         # Visa status card
+│   ├── ReadinessCard.tsx           # Payment/Internet/Flights/Hotels cards
+│   ├── DetailPageLayout.tsx        # Shared layout for detail pages
+│   ├── BrandLogo.tsx               # Brand logo component (Brandfetch CDN)
+│   ├── visa/                       # 8 visa section components
+│   └── content/                    # 4 shared content components
 ├── data/
-│   ├── types.ts                    # 类型定义（CountryVisaData, VisaDetailData）
-│   ├── countries.ts                # 国家数据（显式 country records）
-│   ├── rules.ts                    # 业务逻辑（generateDashboard, generateVisaDetail）
-│   ├── readiness.ts                # Payment/Internet 状态数据
-│   ├── payment-content.ts          # 支付页面内容
-│   ├── internet-content.ts         # 网络页面内容
-│   ├── flights-content.ts          # 机票页面内容
-│   └── hotels-content.ts           # 酒店页面内容
+│   ├── types.ts                    # Type definitions (CountryVisaData, VisaDetailData)
+│   ├── countries.ts                # Country data (explicit country records)
+│   ├── rules.ts                    # Business logic (generateDashboard, generateVisaDetail)
+│   ├── readiness.ts                # Payment/Internet readiness data
+│   ├── payment-content.ts          # Payment page content
+│   ├── internet-content.ts         # Internet page content
+│   ├── flights-content.ts          # Flights page content
+│   └── hotels-content.ts           # Hotels page content
 └── lib/
-    └── jsonld.ts                   # FAQ JSON-LD 工具函数
+    └── jsonld.ts                   # FAQ JSON-LD helpers
 ```
 
-### 数据层核心逻辑
+### Core Data Logic
 
-**签证入境方式优先级**（Priority 1-4）：
+**Visa entry priority** (Priority 1-4):
 
-1. **P1 Unilateral visa-free** — 单方面免签（如 US, GB, JP, AU 等）
-2. **P2 Bilateral visa-free** — 双边互免（如 SG, TH, MY）
-3. **P3 Transit visa-free** — 240 小时过境免签（如 MX, ID, ZA）
-4. **P4 Regular visa** — 需要签证（如 NG, PH, IN）
+1. **P1 Unilateral visa-free**: unilateral visa-free entry (for example US, GB, JP, AU)
+2. **P2 Bilateral visa-free**: bilateral mutual visa-free entry (for example SG, TH, MY)
+3. **P3 Transit visa-free**: 240-hour transit visa-free entry (for example MX, ID, ZA)
+4. **P4 Regular visa**: visa required (for example NG, PH, IN)
 
-**Entry Difficulty**：
+**Entry difficulty**:
 
-- `easy` — visaFree.eligible = true
-- `medium` — transitVisaFree.eligible = true（但 visaFree = false）
-- `hard` — 两者都 false
+- `easy`: `visaFree.eligible = true`
+- `medium`: `transitVisaFree.eligible = true` while `visaFree = false`
+- `hard`: both are false
 
-**Country Resolution**（首页状态解析）：
+**Country resolution** (homepage state resolution):
 
-1. localStorage 中的选择（最高优先级）
-2. CF-IPCountry header 检测（仅传 supported country）
-3. 否则进入 neutral choose-country state
+1. User selection in localStorage
+2. CF-IPCountry header detection, but only when the country is supported
+3. Otherwise fall back to the neutral choose-country state
 
-## 关键约束
+## Key Constraints
 
-### 强约束文档（默认冻结）
+### Strong-Constraint Docs
 
-以下文档默认视为 frozen / strong constraints，除非用户明确要求修订或 requirements review 认定需要调整：
+These docs should be treated as frozen or strong constraints unless the user explicitly asks to revise them or a requirements review determines they need to change:
 
-- `docs/ui-design-system.md` — 颜色、字体、间距规范
-- `docs/wireframe-homepage.md` — 首页布局规范
-- `docs/visa-schema.md` — 签证数据 schema
+- `docs/ui-design-system.md`: color, typography, and spacing rules
+- `docs/wireframe-homepage.md`: homepage layout rules
+- `docs/visa-schema.md`: visa data schema
 
-### 代码规范
+### Code Conventions
 
-- **Country code**：canonical = 大写 ISO alpha-2（如 "US"），lookup key = 小写（如 "us"）
-- **Source attribution**：每国必须有 `sources[].url` + `lastVerified`
-- **测试要求**：新增国家必须通过 generateDashboard + generateVisaDetail 回归测试
-- **CTA 安全**：所有 CTA 必须指向已存在的路由，使用 `resolvedCode` 而非 raw input
-- **品牌 Logo**：使用 Brandfetch Logo API（`cdn.brandfetch.io`），Client ID 在 `BrandLogo.tsx` 中
-  - URL 格式：`https://cdn.brandfetch.io/{domain}/fallback/404/{type}?c={CLIENT_ID}`
-  - 默认 `type=icon`，个别品牌可用 `logo` 或 `symbol`（如高德用 `logo`）
-  - 数据层通过 `domain` 字段指定品牌域名，组件自动拼接 CDN URL
-  - 加载失败时 graceful 隐藏（`onError` → 不显示）
+- Country code: canonical value is uppercase ISO alpha-2 (for example `"US"`), lookup key is lowercase (for example `"us"`)
+- Source attribution: every country must have `sources[].url` plus `lastVerified`
+- Testing requirement: every new country must pass both `generateDashboard` and `generateVisaDetail` regression coverage
+- CTA safety: all CTAs must point to existing routes and use `resolvedCode` rather than raw input
+- Brand logo:
+  - Uses the Brandfetch Logo API (`cdn.brandfetch.io`)
+  - Client ID is defined in `BrandLogo.tsx`
+  - URL format: `https://cdn.brandfetch.io/{domain}/fallback/404/{type}?c={CLIENT_ID}`
+  - Default `type=icon`; some brands may use `logo` or `symbol` instead
+  - The data layer supplies the brand `domain`; the component builds the CDN URL
+  - Failures should hide gracefully via `onError`
 
-## 常见任务
+## Common Tasks
 
-### 新增国家
+### Add a New Country
 
-1. 在 `src/data/countries.ts` 中添加或更新明确的国家数据记录，先保证事实正确和差异清晰，再考虑是否复用现有模式
-2. 在 `src/data/readiness.ts` 中添加 payment/internet 状态
-3. 运行 `npm run test` 确保回归测试通过（自动覆盖所有国家）
-4. 运行 `npm run build` 验证静态页面生成
+1. Add or update an explicit country record in `src/data/countries.ts`. Make the facts correct first and keep country differences explicit before considering reuse.
+2. Add payment/internet readiness data in `src/data/readiness.ts`.
+3. Run `npm run test` to ensure regression coverage passes.
+4. Run `npm run build` to verify static page generation.
 
-### 修改签证逻辑
+### Modify Visa Logic
 
-- 核心函数在 `src/data/rules.ts`：
-  - `getEntryDifficulty()` — 判断 easy/medium/hard
-  - `getBestEntryMethod()` — 返回 P1-P4 优先级
-  - `generateDashboard()` — 生成首页卡片数据
-  - `generateVisaDetail()` — 生成 detail page 完整数据
+- Core functions live in `src/data/rules.ts`:
+  - `getEntryDifficulty()`: returns `easy` / `medium` / `hard`
+  - `getBestEntryMethod()`: returns the P1-P4 recommendation
+  - `generateDashboard()`: builds homepage card data
+  - `generateVisaDetail()`: builds full detail-page data
 
-### 调试首页状态
+### Debug Homepage State
 
-- 服务端：`src/app/page.tsx` 读取 CF-IPCountry header
-- 客户端：`src/components/HomePage.tsx` 管理 localStorage + state
-- 关键变量：`detectedCountry` (server) → `selectedCountryCode` (client state) → `resolvedCode` (guaranteed valid)
+- Server side: `src/app/page.tsx` reads the CF-IPCountry header
+- Client side: `src/components/HomePage.tsx` manages localStorage and client state
+- Key flow: `detectedCountry` (server) -> `selectedCountryCode` (client state) -> `resolvedCode` (guaranteed valid)
 
-## 验证命令
+## Verification Commands
 
 ```bash
-npm run test    # 运行测试套件
-npm run build   # 构建生产版本（首页 dynamic，detail pages 静态）
-npm run lint    # ESLint 检查
-npm run dev     # 本地开发服务器
+npm run test    # Run the test suite
+npm run build   # Build the production app (homepage dynamic, detail pages static)
+npm run lint    # Run ESLint
+npm run dev     # Start local development server
 ```
 
-## 已知限制
+## Known Limitations
 
-- **国家覆盖**：当前支持部分国家；未支持国家应进入 neutral choose-country / unsupported state，而不是借用其他国家结果
-- **Source URL**：部分国家仍使用 embassy landing page（无更好的官方替代）
-- **测试覆盖**：缺少 HomePage 组件级测试（localStorage/geo resolution 逻辑）
+- Country coverage: only some countries are currently supported; unsupported countries should stay in neutral choose-country / unsupported state rather than borrowing another country's result
+- Source URLs: some countries still rely on embassy landing pages where no better official page exists
+- Test coverage: there are still no HomePage component-level tests for localStorage/geo resolution
 
-## 参考文档
+## References
 
-- **PRD**：`docs/PRD.md` — 产品需求和功能规格
-- **Visa Schema**：`docs/visa-schema.md` — 签证数据结构定义
-- **UI Design System**：`docs/ui-design-system.md` — 设计规范
-- **Wireframe**：`docs/wireframe-homepage.md` — 首页布局规范
-- **完成记录**：`tasks/todo.md` — 实现清单和 git 历史
+- PRD: `docs/PRD.md`
+- Visa schema: `docs/visa-schema.md`
+- UI design system: `docs/ui-design-system.md`
+- Wireframe: `docs/wireframe-homepage.md`
+- Implementation log: `tasks/todo.md`
 
 ## Stale-Risk Notes
 
-- “当前状态” 和 “已完成功能” 属于实现快照，可能先于代码变旧。
-- 本文件描述现状，不单独批准新的产品行为、页面结构或数据抽象。
+- "Current status" and "implemented features" are implementation snapshots and may become stale before the code changes again.
+- This file describes the current implementation state. It does not independently approve new product behavior, page structure, or data abstractions.
