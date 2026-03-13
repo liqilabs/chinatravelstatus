@@ -212,7 +212,7 @@ export function HomePage({
 					</h2>
 					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
 				</div>
-				<p className="mt-4 max-w-2xl type-body text-text-secondary">
+				<p className="mt-4 max-w-2xl type-caption text-text-secondary">
 					Use the country guides below when you need a stable, passport-specific entry answer for China.
 					The detail pages cover visa-free, transit-only, and regular-visa cases for foreign travelers.
 				</p>
