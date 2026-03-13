@@ -5,6 +5,7 @@ import { SectionCard } from "@/components/content/SectionCard";
 import { IntroCallout } from "@/components/content/IntroCallout";
 import { StepList } from "@/components/content/StepList";
 import { StatusGrid } from "@/components/content/StatusGrid";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -13,6 +14,7 @@ import {
 	formatUsdCnyRate,
 	getUsdCnyExchangeRate,
 } from "@/data/exchange-rate";
+import { paymentExchangeRateQuoteTrust } from "@/data/payment-content";
 
 export const metadata: Metadata = {
 	title: "Payment in China — Alipay, WeChat Pay & Cash Guide | China Travel Status",
@@ -28,6 +30,19 @@ export default async function PaymentPage() {
 	const exchangeRateMeta = exchangeRate.isFallback
 		? `Live lookup unavailable. Showing bundled USD/CNY reference dated ${exchangeRate.rateDate}.`
 		: `Rate date ${exchangeRate.rateDate}. Checked ${formatExchangeRateCheckedAt(exchangeRate.checkedAt)} via ${exchangeRate.provider}.`;
+	const exchangeRateTrust = {
+		...paymentExchangeRateQuoteTrust,
+		sources: [
+			{
+				label: exchangeRate.provider,
+				url: exchangeRate.sourceUrl ?? undefined,
+			},
+		],
+		updatedAt: formatExchangeRateCheckedAt(exchangeRate.checkedAt),
+		note: exchangeRate.isFallback
+			? "Live lookup unavailable. Showing the bundled fallback reference until the next successful refresh."
+			: paymentExchangeRateQuoteTrust.note,
+	} as const;
 
 	return (
 		<DetailPageLayout>
@@ -47,6 +62,10 @@ export default async function PaymentPage() {
 					<span className="type-body font-medium text-text-primary">Alipay (支付宝)</span>
 				</div>
 				<StepList steps={paymentContent.alipaySteps} />
+				<TrustMetadata
+					metadata={paymentContent.trust.alipaySetup.metadata}
+					claimLabel={paymentContent.trust.alipaySetup.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Setting Up WeChat Pay">
@@ -58,6 +77,10 @@ export default async function PaymentPage() {
 					{paymentContent.wechatPay.description}
 				</p>
 				<StepList steps={paymentContent.wechatPay.steps} />
+				<TrustMetadata
+					metadata={paymentContent.trust.wechatPaySetup.metadata}
+					claimLabel={paymentContent.trust.wechatPaySetup.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="When You Need Cash">
@@ -77,6 +100,16 @@ export default async function PaymentPage() {
 						</div>
 					))}
 				</div>
+				<div className="mt-4 space-y-3">
+					<TrustMetadata
+						metadata={paymentContent.trust.cashLegalTender.metadata}
+						claimLabel={paymentContent.trust.cashLegalTender.label}
+					/>
+					<TrustMetadata
+						metadata={paymentContent.trust.cashScenarios.metadata}
+						claimLabel={paymentContent.trust.cashScenarios.label}
+					/>
+				</div>
 			</SectionCard>
 
 			<SectionCard title="Direct Foreign Card Acceptance">
@@ -87,6 +120,10 @@ export default async function PaymentPage() {
 				<p className="mt-3 type-caption text-text-secondary">
 					{paymentContent.foreignCardNote}
 				</p>
+				<TrustMetadata
+					metadata={paymentContent.trust.foreignCardAcceptance.metadata}
+					claimLabel={paymentContent.trust.foreignCardAcceptance.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Exchange Rate Tips">
@@ -109,6 +146,10 @@ export default async function PaymentPage() {
 					</p>
 					<p className="mt-2 type-caption text-text-secondary">{exchangeRateMeta}</p>
 				</div>
+				<TrustMetadata
+					metadata={exchangeRateTrust}
+					claimLabel="Live exchange-rate quote"
+				/>
 
 				<ul className="mt-4 space-y-2">
 					{paymentContent.exchangeTips.map((tip) => (
@@ -118,6 +159,10 @@ export default async function PaymentPage() {
 						</li>
 					))}
 				</ul>
+				<TrustMetadata
+					metadata={paymentContent.trust.exchangeRateBasis.metadata}
+					claimLabel={paymentContent.trust.exchangeRateBasis.label}
+				/>
 			</SectionCard>
 
 			<FaqSection faq={paymentContent.faq} />

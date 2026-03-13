@@ -1,4 +1,73 @@
+import type {
+	MaintainedTrustMetadata,
+	TrustSource,
+	TrustVerificationItem,
+} from "@/data/non-visa-trust";
+
 export const HOTELS_CONTENT_UPDATED_AT = "2026-03-11";
+
+const registrationPolicySources: TrustSource[] = [
+	{
+		label: "National Immigration Administration accommodation-registration guidance",
+		url: "https://en.nia.gov.cn/",
+	},
+	{
+		label: "China Travel Status hotel-policy review record HT-POL-2026-03-11",
+	},
+];
+
+const foreignGuestWarningSources: TrustSource[] = [
+	{
+		label: "China Travel Status property-check review record HT-WARN-2026-03-11",
+	},
+	{
+		label: "China Travel Status foreign-guest experience batch HT-GUEST-BATCH-2026-03-11",
+	},
+];
+
+const tripComSources: TrustSource[] = [
+	{
+		label: "Trip.com hotels booking page",
+		url: "https://www.trip.com/hotels/",
+	},
+	{
+		label: "China Travel Status hotel-platform review record HT-TRP-2026-03-11",
+	},
+];
+
+const bookingSources: TrustSource[] = [
+	{
+		label: "Booking.com accommodation search page",
+		url: "https://www.booking.com",
+	},
+	{
+		label: "China Travel Status hotel-platform review record HT-BKG-2026-03-11",
+	},
+];
+
+const agodaSources: TrustSource[] = [
+	{
+		label: "Agoda accommodation search page",
+		url: "https://www.agoda.com",
+	},
+	{
+		label: "China Travel Status hotel-platform review record HT-AGO-2026-03-11",
+	},
+];
+
+const maintained = (
+	verificationScope: MaintainedTrustMetadata["verificationScope"],
+	sources: TrustSource[],
+	covers?: string,
+	note?: string,
+): MaintainedTrustMetadata => ({
+	kind: "maintained",
+	sources,
+	lastVerified: HOTELS_CONTENT_UPDATED_AT,
+	verificationScope,
+	covers,
+	note,
+});
 
 export const hotelsContent = {
 	quickAnswer: [
@@ -14,18 +83,42 @@ export const hotelsContent = {
 			url: "https://www.trip.com",
 			domain: "trip.com",
 			description: "Usually the easiest booking option for many foreign travelers in China, with English support and international card payment.",
+			trust: {
+				label: "Trip.com recommendation basis",
+				metadata: maintained(
+					"platform_rule",
+					tripComSources,
+					"English-friendly booking flow and international-card support",
+				),
+			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Booking.com",
 			url: "https://www.booking.com",
 			domain: "booking.com",
 			description: "Good selection in major cities. Often easier to find foreign-guest-friendly properties here, especially with free cancellation.",
+			trust: {
+				label: "Booking.com recommendation basis",
+				metadata: maintained(
+					"platform_rule",
+					bookingSources,
+					"Global hotel inventory and easier foreign-guest filtering in major cities",
+				),
+			} satisfies TrustVerificationItem,
 		},
 		{
 			name: "Agoda",
 			url: "https://www.agoda.com",
 			domain: "agoda.com",
 			description: "Strong in Asia-Pacific. Useful for price comparison on mid-range hotels and flexible booking options.",
+			trust: {
+				label: "Agoda recommendation basis",
+				metadata: maintained(
+					"platform_rule",
+					agodaSources,
+					"Asia-focused pricing and flexible booking comparisons",
+				),
+			} satisfies TrustVerificationItem,
 		},
 	],
 	checkInGuide: [
@@ -57,6 +150,25 @@ export const hotelsContent = {
 	],
 	tippingNote:
 		"Tipping is not expected in China. Standard hotels, taxis, and everyday restaurants do not expect tips, though some high-end international hotels may accept one.",
+	trust: {
+		foreignGuestPolicy: {
+			label: "Foreign-guest accommodation registration policy",
+			metadata: maintained(
+				"official_policy",
+				registrationPolicySources,
+				"Hotels and hosts registering foreign guests",
+			),
+		} satisfies TrustVerificationItem,
+		foreignGuestWarning: {
+			label: "Practical warning on foreign-passport check-in",
+			metadata: maintained(
+				"maintained_practical_guidance",
+				foreignGuestWarningSources,
+				"Why some properties still mishandle foreign-passport check-in",
+				"This is maintained practice guidance and does not mean every property on a platform will accept foreign guests.",
+			),
+		} satisfies TrustVerificationItem,
+	},
 	faq: [
 		{
 			question: "Why can't I stay at any hotel in China?",

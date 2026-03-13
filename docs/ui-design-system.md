@@ -2,8 +2,8 @@
 
 > This document defines the visual foundation, component specs, and design rules for ChinaTravelStatus.
 
-**Version:** 1.3
-**Date:** 2026-03-11
+**Version:** 1.5
+**Date:** 2026-03-13
 **Status:** Frozen
 
 ---
@@ -238,6 +238,42 @@ Tables used inside cards (e.g. AllOptionsTable, ComparisonTable) follow these ru
 | Inter-column `padding-right` | 16px (`pr-4`) | Standard gap between columns |
 | Row `padding-y` | 12px (`py-3`) | Comfortable row height for touch targets |
 | Highlighted row | `bg-primary-50 rounded-lg` | Soft highlight with rounded corners, not sharp rectangles |
+
+### 4.5 Detail-Page Trust Verification Block
+
+This pattern is for detail pages only. It provides the minimum trust metadata for traveler-facing claims in `Visa`, `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`.
+
+```
+┌─────────────────────────────────┐
+│ Source and verification         │  ← Kicker or compact H3
+│ Sources:                        │  ← Caption label
+│ - Trip.com help center          │  ← 1..n source rows
+│ - Railway operator notice       │
+│ Last verified: 2026-03-13       │  ← Caption
+│ Scope: [Platform rule]          │  ← Neutral badge + caption text
+│ Covers: foreign-passport booking│  ← Optional caption
+└─────────────────────────────────┘
+```
+
+| Property | Spec |
+|----------|------|
+| Placement | Inside the relevant section card, directly below or adjacent to the claim it supports |
+| Container | No separate hero treatment; use spacing, divider, or soft inset treatment before adding a boxed sub-card |
+| Title | `Kicker` or compact `H3`, sentence case. Recommended label: `Source and verification` |
+| Metadata rows | `Caption` size, `text-secondary` labels with readable primary-value contrast |
+| Sources row | Supports `1..n` sources; render as stacked rows or a compact list when there is more than one source |
+| Scope label | Neutral badge or inline label; do not use success/warning status colors for trust-scope categories |
+| Density | Compact by default; should read as supporting evidence, not as the primary conclusion |
+
+Rules:
+- Always show the actual `Sources`, `Last verified`, and `Scope`; never compress them into a generic `Verified` badge
+- If a section combines multiple claim types, split trust metadata by claim or use multiple rows so the mapping stays explicit
+- `official_policy`, `platform_rule`, and `maintained_practical_guidance` are the only allowed `verificationScope` values; display them as `Official policy`, `Platform rule`, and `Maintained practical guidance`
+- If a claim has multiple sources, do not collapse them into a single generic source label; render each source distinctly
+- `Official policy`, `Platform rule`, and `Maintained practical guidance` are evidence categories, not traveler status signals; style them neutrally
+- For `Maintained practical guidance`, the surrounding copy should make clear that the claim is manually maintained and not an official guarantee
+- Live quote widgets such as exchange-rate quotes use a lighter metadata pattern: `Sources + Updated at`. Do not force them into the maintained-claim trust block unless the widget also makes a maintained claim.
+- Homepage cards and first-screen modules must not render the full trust-verification block
 
 ---
 

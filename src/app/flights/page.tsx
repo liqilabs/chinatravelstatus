@@ -5,6 +5,7 @@ import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
 import { StepList } from "@/components/content/StepList";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -50,9 +51,17 @@ export default function FlightsPage() {
 							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>
+							<TrustMetadata
+								metadata={p.trust.metadata}
+								claimLabel={p.trust.label}
+							/>
 						</div>
 					))}
 				</div>
+				<TrustMetadata
+					metadata={flightsContent.trust.passportSuitability.metadata}
+					claimLabel={flightsContent.trust.passportSuitability.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Direct Routes from Major Regions">
@@ -71,6 +80,10 @@ export default function FlightsPage() {
 						</div>
 					))}
 				</div>
+				<TrustMetadata
+					metadata={flightsContent.trust.directRoutes.metadata}
+					claimLabel={flightsContent.trust.directRoutes.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Airlines">
@@ -120,10 +133,18 @@ export default function FlightsPage() {
 						</p>
 					))}
 				</div>
+				<TrustMetadata
+					metadata={flightsContent.trust.majorAirports.metadata}
+					claimLabel={flightsContent.trust.majorAirports.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Arriving at the Airport">
 				<StepList steps={flightsContent.arrivalGuide} />
+				<TrustMetadata
+					metadata={flightsContent.trust.arrivalGuide.metadata}
+					claimLabel={flightsContent.trust.arrivalGuide.label}
+				/>
 			</SectionCard>
 
 			<FaqSection faq={flightsContent.faq} />

@@ -5,6 +5,7 @@ import { IntroCallout } from "@/components/content/IntroCallout";
 import { SectionCard } from "@/components/content/SectionCard";
 import { StepList } from "@/components/content/StepList";
 import { ComparisonTable } from "@/components/content/ComparisonTable";
+import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -55,6 +56,10 @@ export default function HotelsPage() {
 							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>
+							<TrustMetadata
+								metadata={p.trust.metadata}
+								claimLabel={p.trust.label}
+							/>
 						</div>
 					))}
 				</div>
@@ -70,6 +75,16 @@ export default function HotelsPage() {
 						h.notes,
 					])}
 				/>
+				<div className="space-y-3">
+					<TrustMetadata
+						metadata={hotelsContent.trust.foreignGuestPolicy.metadata}
+						claimLabel={hotelsContent.trust.foreignGuestPolicy.label}
+					/>
+					<TrustMetadata
+						metadata={hotelsContent.trust.foreignGuestWarning.metadata}
+						claimLabel={hotelsContent.trust.foreignGuestWarning.label}
+					/>
+				</div>
 			</SectionCard>
 
 			<SectionCard title="Check-in Guide">

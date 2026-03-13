@@ -56,6 +56,12 @@ export default function DataSourcesPage() {
 						each supported country.
 					</li>
 					<li>
+						Payment, internet, transport, flights, and hotels detail pages now
+						show per-claim source metadata. Maintained guidance uses sources,
+						last-verified date, and scope; live quote widgets show sources and
+						update time.
+					</li>
+					<li>
 						The updates archive explains when items are based on official
 						announcements or government-backed reporting that affects travel
 						planning.
