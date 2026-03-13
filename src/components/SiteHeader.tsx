@@ -26,7 +26,7 @@ export function SiteHeader() {
 							className="inline-flex min-w-0 items-center gap-3 text-center text-[20px] font-semibold leading-none text-text-primary sm:text-left"
 						>
 							<Image
-								src="/logo.svg"
+								src="/logo.png"
 								alt="China Travel Status logo"
 								width={32}
 								height={32}

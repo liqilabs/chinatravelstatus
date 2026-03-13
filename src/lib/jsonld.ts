@@ -34,7 +34,7 @@ export function organizationJsonLd(): string {
 		"@type": "Organization",
 		name: SITE_NAME,
 		url: getAbsoluteSiteUrl("/"),
-		logo: getAbsoluteSiteUrl("/logo.svg"),
+		logo: getAbsoluteSiteUrl("/logo.png"),
 	});
 }
 
