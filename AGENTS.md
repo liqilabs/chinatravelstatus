@@ -113,6 +113,9 @@ Keep these boundaries clear:
 When changing the project:
 
 - read the relevant docs before editing
+- update the relevant docs first before starting development work when the task introduces new behavior, new requirements, or changes to existing behavior
+- do not proactively implement feature work before the user explicitly confirms the relevant doc additions or modifications in the current thread
+- treat the newly added or modified doc content as the implementation contract for the development work that follows
 - prefer small, local, explicit changes
 - avoid speculative abstractions and future-proofing
 - preserve unrelated user changes
@@ -122,18 +125,17 @@ When changing the project:
 
 When proposing or implementing a new feature, use this doc workflow:
 
-- If the change is still exploratory or under review, create a scoped doc in `docs/proposals/`
-- If the change affects page structure or visible UX flow, add or update the relevant wireframe alongside the proposal
-- Homepage first-screen layout changes should use `docs/wireframe-homepage.md` once accepted
-- Non-homepage wireframes should stay as proposal attachments unless they are explicitly promoted into the source-of-truth doc set
-- If the change only affects implementation detail without changing product behavior, information architecture, UI rules, or data rules, use `tasks/todo.md` for small tracked work and `docs/implementation/` for larger active implementation briefs
-- If the change affects internal module structure or implementation architecture but not user-facing behavior, document it in `docs/implementation/` or task notes, not in source-of-truth wireframes
-- Once a feature is accepted and becomes default product behavior, fold the durable decisions back into the source-of-truth docs before treating the feature as standard
-- Update `docs/PRD.md` for product behavior, routes, scope, and phase changes
-- Update `docs/wireframe-homepage.md` for accepted homepage first-screen structure changes
-- Update `docs/ui-design-system.md` for reusable visual or component-rule changes
-- Update `docs/visa-schema.md` when visa data shape or decision rules change
-- After the accepted decisions are folded back, simplify, archive, or delete the supporting proposal so proposals do not become long-term source of truth
+- Update the relevant docs first so the intended additions and modifications are explicitly documented
+- Do not start feature implementation until the user has explicitly confirmed those doc updates in the current thread
+- Implement against the newly added or modified doc instructions, not unstated assumptions
+- Use `docs/proposals/` for exploratory or under-review changes, and add or update the relevant wireframe when page structure or visible UX flow changes
+- Update the source-of-truth docs once decisions are accepted:
+  `docs/PRD.md` for product behavior, routes, scope, and phase changes;
+  `docs/wireframe-homepage.md` for accepted homepage first-screen changes;
+  `docs/ui-design-system.md` for reusable visual or component-rule changes;
+  `docs/visa-schema.md` for visa data shape or decision rule changes
+- Use `tasks/todo.md` or `docs/implementation/` for implementation-only changes that do not alter product behavior, information architecture, UI rules, or data rules
+- Once a feature becomes accepted default behavior, fold durable decisions back into the source-of-truth docs and then simplify, archive, or delete the supporting proposal
 
 ## Skills
 
