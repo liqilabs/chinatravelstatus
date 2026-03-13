@@ -117,3 +117,11 @@ When changing the project:
 - avoid speculative abstractions and future-proofing
 - preserve unrelated user changes
 - do not silently change product behavior that is frozen in the docs
+
+## Skills
+
+Use repo-local skills in `.codex/skills/` when the task matches one of these maintenance workflows:
+
+- `visa-maintenance`: default day-to-day workflow for batch or global visa maintenance, source refresh, lastVerified upkeep, and supported-country record updates
+
+For routine visa upkeep, prefer `visa-maintenance` as the main maintenance entry point.

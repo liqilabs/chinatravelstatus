@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Visa Policy"
+  short_description: "Default workflow for batch or global ChinaTravelStatus visa maintenance"
+  default_prompt: "Use $visa-maintenance to run a batch visa maintenance pass, verify current policy sources country by country, and update ChinaTravelStatus only where the evidence supports a change."
