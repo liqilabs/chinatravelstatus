@@ -2,7 +2,7 @@ import type { CountryVisaData } from "./types";
 
 type Source = CountryVisaData["sources"][number];
 
-const LAST_VERIFIED = "2026-03-11";
+const LAST_VERIFIED = "2026-03-13";
 
 const transitSamplePorts = [
   "Beijing",
@@ -59,7 +59,7 @@ const sourceUnilateralCanadaUk: Source = {
 };
 const sourceMutualVisaExemption: Source = {
   authority: "China Consular Service mutual visa exemption agreements list",
-  url: "https://cs.mfa.gov.cn/zlbg/bgzl/lhqz/202506/t20250619_11653322.shtml",
+  url: "https://cs.mfa.gov.cn/wgrlh/lhqz/lhqzjjs/202510/t20251023_11739051.shtml",
 };
 const sourceSingaporeVisaFree: Source = {
   authority: "Chinese Embassy in Singapore visa-free entry notice",
@@ -83,7 +83,7 @@ const sourceTransitPolicy: Source = {
 };
 const sourceTransitPorts: Source = {
   authority: "National Immigration Administration notice on 65 transit ports",
-  url: "https://en.nia.gov.cn/n147413/c187308/content.html",
+  url: "https://en.nia.gov.cn/n147418/n147468/c187308/content.html",
 };
 const sourceRegularVisaGuide: Source = {
   authority: "China Consular Service visa application guidance",
