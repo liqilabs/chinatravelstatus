@@ -5,7 +5,7 @@ import { SectionCard } from "@/components/content/SectionCard";
 export const metadata: Metadata = {
 	title: "Contact | China Travel Status",
 	description:
-		"How to send corrections or source updates to China Travel Status.",
+		"How to contact China Travel Status for corrections, source updates, and trust-related questions.",
 	alternates: {
 		canonical: "/contact",
 	},
@@ -18,25 +18,29 @@ export default function ContactPage() {
 				Contact
 			</h1>
 
-			<SectionCard title="Corrections And Updates">
+			<SectionCard title="Best Way To Reach Us">
 				<p className="type-body text-text-secondary">
-					If you spot outdated guidance, broken links, or a source that should be
-					updated, send it through the project issue tracker. Include the page
-					URL, what looks wrong, and the official source if you have one.
+					For corrections, source updates, trust questions, or other site-related
+					feedback, email the team directly.
 				</p>
-				<p className="mt-4 type-body">
+				<div className="mt-4 rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
+					<p className="type-kicker text-text-secondary">
+						Contact email
+					</p>
 					<a
-						href="https://github.com/liqiorg/chinatravelstatus/issues"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="text-primary-600 hover:underline"
+						href="mailto:contact@chinatravelstatus.com"
+						className="mt-2 inline-block type-body font-medium text-primary-600 hover:underline"
 					>
-						Open the issue tracker →
+						contact@chinatravelstatus.com
 					</a>
-				</p>
+					<p className="mt-3 type-caption text-text-secondary">
+						Include the page URL and the official source when you can. That makes
+						updates faster and easier to verify.
+					</p>
+				</div>
 			</SectionCard>
 
-			<SectionCard title="What Helps Most">
+			<SectionCard title="What To Include">
 				<ul className="space-y-2 type-body text-text-secondary">
 					<li>The exact page URL or route where the problem appears</li>
 					<li>A short explanation of what looks outdated or incorrect</li>
@@ -45,12 +49,20 @@ export default function ContactPage() {
 				</ul>
 			</SectionCard>
 
-			<SectionCard title="Before You Send A Correction">
+			<SectionCard title="Before You Email">
 				<p className="type-body text-text-secondary">
 					Prefer official sources over screenshots, social posts, or second-hand
-					reports. If your report is based on a city-specific practice, include
-					the city, station, airport, or provider so the update can be scoped
+					reports. If your note is based on a city-specific practice, include the
+					city, station, airport, hotel, or provider so the update can be scoped
 					correctly.
+				</p>
+			</SectionCard>
+
+			<SectionCard title="What This Inbox Is For">
+				<p className="type-body text-text-secondary">
+					This inbox is for site content and trust-related feedback. It is not a
+					booking service, visa application channel, or official government help
+					desk.
 				</p>
 			</SectionCard>
 		</DetailPageLayout>
