@@ -397,7 +397,7 @@ Before moving to implementation, verify:
 ## Appendix A: Global Shell Reference
 
 > Outside the first-screen wireframe, but required whenever a shared site header/footer is implemented.
-> First shell implementation brief: [global-shell-v1.md](/Users/kuomac/chinatravelstatus/docs/implementation/global-shell-v1.md)
+> Use this appendix together with the shell rules in `docs/PRD.md` and `docs/ui-design-system.md`.
 
 ### A.1 Header Principles
 

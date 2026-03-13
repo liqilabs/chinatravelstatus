@@ -26,8 +26,10 @@ These docs help execution, but they are not source of truth:
 
 ## Current Structure
 
-- `implementation/global-shell-v1.md`
-- `proposals/google-seo-optimization-plan.md`
+- No active docs currently live under `implementation/`
+- `proposals/non-visa-trust-verification.md`
+- `archive/global-shell-v1.md`
+- `archive/google-seo-optimization-plan.md`
 - `archive/ui-optimization-v1.md`
 
 ## Maintenance Rule
