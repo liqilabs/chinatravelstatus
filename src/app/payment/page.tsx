@@ -5,7 +5,10 @@ import { SectionCard } from "@/components/content/SectionCard";
 import { IntroCallout } from "@/components/content/IntroCallout";
 import { StepList } from "@/components/content/StepList";
 import { StatusGrid } from "@/components/content/StatusGrid";
-import { TrustMetadata } from "@/components/content/TrustMetadata";
+import {
+	TrustMetadata,
+	TrustMetadataGroup,
+} from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -105,18 +108,13 @@ export default async function PaymentPage() {
 						</div>
 					))}
 				</div>
-				<div className="mt-4 space-y-3">
-					<TrustMetadata
-						metadata={paymentContent.trust.cashLegalTender.metadata}
-						claimLabel={paymentContent.trust.cashLegalTender.label}
-						title={null}
-					/>
-					<TrustMetadata
-						metadata={paymentContent.trust.cashScenarios.metadata}
-						claimLabel={paymentContent.trust.cashScenarios.label}
-						title={null}
-					/>
-				</div>
+				<TrustMetadataGroup
+					title={null}
+					items={[
+						paymentContent.trust.cashLegalTender,
+						paymentContent.trust.cashScenarios,
+					]}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Direct Foreign Card Acceptance">
