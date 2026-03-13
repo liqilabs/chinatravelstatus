@@ -16,6 +16,7 @@
 - Do not treat this file as the source of truth for product scope, frozen UI behavior, or visa decision rules.
 - Prefer stable rules from `AGENTS.md` and the docs when this file becomes stale.
 - See `docs/README.md` for the current doc-role split between source-of-truth docs, implementation briefs, proposals, and archive notes.
+- For new features: use `docs/proposals/` while the change is under review, attach wireframes only for user-facing page-structure or UX-flow changes, use `docs/implementation/` for larger implementation briefs, use `tasks/todo.md` for smaller execution notes, and fold accepted decisions back into `docs/PRD.md` and the relevant source-of-truth docs before implementation becomes the default expectation.
 
 ## Project Overview
 
