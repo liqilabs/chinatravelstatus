@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { isProductionHost } from "@/lib/seo";
 
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
 	const response = NextResponse.next();
 
 	if (!isProductionHost(request.headers.get("host"))) {
