@@ -13,7 +13,7 @@ export function SiteFooter() {
 						<div>
 							<div className="flex items-center gap-3">
 								<Image
-									src="/logo.svg"
+									src="/logo.png"
 									alt="China Travel Status logo"
 									width={36}
 									height={36}

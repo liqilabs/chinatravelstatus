@@ -18,6 +18,10 @@ export const metadata: Metadata = {
 	alternates: {
 		canonical: "/",
 	},
+	icons: {
+		icon: "/favicon.png",
+		apple: "/favicon.png",
+	},
 };
 
 export default function RootLayout({
@@ -28,7 +32,6 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<head>
-				<link rel="icon" href="/favicon.svg" type="image/svg+xml"></link>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: webSiteJsonLd() }}
