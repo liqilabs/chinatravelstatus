@@ -239,10 +239,19 @@ Tables used inside cards (e.g. AllOptionsTable, ComparisonTable) follow these ru
 | Row `padding-y` | 12px (`py-3`) | Comfortable row height for touch targets |
 | Highlighted row | `bg-primary-50 rounded-lg` | Soft highlight with rounded corners, not sharp rectangles |
 
-### 4.5 Detail-Page Trust Verification Block
+### 4.5 Detail-Page Trust Verification Patterns
 
-This pattern is for detail pages only. It provides the minimum trust metadata for traveler-facing claims in `Visa`, `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`.
+These patterns are for detail pages only. They provide the minimum trust metadata for traveler-facing claims in `Visa`, `Payment`, `Internet`, `Transport`, `Flights`, and `Hotels`.
 
+Default compact pattern:
+```
+Source and verification
+Sources: Trip.com help center, railway operator notice
+Last verified: 2026-03-13
+Scope: [Platform rule]
+```
+
+Expanded boxed pattern:
 ```
 ┌─────────────────────────────────┐
 │ Source and verification         │  ← Kicker or compact H3
@@ -258,7 +267,7 @@ This pattern is for detail pages only. It provides the minimum trust metadata fo
 | Property | Spec |
 |----------|------|
 | Placement | Inside the relevant section card, directly below or adjacent to the claim it supports |
-| Container | No separate hero treatment; use spacing, divider, or soft inset treatment before adding a boxed sub-card |
+| Container | Compact inset or inline row by default. Use a boxed sub-card only when a single claim or a tight claim group needs stronger separation |
 | Title | `Kicker` or compact `H3`, sentence case. Recommended label: `Source and verification` |
 | Metadata rows | `Caption` size, `text-secondary` labels with readable primary-value contrast |
 | Sources row | Supports `1..n` sources; render as stacked rows or a compact list when there is more than one source |
@@ -268,8 +277,12 @@ This pattern is for detail pages only. It provides the minimum trust metadata fo
 Rules:
 - Always show the actual `Sources`, `Last verified`, and `Scope`; never compress them into a generic `Verified` badge
 - If a section combines multiple claim types, split trust metadata by claim or use multiple rows so the mapping stays explicit
+- Claim-level mapping does not mean every claim needs its own bordered card. Repeated platform rows, comparison rows, or stacked recommendations should normally use compact trust rows or a lightweight inset treatment
+- Use the boxed pattern only for a section-level primary claim, a live-quote widget, or a small group of tightly related claims where extra separation improves readability
 - `official_policy`, `platform_rule`, and `maintained_practical_guidance` are the only allowed `verificationScope` values; display them as `Official policy`, `Platform rule`, and `Maintained practical guidance`
 - If a claim has multiple sources, do not collapse them into a single generic source label; render each source distinctly
+- `url-backed` sources render as clickable links and must go to the claim-relevant page, notice, help article, route page, product page, or endpoint
+- `record-backed` sources render as plain text or an explicit internal-record reference; do not style them as external links and do not assign homepage or root-directory placeholders
 - `Official policy`, `Platform rule`, and `Maintained practical guidance` are evidence categories, not traveler status signals; style them neutrally
 - For `Maintained practical guidance`, the surrounding copy should make clear that the claim is manually maintained and not an official guarantee
 - Live quote widgets such as exchange-rate quotes use a lighter metadata pattern: `Sources + Updated at`. Do not force them into the maintained-claim trust block unless the widget also makes a maintained claim.

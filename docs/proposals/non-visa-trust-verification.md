@@ -4,7 +4,7 @@
 >
 > Doc role: proposal archive. Source-of-truth decisions have been folded into `docs/PRD.md` and `docs/ui-design-system.md`.
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Date:** 2026-03-13  
 **Status:** Accepted
 
@@ -35,6 +35,11 @@
 - `sources`，支持 `1..n`
 - `lastVerified`
 - `verificationScope`
+
+`sources` 只允许两种展示类型：
+
+- `url-backed source`：有公开 URL，渲染为可点击链接，且必须直达当前 claim 对应的 supporting page / notice / help page / route page / product page / endpoint
+- `record-backed source`：没有公开 URL，渲染为非链接文本或明确的内部记录引用；不得伪装成外部链接，也不能 fallback 到 homepage / root URL
 
 `verificationScope` 已收敛为 closed enum，仅允许：
 
@@ -107,6 +112,10 @@
 - detail pages 中，维护型 claim 展示 `sources + lastVerified + verificationScope`
 - dynamic live quote 展示 `sources + updatedAt`
 - source attribution 支持 `1..n` sources，不接受只在页脚放一个总 source list
+- claim-level mapping 不等于每个 claim 都要渲染一个独立 boxed block；重复列表、平台行、比较行默认应使用更轻的 compact trust row 或 inset evidence pattern
+- 只有在单个主 claim、一个紧密相关的小 claim 组、或 live quote widget 需要单独隔离时，才使用完整 boxed trust block
+- `url-backed source` 必须能追到当前 claim 背后的具体页面、公告、帮助页、route page、product page 或 endpoint
+- `record-backed source` 必须以非链接文本或明确的内部记录引用展示；不能伪造外链，更不能 fallback 到 homepage / 根目录链接
 - 不使用笼统的“已验证”文案
 - 不引入黑箱 trust score
 - 不把人工维护结论伪装成官方政策
@@ -121,9 +130,11 @@
 - `Payment / Internet / Transport / Flights / Hotels` 都有明确的 trust verification 展示方式
 - 用户可以区分 `Official policy`、`Platform rule`、`Maintained practical guidance`
 - 维护型 claim 都有可追溯 `sources`
+- source attribution 必须落到 claim-specific supporting page / endpoint / identifiable maintenance record，不能只给站点根路径
 - 维护型 claim 都有 `lastVerified`
 - dynamic live quote 都有 `updatedAt`
 - 多 source claim 支持 `1..n` sources
+- 页面不应因为逐条 claim 都使用完整 boxed block 而破坏阅读节奏；compact-first 是默认模式
 - 首页信息密度不被破坏
 
 ---
@@ -146,3 +157,5 @@
    - dynamic live quote：`sources + updatedAt`
 4. `verificationScope` 使用 closed enum：`official_policy`、`platform_rule`、`maintained_practical_guidance`
 5. 多 source 是正式契约的一部分，支持 `1..n` sources
+6. claim-level trust metadata 采用 compact-first 展示，不要求每条 claim 都是完整 boxed block
+7. source attribution 必须可追到具体 supporting page、endpoint 或可识别维护记录，不能用泛化根链接代替
