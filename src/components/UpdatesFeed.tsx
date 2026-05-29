@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExternalLink } from "@/components/ExternalLink";
 import type { TravelUpdate, TravelUpdateCategory } from "@/data/updates-content";
 
 const categoryStyles: Record<TravelUpdateCategory, string> = {
@@ -55,14 +56,12 @@ export function UpdatesFeed({
 					</h3>
 					<p className="mt-2 type-body text-text-secondary">{item.description}</p>
 					<div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-						<a
+						<ExternalLink
 							href={item.sourceUrl}
-							target="_blank"
-							rel="noopener noreferrer"
 							className="type-body text-primary-600 hover:underline"
 						>
 							Source: {item.sourceName} →
-						</a>
+						</ExternalLink>
 						{showRelatedLink ? (
 							<Link
 								href={item.relatedHref}

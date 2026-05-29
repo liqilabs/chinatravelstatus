@@ -1,3 +1,5 @@
+import { ExternalLink } from "@/components/ExternalLink";
+
 export function SourceAttribution({
 	sources,
 	lastVerified,
@@ -15,14 +17,12 @@ export function SourceAttribution({
 				{sources.map((s) => (
 					<p key={`${s.authority}-${s.url ?? ""}`} className="type-caption text-text-secondary">
 						{s.url ? (
-							<a
+							<ExternalLink
 								href={s.url}
-								target="_blank"
-								rel="noopener noreferrer"
 								className="text-primary-600 hover:underline"
 							>
 								{s.authority}
-							</a>
+							</ExternalLink>
 						) : (
 							s.authority
 						)}

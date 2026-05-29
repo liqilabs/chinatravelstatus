@@ -11,6 +11,7 @@ import { internetContent } from "@/data/internet-content";
 import PaymentPage from "@/app/payment/page";
 import TransportPage from "@/app/transport/page";
 import { TrustMetadata } from "@/components/content/TrustMetadata";
+import { ExternalLink, getExternalLinkRel } from "@/components/ExternalLink";
 import {
 	type MaintainedTrustMetadata,
 	type NonVisaTrustMetadata,
@@ -226,8 +227,30 @@ describe("non-visa trust metadata", () => {
 		);
 
 		assert.match(html, /href="https:\/\/example\.com\/support\/article"/);
+		assert.match(html, /rel="noopener noreferrer"/);
 		assert.equal((html.match(/<a /g) ?? []).length, 1);
 		assert.match(html, /China Travel Status review record TEST-123/);
+	});
+
+	test("external link policy only adds nofollow to commercial outbound links", () => {
+		assert.equal(getExternalLinkRel("reference"), "noopener noreferrer");
+		assert.equal(getExternalLinkRel("commercial"), "nofollow noopener noreferrer");
+
+		const referenceHtml = renderToStaticMarkup(
+			createElement(ExternalLink, {
+				href: "https://example.com/policy",
+			}, "Reference source"),
+		);
+		const commercialHtml = renderToStaticMarkup(
+			createElement(ExternalLink, {
+				href: "https://example.com/product",
+				kind: "commercial",
+			}, "Commercial link"),
+		);
+
+		assert.match(referenceHtml, /rel="noopener noreferrer"/);
+		assert.doesNotMatch(referenceHtml, /nofollow/);
+		assert.match(commercialHtml, /rel="nofollow noopener noreferrer"/);
 	});
 
 	test("transport page maps domestic-flight trust metadata to the domestic flights section, not the snapshot", () => {

@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/BrandLogo";
+import { ExternalLink } from "@/components/ExternalLink";
 
 export function ComparisonTable({
 	headers,
@@ -40,9 +41,9 @@ export function ComparisonTable({
 										<span className="inline-flex items-center gap-2">
 											<BrandLogo domain={logoDomains[rowIndex]!} name={cell} size={20} />
 											{providerUrls?.[rowIndex] ? (
-												<a href={providerUrls[rowIndex]} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">
+												<ExternalLink href={providerUrls[rowIndex]} kind="commercial" className="text-primary-600 hover:underline">
 													{cell}
-												</a>
+												</ExternalLink>
 											) : (
 												cell
 											)}

@@ -17,7 +17,7 @@ export function SiteHeader() {
 	const pathname = usePathname();
 
 	return (
-		<header className="border-b border-border bg-bg-card">
+		<header className="sticky top-0 z-30 border-b border-white/60 bg-[rgba(248,250,252,0.82)] backdrop-blur-xl">
 			<div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
 				<div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 					<div className="flex min-w-0 flex-col items-center gap-2 min-[640px]:flex-row min-[640px]:items-center">
@@ -35,7 +35,7 @@ export function SiteHeader() {
 							<span className="min-w-0">China Travel Status</span>
 						</Link>
 						<div
-							className="cts-monitor-pill inline-flex items-center gap-2 rounded-full border border-border px-2.5 py-1 text-text-secondary"
+							className="cts-monitor-pill inline-flex items-center gap-2 rounded-full border border-border/80 px-2.5 py-1 text-text-secondary shadow-sm"
 							aria-label="Policy changes monitored"
 						>
 							<span className="cts-monitor-dot" aria-hidden="true" />
