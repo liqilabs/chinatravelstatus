@@ -134,12 +134,12 @@ export function CountryDetector({
 	return (
 		<div ref={containerRef} className="relative">
 			{/* Collapsed state: show selected country + Change button */}
-			<div className="flex h-12 items-center justify-between rounded-xl border border-border bg-bg-card px-4 py-3">
-				<span className="type-body text-text-primary">
+			<div className="flex h-14 items-center justify-between rounded-2xl border border-border/90 bg-white/85 px-4 py-3 shadow-[0_12px_24px_rgba(15,23,42,0.05)] backdrop-blur-sm transition-shadow duration-200 hover:shadow-[0_16px_32px_rgba(15,23,42,0.08)]">
+				<span className="type-body font-medium text-text-primary">
 					{selected ? `${selected.emoji} ${selected.name}` : "Choose country"}
 				</span>
 				<button
-					className="type-body cursor-pointer font-medium text-primary-600"
+					className="inline-flex cursor-pointer items-center rounded-full border border-primary-200 bg-primary-50 px-3 py-1.5 type-caption font-semibold text-primary-700 transition-colors hover:border-primary-600/40 hover:bg-white"
 					type="button"
 					onPointerDown={(e) => {
 						shouldFocusSearchRef.current =
@@ -156,15 +156,15 @@ export function CountryDetector({
 					}}
 					onClick={toggleOpen}
 				>
-					{selected ? "Change" : "Choose"}
+					{selected ? "Change" : "Choose"} <span aria-hidden="true">▾</span>
 				</button>
 			</div>
 
 			{/* Dropdown panel */}
 			{isOpen && (
-				<div className="absolute left-0 right-0 z-10 mt-2 rounded-xl border border-border bg-bg-card shadow-lg">
+				<div className="absolute left-0 right-0 z-10 mt-2 overflow-hidden rounded-2xl border border-border bg-bg-card shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
 					{/* Search input */}
-					<div className="p-2">
+					<div className="border-b border-border/80 p-3">
 						<input
 							ref={inputRef}
 							type="text"
@@ -172,7 +172,7 @@ export function CountryDetector({
 							onChange={(e) => setSearch(e.target.value)}
 							onKeyDown={handleKeyDown}
 							placeholder="Search country..."
-							className="type-body w-full rounded-lg border border-border bg-bg-card px-3 py-2 text-text-primary placeholder:text-text-secondary outline-none focus:ring-1 focus:ring-primary-600"
+							className="type-body w-full rounded-xl border border-border bg-white px-3 py-2.5 text-text-primary placeholder:text-text-secondary outline-none focus:ring-2 focus:ring-primary-600/20"
 						/>
 					</div>
 
@@ -180,21 +180,21 @@ export function CountryDetector({
 					<ul
 						ref={listRef}
 						role="listbox"
-						className="max-h-80 sm:max-h-[400px] overflow-y-auto px-2 pb-2"
+						className="max-h-80 overflow-y-auto p-2 sm:max-h-[400px]"
 					>
 						{filtered.length === 0 && (
-								<li className="px-3 py-2 type-caption text-text-secondary">
-									No countries found
-								</li>
+							<li className="px-3 py-2 type-caption text-text-secondary">
+								No countries found
+							</li>
 						)}
 						{filtered.map((country, index) => (
 							<li
 								key={country.code}
 								role="option"
 								aria-selected={country.code === selectedCode}
-									className={`type-body cursor-pointer rounded-lg px-3 py-2 text-text-primary ${
+								className={`type-body cursor-pointer rounded-xl px-3 py-2.5 text-text-primary transition-colors ${
 									index === highlightIndex
-										? "bg-primary-600/10"
+										? "bg-primary-50 text-primary-700"
 										: "hover:bg-primary-600/5"
 								}`}
 								onMouseEnter={() => setHighlightIndex(index)}

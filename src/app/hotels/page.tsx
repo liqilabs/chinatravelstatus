@@ -9,6 +9,7 @@ import { TrustMetadata } from "@/components/content/TrustMetadata";
 import { FaqSection } from "@/components/visa/FaqSection";
 import { faqPageJsonLd } from "@/lib/jsonld";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ExternalLink } from "@/components/ExternalLink";
 
 export const metadata: Metadata = {
 	title: "Hotels in China — Foreign Guest Guide & Booking Tips | China Travel Status",
@@ -44,15 +45,14 @@ export default function HotelsPage() {
 							key={p.name}
 							className="rounded-lg border border-border bg-bg-card p-3"
 						>
-							<a
+							<ExternalLink
 								href={p.url}
-								target="_blank"
-								rel="noopener noreferrer"
+								kind="commercial"
 								className="inline-flex items-center gap-2 type-body font-medium text-primary-600 hover:underline"
 							>
 								{p.domain && <BrandLogo domain={p.domain} name={p.name} size={20} />}
 								{p.name} →
-							</a>
+							</ExternalLink>
 							<p className="mt-1 type-body text-text-secondary">
 								{p.description}
 							</p>

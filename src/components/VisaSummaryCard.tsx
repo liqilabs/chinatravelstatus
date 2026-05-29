@@ -35,8 +35,10 @@ export function VisaSummaryCard({
 }: VisaSummaryProps) {
 	return (
 		<div
-			className={`rounded-xl border border-border border-l-4 ${difficultyBorderColor[difficulty]} bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6`}
+			className={`group relative overflow-hidden rounded-[24px] border border-border border-l-4 ${difficultyBorderColor[difficulty]} bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.94))] p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-transform duration-200 sm:p-6`}
 		>
+			<div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/80" />
+
 			{/* Row 1: Verdict + Badge */}
 			<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 				<span className="type-verdict text-text-primary">
@@ -44,7 +46,7 @@ export function VisaSummaryCard({
 				</span>
 				{badge ? (
 					<span
-						className={`inline-block rounded px-2 py-0.5 type-badge text-white ${difficultyBadgeBg[difficulty]}`}
+						className={`inline-flex rounded-full px-2.5 py-1 type-badge text-white shadow-sm ${difficultyBadgeBg[difficulty]}`}
 					>
 						{badge}
 					</span>
@@ -52,30 +54,30 @@ export function VisaSummaryCard({
 			</div>
 
 			{/* Row 2: Method */}
-			<div className="mt-3">
+			<div className="mt-4 rounded-2xl border border-border/70 bg-white/70 p-4">
 				<p className="type-caption text-text-secondary">
 					Best entry method
 				</p>
-				<p className="mt-1 type-body text-text-primary">
+				<p className="mt-1.5 type-body font-medium text-text-primary">
 					{methodDescription}
 				</p>
-			</div>
 
-			{/* Row 3: Supporting detail */}
-			<p className="mt-2.5 type-caption text-text-secondary">
-				{supportingDetail}
-			</p>
+				<p className="mt-3 type-caption text-text-secondary">
+					{supportingDetail}
+				</p>
+			</div>
 
 			{/* Row 4: CTA */}
 			{ctaHref ? (
 				<Link
 					href={ctaHref}
-					className="mt-3.5 inline-block type-body text-primary-600 hover:underline"
+					className="group mt-4 inline-flex items-center gap-1 rounded-full bg-primary-600 px-4 py-2.5 type-body font-medium text-white transition-colors hover:bg-primary-700"
 				>
-					{ctaText}
+					{ctaText.replace(" →", "")}
+					<span className="cts-link-arrow" aria-hidden="true">→</span>
 				</Link>
 			) : (
-				<span className="mt-3.5 inline-block type-body cursor-default text-primary-600 opacity-50">
+				<span className="mt-4 inline-flex items-center gap-1 rounded-full bg-primary-600 px-4 py-2.5 type-body font-medium text-white opacity-50">
 					{ctaText}
 				</span>
 			)}

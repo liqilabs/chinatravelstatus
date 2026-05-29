@@ -98,104 +98,122 @@ export function HomePage({
 	};
 
 	return (
-		<main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-12">
-			{/* Block 1: Headline */}
-			<h1 className="type-h1 text-text-primary">
-				Your guide to visiting China, right now.
-			</h1>
+		<main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+			<section className="cts-stage rounded-[28px] px-4 py-5 sm:px-6 sm:py-7">
+				<div className="relative">
+					{/* Block 1: Headline */}
+					<h1 className="max-w-[12ch] type-h1 text-balance text-text-primary sm:max-w-[14ch]">
+						Your guide to visiting China, right now.
+					</h1>
 
-			{/* Block 2: Country Detector */}
-			<div className="mt-4 sm:mt-6">
-				<p className="mb-2 type-caption text-text-secondary">{detectorLine}</p>
-				<CountryDetector
-					countries={countryList}
-					selectedCode={countryData?.code ?? null}
-					onSelect={handleCountrySelect}
-				/>
-			</div>
+					{/* Block 2: Country Detector */}
+					<div className="mt-4 sm:mt-6">
+						<div className="rounded-2xl border border-white/70 bg-white/60 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-sm">
+							<p className="mb-3 type-caption text-text-secondary">{detectorLine}</p>
+							<CountryDetector
+								countries={countryList}
+								selectedCode={countryData?.code ?? null}
+								onSelect={handleCountrySelect}
+							/>
+						</div>
+					</div>
 
-			{/* Block 3: Visa Summary */}
-			<div className="mt-4 sm:mt-6">
-				<VisaSummaryCard
-					verdict={
-						dashboard?.verdict ?? "Choose your country to see entry status"
-					}
-					badge={dashboard?.badge ?? "Select country"}
-					difficulty={dashboard?.difficulty ?? "neutral"}
-					methodDescription={
-						dashboard?.methodDescription ??
-						"Pick your passport country above to see the best entry method."
-					}
-					supportingDetail={
-						dashboard?.supportingDetail ??
-						"Visa-free, transit, and visa-required rules depend on your passport."
-					}
-					ctaText={countryData ? "View full guide →" : "Select a country above"}
-					ctaHref={countryData ? `/visa/${countryData.code.toLowerCase()}` : undefined}
-				/>
-			</div>
+					{/* Block 3: Visa Summary */}
+					<div className="mt-4 sm:mt-6">
+						<VisaSummaryCard
+							verdict={
+								dashboard?.verdict ?? "Choose your country to see entry status"
+							}
+							badge={dashboard?.badge ?? "Select country"}
+							difficulty={dashboard?.difficulty ?? "neutral"}
+							methodDescription={
+								dashboard?.methodDescription ??
+								"Pick your passport country above to see the best entry method."
+							}
+							supportingDetail={
+								dashboard?.supportingDetail ??
+								"Visa-free, transit, and visa-required rules depend on your passport."
+							}
+							ctaText={countryData ? "View full guide →" : "Select a country above"}
+							ctaHref={countryData ? `/visa/${countryData.code.toLowerCase()}` : undefined}
+						/>
+					</div>
 
-			{/* Block 4: Readiness Cards */}
-			<div className="mt-4 sm:mt-6 grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 sm:gap-4">
-				<ReadinessCard
-					title="Payment"
-					status={readiness?.payment.status ?? "caution"}
-					conclusion={
-						readiness?.payment.conclusion ??
-						"Choose your country to see the right payment setup advice."
-					}
-					ctaText="Learn more →"
-					ctaHref="/payment"
-				/>
-				<ReadinessCard
-					title="Internet"
-					status={readiness?.internet.status ?? "caution"}
-					conclusion={
-						readiness?.internet.conclusion ??
-						"Choose your country to see the safest connectivity setup before arrival."
-					}
-					ctaText="Learn more →"
-					ctaHref="/internet"
-				/>
-			</div>
+					{/* Block 4: Readiness Cards */}
+					<div className="mt-4 grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 sm:mt-5 sm:gap-4">
+						<ReadinessCard
+							title="Payment"
+							status={readiness?.payment.status ?? "caution"}
+							conclusion={
+								readiness?.payment.conclusion ??
+								"Choose your country to see the right payment setup advice."
+							}
+							ctaText="Learn more →"
+							ctaHref="/payment"
+						/>
+						<ReadinessCard
+							title="Internet"
+							status={readiness?.internet.status ?? "caution"}
+							conclusion={
+								readiness?.internet.conclusion ??
+								"Choose your country to see the safest connectivity setup before arrival."
+							}
+							ctaText="Learn more →"
+							ctaHref="/internet"
+						/>
+					</div>
+				</div>
+			</section>
 
 			{/* Block 5: Platform Navigation Cards */}
-			<div className="mt-6 sm:mt-8">
-				<p className="mb-3 type-kicker text-text-secondary">
-					More Planning
-				</p>
-				<div className="grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+			<section className="cts-panel mt-6 rounded-[28px] p-4 sm:mt-8 sm:p-6">
+				<div className="flex items-center justify-between gap-3">
+					<div>
+						<p className="type-kicker text-text-secondary">More Planning</p>
+						<h2 className="mt-1 type-h2 text-text-primary">
+							Keep the rest of the trip simple
+						</h2>
+					</div>
+				</div>
+				<div className="mt-4 grid grid-cols-1 gap-3 min-[320px]:grid-cols-2 lg:grid-cols-3 sm:gap-4">
 					<ReadinessCard
 						title="Flights"
 						status="ready"
-						conclusion="Compare on Google Flights, Skyscanner, Trip.com"
+						conclusion="Compare on Google Flights, Skyscanner, and Trip.com before booking."
 						ctaText="Learn more →"
 						ctaHref="/flights"
 					/>
 					<ReadinessCard
 						title="Hotels"
 						status="caution"
-						conclusion="Some properties still struggle with foreign-passport check-in"
+						conclusion="Check foreign-passport acceptance early instead of assuming every listing can host you."
 						ctaText="Learn more →"
 						ctaHref="/hotels"
 					/>
 					<ReadinessCard
 						title="Transport"
 						status="ready"
-						conclusion="12306, metro QR, and DiDi work well for most foreign visitors"
+						conclusion="12306, metro QR, and DiDi cover most intercity and urban travel with minimal friction."
 						ctaText="Learn more →"
 						ctaHref="/transport"
 					/>
 				</div>
-			</div>
+			</section>
 
-			<div className="mt-6 sm:mt-8">
-				<div className="mb-3 flex items-center justify-between gap-3">
-					<p className="type-kicker text-text-secondary">
-						Recent Updates
-					</p>
-					<Link href="/updates" className="type-body text-primary-600 hover:underline">
-						View archive →
+			<section className="cts-panel mt-6 rounded-[28px] p-4 sm:mt-8 sm:p-6">
+				<div className="mb-4 flex items-center justify-between gap-3">
+					<div>
+						<p className="type-kicker text-text-secondary">Recent Updates</p>
+						<h2 className="mt-1 type-h2 text-text-primary">
+							What changed recently
+						</h2>
+					</div>
+					<Link
+						href="/updates"
+						className="group inline-flex items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-3 py-2 type-caption font-semibold text-primary-700 transition-colors hover:border-primary-600/40 hover:bg-white"
+					>
+						View archive
+						<span className="cts-link-arrow" aria-hidden="true">→</span>
 					</Link>
 				</div>
 				<UpdatesFeed
@@ -203,54 +221,59 @@ export function HomePage({
 					showRelatedLink={false}
 					emptyMessage="No major travel updates were added in the last 30 days."
 				/>
-			</div>
+			</section>
 
-			<section className="mt-6 scroll-mt-24 sm:mt-8">
+			<section className="cts-panel mt-6 scroll-mt-24 rounded-[28px] p-4 sm:mt-8 sm:p-6">
 				<div className="sm:flex sm:items-center sm:gap-3">
-					<h2 className="type-h2 text-text-primary">
-						China Entry Guides by Passport
-					</h2>
-					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
+					<div>
+						<p className="type-kicker text-text-secondary">Passport Guides</p>
+						<h2 className="mt-1 type-h2 text-text-primary">
+							China entry guides by passport
+						</h2>
+					</div>
+					<div className="mt-3 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
 				</div>
-				<p className="mt-4 max-w-2xl type-caption text-text-secondary">
+				<p className="mt-4 max-w-2xl type-body text-text-secondary">
 					Use the country guides below when you need a stable, passport-specific entry answer for China.
-					The detail pages cover visa-free, transit-only, and regular-visa cases for foreign travelers.
+					Each guide keeps the quick verdict, best entry method, and full conditions in one place.
 				</p>
-				<div className="mt-4 rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-5">
-					<div className="flex flex-wrap gap-x-4 gap-y-2">
-						{topCountryGuides.map((country) => (
+				<div className="mt-5 flex flex-wrap gap-2.5">
+					{topCountryGuides.map((country) => (
+						<Link
+							key={country.code}
+							href={country.href}
+							className="group inline-flex items-center gap-1 rounded-full border border-border bg-white px-3 py-2 type-body text-text-primary shadow-sm transition-colors hover:border-primary-200 hover:text-primary-700"
+						>
+							<span>{country.emoji}</span>
+							<span>{country.name}</span>
+						</Link>
+					))}
+					<Link
+						href="/visa"
+						className="group inline-flex items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-3 py-2 type-body font-medium text-primary-700 transition-colors hover:border-primary-600/40 hover:bg-white"
+					>
+						All country guides
+						<span className="cts-link-arrow" aria-hidden="true">→</span>
+					</Link>
+				</div>
+				<div className="mt-6 border-t border-border pt-5">
+					<p className="mb-3 type-kicker text-text-secondary">Core Planning Guides</p>
+					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+						{homepageSeoGuideLinks.map((guide) => (
 							<Link
-								key={country.code}
-								href={country.href}
-								className="type-body text-primary-600 hover:underline"
+								key={guide.href}
+								href={guide.href}
+								className="group rounded-[20px] border border-border bg-white px-4 py-4 shadow-sm transition-colors hover:border-primary-200"
 							>
-								{country.emoji} {country.name}
+								<span className="inline-flex items-center gap-1 type-body font-medium text-primary-700">
+									{guide.label}
+									<span className="cts-link-arrow" aria-hidden="true">→</span>
+								</span>
+								<span className="mt-2 block type-caption text-text-secondary">
+									{guide.description}
+								</span>
 							</Link>
 						))}
-						<Link href="/visa" className="type-body font-medium text-primary-600 hover:underline">
-							All country guides →
-						</Link>
-					</div>
-					<div className="mt-5 border-t border-border pt-4">
-						<p className="mb-3 type-kicker text-text-secondary">
-							Core Planning Guides
-						</p>
-						<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-							{homepageSeoGuideLinks.map((guide) => (
-								<Link
-									key={guide.href}
-									href={guide.href}
-									className="rounded-lg border border-border bg-bg-page px-3 py-3 transition-colors hover:border-primary-200"
-								>
-									<span className="type-body font-medium text-primary-600">
-										{guide.label} →
-									</span>
-									<span className="mt-1 block type-caption text-text-secondary">
-										{guide.description}
-									</span>
-								</Link>
-							))}
-						</div>
 					</div>
 				</div>
 			</section>

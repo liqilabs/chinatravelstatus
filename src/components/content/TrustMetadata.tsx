@@ -2,6 +2,7 @@ import {
 	type NonVisaTrustMetadata,
 	VERIFICATION_SCOPE_LABELS,
 } from "@/data/non-visa-trust";
+import { ExternalLink } from "@/components/ExternalLink";
 
 function buildRootClassName(variant: "compact" | "boxed") {
 	return variant === "boxed"
@@ -82,14 +83,12 @@ export function TrustMetadata({
 									className="type-caption text-text-primary"
 								>
 									{source.kind === "url" ? (
-										<a
+										<ExternalLink
 											href={source.url}
-											target="_blank"
-											rel="noopener noreferrer"
 											className="text-primary-600 hover:underline"
 										>
 											{source.label}
-										</a>
+										</ExternalLink>
 									) : (
 										<span>{source.label}</span>
 									)}
