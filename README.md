@@ -1,47 +1,48 @@
-# OpenNext Starter
+# ChinaTravelStatus
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Structured travel information dashboard for foreigners visiting China.
 
-## Getting Started
+Repository: https://github.com/liqilabs/chinatravelstatus
 
-Read the documentation at https://opennext.js.org/cloudflare.
-
-## Develop
-
-Run the Next.js development server:
+## Local Development
 
 ```bash
 npm run dev
-# or similar package manager command
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Preview
-
-Preview the application locally on the Cloudflare runtime:
+## Verification
 
 ```bash
-npm run preview
-# or similar package manager command
+npm run test
+npm run lint
+npm run build
 ```
 
-## Deploy
+`npm run build` verifies the Next.js application build. Cloudflare Workers deployment uses the OpenNext build below.
 
-Deploy the application to Cloudflare:
+## Cloudflare Workers Deployment
+
+This project deploys as a Cloudflare Worker through OpenNext for Cloudflare.
+
+Local deploy:
 
 ```bash
 npm run deploy
-# or similar package manager command
 ```
 
-## Learn More
+Local Cloudflare runtime preview:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run preview
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cloudflare Workers Builds should use these commands:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Trigger | Branches | Build command | Deploy command |
+| --- | --- | --- | --- |
+| Production | `main` | `npx opennextjs-cloudflare build` | `npx wrangler deploy` |
+| Non-production | all except `main` | `npx opennextjs-cloudflare build` | `npx wrangler versions upload` |
+
+Do not use `npm run build` or `pnpm run build` as the Workers build command; those run the plain Next.js build and do not generate `.open-next/worker.js`.
