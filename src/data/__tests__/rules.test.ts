@@ -220,7 +220,7 @@ describe("all countries validation", () => {
 			assert.ok(detail.faq.length > 0, `${code}: no FAQ generated`);
 			assert.ok(detail.allOptions.length >= 2, `${code}: too few options`);
 			assert.ok(detail.sources.length >= 2, `${code}: too few sources`);
-			assert.strictEqual(detail.lastVerified, "2026-03-13", `${code}: stale verification date`);
+			assert.strictEqual(detail.lastVerified, "2026-06-13", `${code}: stale verification date`);
 		}
 	});
 });
