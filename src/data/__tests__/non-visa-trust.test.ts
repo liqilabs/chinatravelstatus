@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { createElement } from "react";
+import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import FlightsPage from "@/app/flights/page";
 import HotelsPage from "@/app/hotels/page";
@@ -21,6 +21,14 @@ import {
 } from "@/data/non-visa-trust";
 import { paymentContent } from "@/data/payment-content";
 import { transportContent } from "@/data/transport-content";
+
+type ExternalLinkTestProps = Omit<Parameters<typeof ExternalLink>[0], "children"> & {
+	children?: ReactNode;
+};
+
+const ExternalLinkForCreateElement = ExternalLink as (
+	props: ExternalLinkTestProps,
+) => ReturnType<typeof ExternalLink>;
 
 const VALID_SCOPES = new Set([
 	"official_policy",
@@ -237,12 +245,12 @@ describe("non-visa trust metadata", () => {
 		assert.equal(getExternalLinkRel("commercial"), "nofollow noopener noreferrer");
 
 		const referenceHtml = renderToStaticMarkup(
-			createElement(ExternalLink, {
+			createElement(ExternalLinkForCreateElement, {
 				href: "https://example.com/policy",
 			}, "Reference source"),
 		);
 		const commercialHtml = renderToStaticMarkup(
-			createElement(ExternalLink, {
+			createElement(ExternalLinkForCreateElement, {
 				href: "https://example.com/product",
 				kind: "commercial",
 			}, "Commercial link"),
