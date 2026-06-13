@@ -2,7 +2,7 @@ import type { CountryVisaData } from "./types";
 
 type Source = CountryVisaData["sources"][number];
 
-const LAST_VERIFIED = "2026-03-13";
+const LAST_VERIFIED = "2026-06-13";
 
 const transitSamplePorts = [
   "Beijing",
