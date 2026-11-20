@@ -46,8 +46,12 @@ const sourceUnilateralGcc: Source = {
   url: "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/lxjzh/202505/t20250528_11635366.html",
 };
 const sourceUnilateralRussia: Source = {
-  authority: "Chinese MFA briefing on the Russia visa-free trial",
-  url: "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/202509/t20250902_11700617.html",
+  authority: "Chinese MFA briefing on the extension of visa-free entry for Russia",
+  url: "https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202605/t20260520_11914528.html",
+};
+const sourceUnilateralCurrentFaq: Source = {
+  authority: "China Consular Service FAQs on visa-free entry",
+  url: "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
 };
 const sourceUnilateralSweden: Source = {
   authority: "Chinese MFA briefing on adding Sweden to the visa-free scheme",
@@ -135,6 +139,7 @@ function makeUnilateralCountry({
   sources,
   notes,
   transitEligible,
+  lastVerified = LAST_VERIFIED,
 }: {
   code: string;
   name: string;
@@ -144,6 +149,7 @@ function makeUnilateralCountry({
   sources: Source[];
   notes: string | null;
   transitEligible: boolean;
+  lastVerified?: string;
 }): CountryVisaData {
   return {
     code,
@@ -162,7 +168,7 @@ function makeUnilateralCountry({
     transitVisaFree: makeTransitVisaFree(transitEligible),
     regularVisa: makeRegularVisa(null, easyVisaTypes),
     sources,
-    lastVerified: LAST_VERIFIED,
+    lastVerified,
     notes,
   };
 }
@@ -425,8 +431,9 @@ const ru = makeUnilateralCountry({
   name: "Russia",
   emoji: "\u{1F1F7}\u{1F1FA}",
   policyStart: "2025-09-15",
-  policyEnd: "2026-09-14",
-  sources: [sourceUnilateralRussia, sourceUnilateral2025Faq, sourceTransitPolicy],
+  policyEnd: "2027-12-31",
+  sources: [sourceUnilateralRussia, sourceUnilateralCurrentFaq, sourceTransitPolicy],
+  lastVerified: "2026-11-20",
   notes: "Temporary unilateral visa-free arrangement for ordinary passport holders.",
   transitEligible: true,
 });

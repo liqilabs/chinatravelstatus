@@ -79,6 +79,19 @@ describe("data facts", () => {
 		assert.strictEqual(countries.ca.visaFree.policyStart, "2026-02-17");
 	});
 
+	test("Russia's unilateral visa-free extension is reflected in its guide", () => {
+		const country = countries.ru;
+		const detail = generateVisaDetail(country);
+		assert.strictEqual(country.visaFree.policyStart, "2025-09-15");
+		assert.strictEqual(country.visaFree.policyEnd, "2027-12-31");
+		assert.strictEqual(detail.bestMethod.priority, 1);
+		assert.ok(detail.bestMethod.restrictions.includes("Policy valid until 2027-12-31"));
+		const recommended = detail.allOptions.find((option) => option.recommendation);
+		assert.strictEqual(recommended?.maxStay, "30 days");
+		assert.strictEqual(recommended?.conditions, "Valid until 2027-12-31");
+		assert.strictEqual(detail.lastVerified, "2026-11-20");
+	});
+
 	test("transit policy stores total ports separately from sample ports", () => {
 		assert.strictEqual(countries.us.transitVisaFree.totalPorts, 65);
 		assert.strictEqual(countries.us.transitVisaFree.regions, 24);
@@ -220,7 +233,7 @@ describe("all countries validation", () => {
 			assert.ok(detail.faq.length > 0, `${code}: no FAQ generated`);
 			assert.ok(detail.allOptions.length >= 2, `${code}: too few options`);
 			assert.ok(detail.sources.length >= 2, `${code}: too few sources`);
-			assert.strictEqual(detail.lastVerified, "2026-06-13", `${code}: stale verification date`);
+			assert.match(detail.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${code}: missing or invalid verification date`);
 		}
 	});
 });
