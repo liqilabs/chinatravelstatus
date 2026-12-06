@@ -13,7 +13,7 @@ const internetSetupRequired: ReadinessData = {
 	conclusion: "Roaming eSIM works well, but set it up before arrival",
 };
 
-// key 是小写 country code
+// Keys are lowercase ISO alpha-2 country codes
 const readinessData: Record<string, CountryReadiness> = {
 	us: {
 		payment: { status: "ready", conclusion: "Foreign cards work on Alipay" },
@@ -146,7 +146,7 @@ const defaultReadiness: CountryReadiness = {
 	internet: internetSetupRequired,
 };
 
-/** 获取指定国家的 readiness 数据，找不到则返回默认 */
+/** Returns readiness data for a country code, falling back to default guidance. */
 export function getReadiness(countryCode: string): CountryReadiness {
 	return readinessData[countryCode.toLowerCase()] ?? defaultReadiness;
 }
