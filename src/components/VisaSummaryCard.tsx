@@ -17,7 +17,14 @@ const difficultyBorderColor = {
 	neutral: "border-l-status-gray",
 } as const;
 
-const difficultyBadgeBg = {
+const difficultyBadgeClass = {
+	easy: "cts-status-badge cts-status-badge-easy",
+	medium: "cts-status-badge cts-status-badge-medium",
+	hard: "cts-status-badge cts-status-badge-hard",
+	neutral: "cts-status-badge cts-status-badge-neutral",
+} as const;
+
+const difficultyDotBg = {
 	easy: "bg-status-green",
 	medium: "bg-status-amber",
 	hard: "bg-status-red",
@@ -46,8 +53,12 @@ export function VisaSummaryCard({
 				</span>
 				{badge ? (
 					<span
-						className={`inline-flex rounded-full px-2.5 py-1 type-badge text-white shadow-sm ${difficultyBadgeBg[difficulty]}`}
+						className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 type-badge ${difficultyBadgeClass[difficulty]}`}
 					>
+						<span
+							className={`h-1.5 w-1.5 shrink-0 rounded-full ${difficultyDotBg[difficulty]}`}
+							aria-hidden="true"
+						/>
 						{badge}
 					</span>
 				) : null}

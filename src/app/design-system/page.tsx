@@ -304,13 +304,13 @@ export default function DesignSystemPage() {
 					<div className="rounded-2xl border border-border bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6">
 						<p className="type-h1 text-text-primary">Your guide to visiting China, right now.</p>
 						<p className="mt-4 type-caption text-text-secondary">
-							Looks like you&apos;re from the United States. Best time to visit:
+							Looks like you&apos;re from Australia. Best time to visit:
 							Mar-May, Sep-Nov.
 						</p>
 					<div className="mt-2">
 						<DesignSystemCountrySelectorPreview
 							countries={previewCountries}
-							initialCode="US"
+							initialCode="AU"
 						/>
 					</div>
 					<div className="mt-4">
@@ -319,7 +319,7 @@ export default function DesignSystemPage() {
 							badge="Easy"
 							difficulty="easy"
 							methodDescription="Use 30-day visa-free entry. No visa application needed."
-							supportingDetail="Valid until December 31, 2026. Passport should be valid for at least 6 months."
+							supportingDetail="Valid until December 31, 2028. Passport should be valid for at least 6 months."
 							ctaText="View full guide →"
 							ctaHref="/visa/au"
 						/>

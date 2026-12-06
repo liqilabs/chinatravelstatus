@@ -63,7 +63,6 @@ body::before {
 
 .cts-stage {
   position: relative;
-  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.75);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 242, 255, 0.92)),
@@ -73,7 +72,15 @@ body::before {
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.cts-stage::before {
+.cts-stage-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cts-stage-glow::before {
   content: "";
   position: absolute;
   inset: auto auto -72px -48px;
@@ -84,7 +91,7 @@ body::before {
   pointer-events: none;
 }
 
-.cts-stage::after {
+.cts-stage-glow::after {
   content: "";
   position: absolute;
   inset: -60px -48px auto auto;
@@ -93,6 +100,32 @@ body::before {
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(20, 184, 166, 0.12), transparent 72%);
   pointer-events: none;
+}
+
+.cts-status-badge {
+  color: var(--text-primary);
+  border-width: 1px;
+  border-style: solid;
+}
+
+.cts-status-badge-easy {
+  background: color-mix(in srgb, var(--status-green) 14%, white);
+  border-color: color-mix(in srgb, var(--status-green) 36%, white);
+}
+
+.cts-status-badge-medium {
+  background: color-mix(in srgb, var(--status-amber) 16%, white);
+  border-color: color-mix(in srgb, var(--status-amber) 40%, white);
+}
+
+.cts-status-badge-hard {
+  background: color-mix(in srgb, var(--status-red) 12%, white);
+  border-color: color-mix(in srgb, var(--status-red) 34%, white);
+}
+
+.cts-status-badge-neutral {
+  background: color-mix(in srgb, var(--status-gray) 16%, white);
+  border-color: color-mix(in srgb, var(--status-gray) 38%, white);
 }
 
 .cts-panel {

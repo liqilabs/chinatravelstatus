@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 
 interface CountryOption {
 	code: string;
@@ -22,6 +22,7 @@ export function CountryDetector({
 	const [isOpen, setIsOpen] = useState(false);
 	const [search, setSearch] = useState("");
 	const [highlightIndex, setHighlightIndex] = useState(0);
+	const listboxId = useId();
 
 	const containerRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -30,19 +31,19 @@ export function CountryDetector({
 
 	const selected = countries.find((c) => c.code === selectedCode);
 
+	const trimmedSearch = search.trim();
 	const filtered = countries.filter((c) => {
-		const q = search.toLowerCase();
+		const q = trimmedSearch.toLowerCase();
 		return (
 			c.name.toLowerCase().includes(q) ||
 			c.code.toLowerCase().includes(q) ||
-			c.emoji.includes(search)
+			c.emoji.includes(trimmedSearch)
 		);
 	});
-
-	// Reset highlight when filter changes
-	useEffect(() => {
-		setHighlightIndex(0);
-	}, [search]);
+	const activeOptionId =
+		isOpen && filtered[highlightIndex]
+			? `${listboxId}-option-${filtered[highlightIndex].code}`
+			: undefined;
 
 	// Scroll highlighted item into view
 	useEffect(() => {
@@ -100,6 +101,7 @@ export function CountryDetector({
 	const toggleOpen = useCallback(() => {
 		setIsOpen((prev) => !prev);
 		setSearch("");
+		setHighlightIndex(0);
 	}, []);
 
 	const handleKeyDown = useCallback(
@@ -141,6 +143,9 @@ export function CountryDetector({
 				<button
 					className="inline-flex cursor-pointer items-center rounded-full border border-primary-200 bg-primary-50 px-3 py-1.5 type-caption font-semibold text-primary-700 transition-colors hover:border-primary-600/40 hover:bg-white"
 					type="button"
+					aria-expanded={isOpen}
+					aria-haspopup="listbox"
+					aria-controls={listboxId}
 					onPointerDown={(e) => {
 						shouldFocusSearchRef.current =
 							e.pointerType !== "touch" && shouldAutoFocusSearch();
@@ -168,28 +173,43 @@ export function CountryDetector({
 						<input
 							ref={inputRef}
 							type="text"
+							role="combobox"
+							aria-label="Search country"
+							aria-expanded={isOpen}
+							aria-controls={listboxId}
+							aria-autocomplete="list"
+							aria-activedescendant={activeOptionId}
 							value={search}
-							onChange={(e) => setSearch(e.target.value)}
+							onChange={(e) => {
+								setSearch(e.target.value);
+								setHighlightIndex(0);
+							}}
 							onKeyDown={handleKeyDown}
 							placeholder="Search country..."
-							className="type-body w-full rounded-xl border border-border bg-white px-3 py-2.5 text-text-primary placeholder:text-text-secondary outline-none focus:ring-2 focus:ring-primary-600/20"
+							className="w-full rounded-xl border border-border bg-white px-3 py-2.5 text-base leading-normal text-text-primary placeholder:text-text-secondary outline-none focus:ring-2 focus:ring-primary-600/20"
 						/>
 					</div>
 
 					{/* Scrollable list */}
 					<ul
+						id={listboxId}
 						ref={listRef}
 						role="listbox"
+						aria-label="Passport countries"
 						className="max-h-80 overflow-y-auto p-2 sm:max-h-[400px]"
 					>
 						{filtered.length === 0 && (
-							<li className="px-3 py-2 type-caption text-text-secondary">
+							<li
+								role="presentation"
+								className="px-3 py-2 type-caption text-text-secondary"
+							>
 								No countries found
 							</li>
 						)}
 						{filtered.map((country, index) => (
 							<li
 								key={country.code}
+								id={`${listboxId}-option-${country.code}`}
 								role="option"
 								aria-selected={country.code === selectedCode}
 								className={`type-body cursor-pointer rounded-xl px-3 py-2.5 text-text-primary transition-colors ${

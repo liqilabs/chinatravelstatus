@@ -18,7 +18,7 @@ export function FaqSection({
 						key={item.question}
 						className="group rounded-lg border border-border bg-bg-card"
 					>
-						<summary className="type-body flex list-none items-center justify-between px-4 py-3.5 font-medium text-text-primary">
+						<summary className="type-body flex cursor-pointer list-none items-center justify-between px-4 py-3.5 font-medium text-text-primary [&::-webkit-details-marker]:hidden">
 							{item.question}
 							<span className="ml-2 text-text-secondary transition-transform group-open:rotate-180">
 								▾

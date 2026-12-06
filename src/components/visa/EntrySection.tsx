@@ -6,7 +6,13 @@ const difficultyBorderColor = {
 	hard: "border-l-status-red",
 } as const;
 
-const difficultyBadgeBg = {
+const difficultyBadgeClass = {
+	easy: "cts-status-badge cts-status-badge-easy",
+	medium: "cts-status-badge cts-status-badge-medium",
+	hard: "cts-status-badge cts-status-badge-hard",
+} as const;
+
+const difficultyDotBg = {
 	easy: "bg-status-green",
 	medium: "bg-status-amber",
 	hard: "bg-status-red",
@@ -34,13 +40,17 @@ export function EntrySection({
 			<div
 				className={`mt-4 rounded-xl border border-border border-l-4 ${difficultyBorderColor[dashboard.difficulty]} bg-bg-card p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] sm:p-6`}
 			>
-				<div className="flex items-center">
+				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 					<span className="type-verdict text-text-primary">
 						{dashboard.verdict}
 					</span>
 					<span
-						className={`ml-2 inline-block rounded px-2 py-0.5 type-badge text-white ${difficultyBadgeBg[dashboard.difficulty]}`}
+						className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 type-badge ${difficultyBadgeClass[dashboard.difficulty]}`}
 					>
+						<span
+							className={`h-1.5 w-1.5 shrink-0 rounded-full ${difficultyDotBg[dashboard.difficulty]}`}
+							aria-hidden="true"
+						/>
 						{dashboard.badge}
 					</span>
 				</div>

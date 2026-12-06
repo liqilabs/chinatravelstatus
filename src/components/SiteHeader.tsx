@@ -50,19 +50,17 @@ export function SiteHeader() {
 						aria-label="Primary"
 						className="w-full overflow-x-auto [scrollbar-width:none] sm:mx-0 sm:flex-1 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
 					>
-						<div className="flex justify-center sm:justify-end">
-							<div className="inline-flex min-w-max items-center gap-x-4 sm:w-full sm:justify-end sm:gap-x-5">
-								{primaryShellLinks.map((link) => (
-									<Link
-										key={link.href}
-										href={link.href}
-										aria-current={pathname === link.href ? "page" : undefined}
-										className={getPrimaryLinkClass(pathname === link.href)}
-									>
-										{link.label}
-									</Link>
-								))}
-							</div>
+						<div className="mx-auto flex w-max items-center gap-x-3.5 sm:mx-0 sm:w-full sm:justify-end sm:gap-x-5">
+							{primaryShellLinks.map((link) => (
+								<Link
+									key={link.href}
+									href={link.href}
+									aria-current={pathname === link.href ? "page" : undefined}
+									className={getPrimaryLinkClass(pathname === link.href)}
+								>
+									{link.label}
+								</Link>
+							))}
 						</div>
 					</nav>
 				</div>

@@ -44,6 +44,22 @@ function getDetectorLine(
 	}
 }
 
+function readStoredCountry(): string | null {
+	try {
+		return window.localStorage.getItem(STORAGE_KEY);
+	} catch {
+		return null;
+	}
+}
+
+function writeStoredCountry(code: string): void {
+	try {
+		window.localStorage.setItem(STORAGE_KEY, code);
+	} catch {
+		// Ignore storage errors in restricted browsing modes.
+	}
+}
+
 export function HomePage({
 	detectedCountry,
 	recentUpdates,
@@ -63,7 +79,7 @@ export function HomePage({
 
 	// On mount, check localStorage (higher priority than geo)
 	useEffect(() => {
-		const stored = localStorage.getItem(STORAGE_KEY);
+		const stored = readStoredCountry();
 		const normalized = stored ? normalizeCountryCode(stored) : null;
 		if (normalized && countries[normalized]) {
 			setSelectedCountryCode(normalized);
@@ -94,12 +110,13 @@ export function HomePage({
 
 		setSelectedCountryCode(normalized);
 		setDetectorSource("manual");
-		localStorage.setItem(STORAGE_KEY, normalized);
+		writeStoredCountry(normalized);
 	};
 
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
 			<section className="cts-stage rounded-[28px] px-4 py-5 sm:px-6 sm:py-7">
+				<div className="cts-stage-glow" aria-hidden="true" />
 				<div className="relative">
 					{/* Block 1: Headline */}
 					<h1 className="max-w-[12ch] type-h1 text-balance text-text-primary sm:max-w-[14ch]">
@@ -107,7 +124,7 @@ export function HomePage({
 					</h1>
 
 					{/* Block 2: Country Detector */}
-					<div className="mt-4 sm:mt-6">
+					<div className="relative z-20 mt-4 sm:mt-6">
 						<div className="rounded-2xl border border-white/70 bg-white/60 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] backdrop-blur-sm">
 							<p className="mb-3 type-caption text-text-secondary">{detectorLine}</p>
 							<CountryDetector

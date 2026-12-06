@@ -22,7 +22,7 @@ export function ComparisonTable({
 						{headers.map((h, i) => (
 							<th
 								key={h}
-								className={`type-caption pb-2 pr-4 font-medium text-text-secondary ${i === 0 ? "pl-3" : ""} ${i === headers.length - 1 ? "pr-3" : ""} ${i === highlightColumn ? "text-primary-600" : ""}`}
+								className={`type-caption pb-2 font-medium text-text-secondary ${i === 0 ? "pl-3" : ""} ${i === headers.length - 1 ? "pr-3" : "pr-4"} ${i === highlightColumn ? "text-primary-600" : ""}`}
 							>
 								{h}
 							</th>
@@ -32,27 +32,37 @@ export function ComparisonTable({
 				<tbody>
 					{rows.map((row, rowIndex) => (
 						<tr key={row.join("-")} className="border-b border-border">
-							{row.map((cell, i) => (
-								<td
-									key={`${row[0]}-${headers[i]}`}
-									className={`py-3 pr-4 ${i === 0 ? "pl-3 font-medium text-text-primary" : ""} ${i === row.length - 1 ? "pr-3" : ""} ${i !== 0 ? "text-text-secondary" : ""}`}
-								>
-									{i === 0 && logoDomains?.[rowIndex] ? (
-										<span className="inline-flex items-center gap-2">
-											<BrandLogo domain={logoDomains[rowIndex]!} name={cell} size={20} />
-											{providerUrls?.[rowIndex] ? (
-												<ExternalLink href={providerUrls[rowIndex]} kind="commercial" className="text-primary-600 hover:underline">
-													{cell}
-												</ExternalLink>
-											) : (
-												cell
-											)}
-										</span>
-									) : (
-										cell
-									)}
-								</td>
-							))}
+							{row.map((cell, i) => {
+								const logoDomain = i === 0 ? logoDomains?.[rowIndex] : undefined;
+								const providerUrl = i === 0 ? providerUrls?.[rowIndex] : undefined;
+								const cellLabel = providerUrl ? (
+									<ExternalLink
+										href={providerUrl}
+										kind="commercial"
+										className="text-primary-600 hover:underline"
+									>
+										{cell}
+									</ExternalLink>
+								) : (
+									cell
+								);
+
+								return (
+									<td
+										key={`${row[0]}-${headers[i]}`}
+										className={`py-3 ${i === 0 ? "pl-3 font-medium text-text-primary" : "text-text-secondary"} ${i === row.length - 1 ? "pr-3" : "pr-4"}`}
+									>
+										{logoDomain ? (
+											<span className="inline-flex items-center gap-2">
+												<BrandLogo domain={logoDomain} name={cell} size={20} />
+												{cellLabel}
+											</span>
+										) : (
+											cellLabel
+										)}
+									</td>
+								);
+							})}
 						</tr>
 					))}
 				</tbody>
