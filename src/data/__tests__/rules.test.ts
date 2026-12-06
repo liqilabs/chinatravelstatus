@@ -252,6 +252,40 @@ describe("all countries validation", () => {
 			assert.ok(detail.allOptions.length >= 2, `${code}: too few options`);
 			assert.ok(detail.sources.length >= 2, `${code}: too few sources`);
 			assert.match(detail.lastVerified, /^\d{4}-\d{2}-\d{2}$/, `${code}: missing or invalid verification date`);
+			assert.ok(
+				!detail.bestMethod.details.some((line) => line.includes("_")),
+				`${code}: raw snake_case enum leaked into bestMethod.details`,
+			);
 		}
+	});
+
+	test("humanizes family_visit purpose and keeps difficulty aligned when visaFree.type is null", () => {
+		const gbDetail = generateVisaDetail(countries.gb);
+		assert.ok(
+			gbDetail.bestMethod.details.some((line) => line.includes("family visits")),
+		);
+
+		const malformedCountry: CountryVisaData = {
+			...countries.us,
+			visaFree: {
+				...countries.us.visaFree,
+				eligible: true,
+				type: null,
+			},
+		};
+		assert.strictEqual(getEntryDifficulty(malformedCountry), "medium");
+		assert.strictEqual(getBestEntryMethod(malformedCountry).priority, 3);
+
+		const temporaryWithLimit: CountryVisaData = {
+			...countries.gb,
+			visaFree: {
+				...countries.gb.visaFree,
+				policyEnd: "2028-12-31",
+				stayLimitNote: "Max 90 days within any 180-day period",
+			},
+		};
+		const dashboard = generateDashboard(temporaryWithLimit);
+		assert.ok(dashboard.supportingDetail.includes("2028-12-31"));
+		assert.ok(dashboard.supportingDetail.includes("90 days"));
 	});
 });

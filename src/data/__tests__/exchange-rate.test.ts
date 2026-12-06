@@ -40,6 +40,23 @@ describe("exchange rate parsing", () => {
 
 		assert.strictEqual(parsed, null);
 	});
+
+	test("rejects zero or negative exchange rates", () => {
+		assert.strictEqual(
+			parseUsdCnyExchangeRate(
+				{ base: "USD", date: "2026-12-04", rates: { CNY: 0 } },
+				"2026-12-07T00:00:00.000Z",
+			),
+			null,
+		);
+		assert.strictEqual(
+			parseUsdCnyExchangeRate(
+				{ base: "USD", date: "2026-12-04", rates: { CNY: -6.67 } },
+				"2026-12-07T00:00:00.000Z",
+			),
+			null,
+		);
+	});
 });
 
 describe("exchange rate formatting", () => {
