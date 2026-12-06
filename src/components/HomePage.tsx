@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { countries, countryList, normalizeCountryCode } from "@/data/countries";
 import { generateDashboard } from "@/data/rules";
 import { getReadiness } from "@/data/readiness";
@@ -44,6 +44,8 @@ function getDetectorLine(
 	}
 }
 
+const storageListeners = new Set<() => void>();
+
 function readStoredCountry(): string | null {
 	try {
 		return window.localStorage.getItem(STORAGE_KEY);
@@ -52,11 +54,38 @@ function readStoredCountry(): string | null {
 	}
 }
 
+function getStoredCountrySnapshot(): string | null {
+	const stored = readStoredCountry();
+	const normalized = stored ? normalizeCountryCode(stored) : null;
+	return normalized && countries[normalized] ? normalized : null;
+}
+
+function getServerCountrySnapshot(): string | null {
+	return null;
+}
+
+function subscribeStoredCountry(listener: () => void): () => void {
+	storageListeners.add(listener);
+	const handleStorage = (event: StorageEvent) => {
+		if (event.key === null || event.key === STORAGE_KEY) {
+			listener();
+		}
+	};
+	window.addEventListener("storage", handleStorage);
+	return () => {
+		storageListeners.delete(listener);
+		window.removeEventListener("storage", handleStorage);
+	};
+}
+
 function writeStoredCountry(code: string): void {
 	try {
 		window.localStorage.setItem(STORAGE_KEY, code);
 	} catch {
 		// Ignore storage errors in restricted browsing modes.
+	}
+	for (const listener of storageListeners) {
+		listener();
 	}
 }
 
@@ -68,24 +97,22 @@ export function HomePage({
 	recentUpdates: TravelUpdate[];
 }) {
 	const topCountryGuides = getTopCountryGuides();
-
-	// detectedCountry is already validated as a supported country (or null)
-	const [selectedCountryCode, setSelectedCountryCode] = useState<string | null>(
-		detectedCountry
+	const storedCountry = useSyncExternalStore(
+		subscribeStoredCountry,
+		getStoredCountrySnapshot,
+		getServerCountrySnapshot,
 	);
-	const [detectorSource, setDetectorSource] = useState<DetectorSource>(
-		detectedCountry ? "geo" : "none"
-	);
+	const [manualCountryCode, setManualCountryCode] = useState<string | null>(null);
 
-	// On mount, check localStorage (higher priority than geo)
-	useEffect(() => {
-		const stored = readStoredCountry();
-		const normalized = stored ? normalizeCountryCode(stored) : null;
-		if (normalized && countries[normalized]) {
-			setSelectedCountryCode(normalized);
-			setDetectorSource("stored");
-		}
-	}, []);
+	// Priority: manual selection in session > saved localStorage choice > detected geo country > none
+	const selectedCountryCode = manualCountryCode ?? storedCountry ?? detectedCountry;
+	const detectorSource: DetectorSource = manualCountryCode
+		? "manual"
+		: storedCountry
+			? "stored"
+			: detectedCountry
+				? "geo"
+				: "none";
 
 	const hasCountrySelection =
 		selectedCountryCode !== null && Boolean(countries[selectedCountryCode]);
@@ -108,8 +135,7 @@ export function HomePage({
 		const normalized = normalizeCountryCode(code);
 		if (!countries[normalized]) return;
 
-		setSelectedCountryCode(normalized);
-		setDetectorSource("manual");
+		setManualCountryCode(normalized);
 		writeStoredCountry(normalized);
 	};
 

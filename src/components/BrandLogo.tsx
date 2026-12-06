@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 const BRANDFETCH_CLIENT_ID = process.env.NEXT_PUBLIC_BRANDFETCH_CLIENT_ID?.trim() || "";
 const TYPE_FALLBACKS = {
@@ -22,11 +22,9 @@ export function BrandLogo({
 	type?: "icon" | "logo" | "symbol";
 }) {
 	const fallbackTypes = useMemo(() => TYPE_FALLBACKS[type], [type]);
-	const [fallbackIndex, setFallbackIndex] = useState(0);
-
-	useEffect(() => {
-		setFallbackIndex(0);
-	}, [domain, type]);
+	const assetKey = `${domain}:${type}`;
+	const [fallbackState, setFallbackState] = useState({ key: assetKey, index: 0 });
+	const fallbackIndex = fallbackState.key === assetKey ? fallbackState.index : 0;
 
 	const currentType = fallbackTypes[fallbackIndex];
 
@@ -42,7 +40,12 @@ export function BrandLogo({
 			unoptimized
 			className="inline-block shrink-0 rounded object-contain shadow-sm"
 			style={{ width: size, height: size }}
-			onError={() => setFallbackIndex((index) => index + 1)}
+			onError={() =>
+				setFallbackState((prev) => ({
+					key: assetKey,
+					index: (prev.key === assetKey ? prev.index : 0) + 1,
+				}))
+			}
 		/>
 	);
 }
