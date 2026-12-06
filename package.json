@@ -1,6 +1,16 @@
 {
 	"name": "chinatravelstatus",
 	"version": "0.1.0",
+	"description": "Structured, source-backed travel status dashboard for foreign visitors to China.",
+	"license": "MIT",
+	"homepage": "https://chinatravelstatus.com",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/liqilabs/chinatravelstatus.git"
+	},
+	"bugs": {
+		"url": "https://github.com/liqilabs/chinatravelstatus/issues"
+	},
 	"private": true,
 	"scripts": {
 		"dev": "next dev",
