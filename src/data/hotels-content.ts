@@ -8,7 +8,7 @@ import {
 	urlBackedSource,
 } from "@/data/non-visa-trust";
 
-export const HOTELS_CONTENT_UPDATED_AT = "2026-03-11";
+export const HOTELS_CONTENT_UPDATED_AT = "2026-12-07";
 
 const registrationPolicySources: TrustSource[] = [
 	urlBackedSource(
@@ -16,10 +16,10 @@ const registrationPolicySources: TrustSource[] = [
 		"https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
 	),
 	urlBackedSource(
-		"National Immigration Administration: Policy interpretation on accommodation registration",
-		"https://en.nia.gov.cn/n147418/n147463/c156110/content.html",
+		"National Immigration Administration: Policy interpretation on nationwide online accommodation registration",
+		"https://en.nia.gov.cn/n147418/n147463/c237273/content.html",
 	),
-	recordBackedSource("China Travel Status hotel-policy review record HT-POL-2026-03-11"),
+	recordBackedSource("China Travel Status hotel-policy review record HT-POL-2026-12-07"),
 ];
 
 const maintained = (
@@ -110,7 +110,7 @@ export const hotelsContent = {
 		},
 		{
 			question: "Do I need to register with police?",
-			answer: "Yes, but hotels do this automatically at check-in. If you stay with friends or in a private residence, your host must register you at the local police station within 24 hours.",
+			answer: "Yes, but hotels do this automatically at check-in. If you stay with friends or in a private residence, you or your host must register within 24 hours — either online through the National Immigration Administration's nationwide service or at the local police station.",
 		},
 		{
 			question: "Can I use Airbnb in China?",

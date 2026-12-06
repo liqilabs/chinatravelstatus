@@ -17,6 +17,54 @@ function compareUpdatesByDateDesc(a: TravelUpdate, b: TravelUpdate): number {
 
 const rawTravelUpdates: TravelUpdate[] = [
 	{
+		date: "2026-12-01",
+		category: "Visa",
+		title: "China extended its 30-day unilateral visa-free policy for 49 countries through December 31, 2028.",
+		description:
+			"The Ministry of Foreign Affairs extended ordinary-passport visa-free entry for tourism, business, family visits, exchanges, and transit through the end of 2028 across all 49 temporary-scheme countries.",
+		sourceName: "Ministry of Foreign Affairs",
+		sourceUrl:
+			"https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261201_12070867.html",
+		relatedHref: "/visa",
+		relatedLabel: "Visa guide",
+	},
+	{
+		date: "2026-10-20",
+		category: "Visa",
+		title: "China recorded 192 million cross-border trips in Q3 2026, with foreign visa-free entries up 24.1%.",
+		description:
+			"Official National Immigration Administration figures showed continued growth in visa-free inbound arrivals during peak summer and autumn travel periods.",
+		sourceName: "National Immigration Administration",
+		sourceUrl:
+			"https://en.nia.gov.cn/n147413/c240653/content.html",
+		relatedHref: "/visa",
+		relatedLabel: "Visa guide",
+	},
+	{
+		date: "2026-09-21",
+		category: "Visa",
+		title: "China rolled out nationwide online accommodation registration for foreign visitors staying outside hotels.",
+		description:
+			"Foreign travelers staying in private residences or non-hotel lodgings can now complete the mandatory 24-hour accommodation registration online nationwide via NIA channels instead of visiting a police station in person.",
+		sourceName: "National Immigration Administration",
+		sourceUrl:
+			"https://en.nia.gov.cn/n147418/n147468/c237295/content.html",
+		relatedHref: "/hotels",
+		relatedLabel: "Hotels guide",
+	},
+	{
+		date: "2026-08-20",
+		category: "Visa",
+		title: "China expanded its 240-hour visa-free transit policy to 57 countries.",
+		description:
+			"Kyrgyzstan and Vietnam were added to the 240-hour transit visa-free scheme, which continues to cover 65 designated exit-entry ports across 24 provincial-level regions.",
+		sourceName: "National Immigration Administration",
+		sourceUrl:
+			"https://en.nia.gov.cn/n147418/n147468/c217849/content.html",
+		relatedHref: "/visa",
+		relatedLabel: "Visa guide",
+	},
+	{
 		date: "2026-03-07",
 		category: "Transport",
 		title: "China reported record domestic travel during the 2026 Spring Festival holiday.",

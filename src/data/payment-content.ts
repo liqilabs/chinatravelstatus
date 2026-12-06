@@ -8,14 +8,14 @@ import {
 	urlBackedSource,
 } from "@/data/non-visa-trust";
 
-export const PAYMENT_CONTENT_UPDATED_AT = "2026-03-11";
+export const PAYMENT_CONTENT_UPDATED_AT = "2026-12-07";
 
 const cashPolicySources: TrustSource[] = [
 	urlBackedSource(
 		"People's Bank of China: RMB cash acceptance guidance",
 		"https://www.pbc.gov.cn/en/3688006/5275451/5275456/2025080817513872456/index.html",
 	),
-	recordBackedSource("China Travel Status payment review record PAY-CASH-2026-03-11"),
+	recordBackedSource("China Travel Status payment review record PAY-CASH-2026-12-07"),
 ];
 
 const foreignCardSources: TrustSource[] = [
@@ -23,7 +23,7 @@ const foreignCardSources: TrustSource[] = [
 		"Trip.com payment methods support article",
 		"https://www.trip.com/ask/questions/trip.com-payment-methods.html",
 	),
-	recordBackedSource("China Travel Status payment review record PAY-CARD-2026-03-11"),
+	recordBackedSource("China Travel Status payment review record PAY-CARD-2026-12-07"),
 ];
 
 const maintained = (
@@ -62,7 +62,7 @@ const paymentTrust = {
 export const paymentContent = {
 	quickAnswer: [
 		"Set up Alipay and link your Visa / Mastercard — this covers most everyday payments",
-		"Keep 500–1000 RMB cash (~$70–140) as backup for small vendors",
+		"Keep 500–1000 RMB cash (~$75–150) as backup for small vendors",
 		"Don't rely on swiping your foreign card directly — acceptance is limited outside hotels and airports",
 	],
 	alipaySteps: [
@@ -113,7 +113,7 @@ export const paymentContent = {
 		},
 		{
 			question: "How much cash should I bring?",
-			answer: "Bring 500–1000 RMB (roughly $70–140 USD) as backup. Alipay and WeChat Pay cover most everyday transactions once set up. Cash is rarely needed but useful at small vendors and as a fallback.",
+			answer: "Bring 500–1000 RMB (roughly $75–150 USD) as backup. Alipay and WeChat Pay cover most everyday transactions once set up. Cash is rarely needed but useful at small vendors and as a fallback.",
 		},
 		{
 			question: "Is Apple Pay or Google Pay accepted?",

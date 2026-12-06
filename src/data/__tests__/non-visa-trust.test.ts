@@ -190,16 +190,16 @@ describe("non-visa trust metadata", () => {
 		assert.equal((html.match(/China Travel Status gateway coverage batch FL-AIRPORT-BATCH-2026-03-11/g) ?? []).length, 0);
 	});
 
-	test("flights route guidance uses the current Air China destination guide source", () => {
+	test("flights route guidance uses the current direct-flights source", () => {
 		const routeSource = flightsContent.trust.directRoutes.metadata.sources.find(
 			(source) => source.kind === "url",
 		);
 
 		assert.ok(routeSource && routeSource.kind === "url");
-		assert.equal(routeSource.label, "Air China destination guide");
+		assert.equal(routeSource.label, "FlightConnections: direct flights to China");
 		assert.equal(
 			routeSource.url,
-			"https://www.airchina.com.cn/en/info/travel-preparation/destination-guide/",
+			"https://www.flightconnections.com/flights-to-china-cn",
 		);
 	});
 

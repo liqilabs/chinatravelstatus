@@ -5,12 +5,12 @@ import type {
 } from "@/data/non-visa-trust";
 import { urlBackedSource } from "@/data/non-visa-trust";
 
-export const INTERNET_CONTENT_UPDATED_AT = "2026-03-11";
+export const INTERNET_CONTENT_UPDATED_AT = "2026-12-07";
 
 const esimSources: TrustSource[] = [
 	urlBackedSource("Airalo China eSIM plans", "https://www.airalo.com/china-esim"),
-	urlBackedSource("Holafly China eSIM plans", "https://www.holafly.com/esim-china"),
-	urlBackedSource("Nomad China eSIM plans", "https://www.getnomad.app/esim/china"),
+	urlBackedSource("Holafly China eSIM plans", "https://esim.holafly.com/esim-china/"),
+	urlBackedSource("Nomad China eSIM plans", "https://www.nomadesim.com/china-eSIM"),
 ];
 
 const maintained = (
@@ -78,11 +78,11 @@ export const internetContent = {
 		"Most travel eSIMs are data-only — you can't receive calls or SMS on them. Keep your home SIM active for that, and note that roaming charges may apply on your home line",
 	],
 	esimComparison: [
-		{ cells: ["Airalo", "1 GB", "7 days", "from $5"], domain: "airalo.com", url: "https://www.airalo.com/china-esim" },
-		{ cells: ["Holafly", "Unlimited", "5 days", "from ~$19"], domain: "holafly.com", url: "https://www.holafly.com/esim-china" },
-		{ cells: ["Nomad", "1 GB", "7 days", "from $4"], domain: "getnomad.app", url: "https://www.getnomad.app/esim/china" },
+		{ cells: ["Airalo", "1 GB", "3 days", "from $4"], domain: "airalo.com", url: "https://www.airalo.com/china-esim" },
+		{ cells: ["Holafly", "Unlimited", "5 days", "from ~$20.50"], domain: "holafly.com", url: "https://esim.holafly.com/esim-china/" },
+		{ cells: ["Nomad", "1 GB", "7 days", "from $5"], domain: "getnomad.app", url: "https://www.nomadesim.com/china-eSIM" },
 	],
-	esimLastVerified: "2026-03",
+	esimLastVerified: "2026-12",
 	topRecommendation: {
 		title: "Best starting point",
 		description:

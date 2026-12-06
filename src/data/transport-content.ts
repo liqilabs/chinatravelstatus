@@ -8,7 +8,7 @@ import {
 	urlBackedSource,
 } from "@/data/non-visa-trust";
 
-export const TRANSPORT_CONTENT_UPDATED_AT = "2026-03-11";
+export const TRANSPORT_CONTENT_UPDATED_AT = "2026-12-07";
 
 const railwaySources: TrustSource[] = [
 	urlBackedSource("China Railway 12306 English booking channels", "https://www.12306.cn/en/index.html"),
@@ -16,13 +16,13 @@ const railwaySources: TrustSource[] = [
 ];
 
 const metroSources: TrustSource[] = [
-	recordBackedSource("China Travel Status metro review record TR-METRO-2026-03-11"),
+	recordBackedSource("China Travel Status metro review record TR-METRO-2026-12-07"),
 	urlBackedSource("Beijing Subway English guide", "https://www.bjsubway.com/en/"),
 ];
 
 const domesticFlightSources: TrustSource[] = [
 	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
-	recordBackedSource("China Travel Status domestic-flight review record TR-FLT-2026-03-11"),
+	recordBackedSource("China Travel Status domestic-flight review record TR-FLT-2026-12-07"),
 ];
 
 const maintained = (

@@ -6,7 +6,7 @@ export const SITE_DESCRIPTION =
 
 export const SITE_METADATA_BASE = new URL(SITE_URL);
 
-export const SITE_CONTENT_UPDATED_AT = "2026-03-11";
+export const SITE_CONTENT_UPDATED_AT = "2026-12-07";
 
 export function normalizeHost(host: string | null): string {
 	if (!host) {

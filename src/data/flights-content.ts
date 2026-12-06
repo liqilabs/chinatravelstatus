@@ -8,16 +8,16 @@ import {
 	urlBackedSource,
 } from "@/data/non-visa-trust";
 
-export const FLIGHTS_CONTENT_UPDATED_AT = "2026-03-11";
+export const FLIGHTS_CONTENT_UPDATED_AT = "2026-12-07";
 
 const platformSuitabilitySources: TrustSource[] = [
 	urlBackedSource("Trip.com flights booking page", "https://www.trip.com/flights/"),
-	recordBackedSource("China Travel Status foreign-passport platform review record FL-SUIT-2026-03-11"),
+	recordBackedSource("China Travel Status foreign-passport platform review record FL-SUIT-2026-12-07"),
 ];
 
 const routeSources: TrustSource[] = [
-	urlBackedSource("Air China destination guide", "https://www.airchina.com.cn/en/info/travel-preparation/destination-guide/"),
-	recordBackedSource("China Travel Status route-pattern review record FL-ROUTE-2026-03-11"),
+	urlBackedSource("FlightConnections: direct flights to China", "https://www.flightconnections.com/flights-to-china-cn"),
+	recordBackedSource("China Travel Status route-pattern review record FL-ROUTE-2026-12-07"),
 ];
 
 const arrivalSources: TrustSource[] = [
@@ -25,7 +25,11 @@ const arrivalSources: TrustSource[] = [
 		"National Immigration Administration: Exit-Entry Border Inspection",
 		"https://en.nia.gov.cn/n147423/n147478/n147725/c158388/content.html",
 	),
-	recordBackedSource("China Travel Status airport-arrival review record FL-ARRIVE-2026-03-11"),
+	urlBackedSource(
+		"National Immigration Administration: Online Arrival Card",
+		"https://s.nia.gov.cn/ArrivalCardFillingPC/",
+	),
+	recordBackedSource("China Travel Status airport-arrival review record FL-ARRIVE-2026-12-07"),
 ];
 
 const maintained = (
@@ -93,7 +97,7 @@ export const flightsContent = {
 	],
 	arrivalGuide: [
 		"After landing, follow signs to Immigration / Border Control (入境检查)",
-		"Have your passport, completed arrival card, and visa/entry permit ready",
+		"Have your passport, completed arrival card (submitted online in advance via NIA or filled out on arrival), and visa/entry permit ready",
 		"At immigration, biometrics (fingerprints) are collected for most foreign nationals",
 		"Proceed to baggage claim — screens show your flight's carousel number",
 		"Pass through Customs (海关) — use the green channel if you have nothing to declare",

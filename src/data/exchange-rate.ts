@@ -5,9 +5,9 @@ const EXCHANGE_RATE_TIMEOUT_MS = 4000;
 const FALLBACK_RATE = {
 	baseCurrency: "USD",
 	targetCurrency: "CNY",
-	rate: 6.9,
-	rateDate: "2026-02-24",
-	checkedAt: "2026-02-24T00:00:00.000Z",
+	rate: 6.67,
+	rateDate: "2026-12-04",
+	checkedAt: "2026-12-07T00:00:00.000Z",
 	provider: "Bundled fallback reference",
 	sourceUrl: null,
 	isFallback: true,
