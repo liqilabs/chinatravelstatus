@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
-const BRANDFETCH_CLIENT_ID = process.env.NEXT_PUBLIC_BRANDFETCH_CLIENT_ID ?? "";
+const BRANDFETCH_CLIENT_ID = process.env.NEXT_PUBLIC_BRANDFETCH_CLIENT_ID?.trim() || "";
 const TYPE_FALLBACKS = {
 	icon: ["icon", "logo", "symbol"],
 	logo: ["logo", "icon", "symbol"],
@@ -30,7 +30,7 @@ export function BrandLogo({
 
 	const currentType = fallbackTypes[fallbackIndex];
 
-	if (!currentType) return null;
+	if (!BRANDFETCH_CLIENT_ID || !currentType) return null;
 
 	return (
 		<Image
