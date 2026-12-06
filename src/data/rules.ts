@@ -7,15 +7,49 @@ import type {
   VisaOptionRow,
 } from "./types";
 
+const PURPOSE_LABELS: Record<string, string> = {
+  tourism: "tourism",
+  business: "business",
+  family_visit: "family visits",
+  exchange: "exchange",
+  transit: "transit",
+};
+
+function formatPurposes(purposes: string[]): string {
+  return purposes
+    .map((purpose) => PURPOSE_LABELS[purpose] ?? purpose.replace(/_/g, " "))
+    .join(", ");
+}
+
+function hasValidVisaFree(country: CountryVisaData): boolean {
+  return (
+    country.visaFree.eligible &&
+    (country.visaFree.type === "unilateral" || country.visaFree.type === "bilateral")
+  );
+}
+
+function formatVisaFreeConditions(visaFree: CountryVisaData["visaFree"]): string {
+  if (visaFree.policyEnd !== null && visaFree.stayLimitNote !== null) {
+    return `Valid until ${visaFree.policyEnd}. ${visaFree.stayLimitNote}`;
+  }
+  if (visaFree.stayLimitNote !== null) {
+    return visaFree.stayLimitNote;
+  }
+  if (visaFree.policyEnd !== null) {
+    return `Valid until ${visaFree.policyEnd}`;
+  }
+  return "Permanent policy";
+}
+
 /**
  * Determine entry difficulty based on visa eligibility.
  *
- * - visaFree.eligible        -> "easy"
- * - transitVisaFree.eligible -> "medium"
- * - otherwise                -> "hard"
+ * - visaFree.eligible (with unilateral/bilateral type) -> "easy"
+ * - transitVisaFree.eligible                           -> "medium"
+ * - otherwise                                          -> "hard"
  */
 export function getEntryDifficulty(country: CountryVisaData): EntryDifficulty {
-  if (country.visaFree.eligible) return "easy";
+  if (hasValidVisaFree(country)) return "easy";
   if (country.transitVisaFree.eligible) return "medium";
   return "hard";
 }
@@ -102,12 +136,7 @@ export function generateDashboard(country: CountryVisaData): VisaDashboard {
 
   switch (difficulty) {
     case "easy":
-      supportingDetail =
-        country.visaFree.stayLimitNote !== null
-          ? country.visaFree.stayLimitNote
-          : country.visaFree.policyEnd !== null
-          ? `Valid until ${country.visaFree.policyEnd}`
-          : "Permanent policy";
+      supportingDetail = formatVisaFreeConditions(country.visaFree);
       break;
     case "medium":
       supportingDetail = "Requires onward ticket to a third country";
@@ -162,7 +191,7 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
       details.push(
         `Enter China visa-free for up to ${stay} days`,
         "No visa application or pre-approval required",
-        `Valid for: ${country.visaFree.purposes.join(", ")}`,
+        `Valid for: ${formatPurposes(country.visaFree.purposes)}`,
       );
       if (country.visaFree.policyEnd) {
         restrictions.push(`Policy valid until ${country.visaFree.policyEnd}`);
@@ -181,7 +210,7 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
       details.push(
         `Enter China visa-free for up to ${stay} days under mutual agreement`,
         "No visa application or pre-approval required",
-        `Valid for: ${country.visaFree.purposes.join(", ")}`,
+        `Valid for: ${formatPurposes(country.visaFree.purposes)}`,
       );
       restrictions.push(
         `Passport must be valid for ${country.visaFree.passportValidity}+ months`,
@@ -227,18 +256,14 @@ export function generateVisaDetail(country: CountryVisaData): VisaDetailData {
   const allOptions: VisaOptionRow[] = [];
 
   // Visa-free row
-  if (country.visaFree.eligible) {
+  if (hasValidVisaFree(country)) {
     allOptions.push({
       method: country.visaFree.type === "bilateral"
         ? "Mutual visa-free"
         : "Visa-free entry",
       eligible: true,
       maxStay: `${country.visaFree.maxStay ?? "?"} days`,
-      conditions: country.visaFree.stayLimitNote
-        ? country.visaFree.stayLimitNote
-        : country.visaFree.policyEnd
-        ? `Valid until ${country.visaFree.policyEnd}`
-        : "Permanent policy",
+      conditions: formatVisaFreeConditions(country.visaFree),
       recommendation: bestMethod.priority <= 2,
     });
   } else {

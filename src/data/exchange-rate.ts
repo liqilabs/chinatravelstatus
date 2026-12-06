@@ -49,7 +49,8 @@ export function parseUsdCnyExchangeRate(
 		typeof parsed.date !== "string" ||
 		!parsed.rates ||
 		typeof parsed.rates.CNY !== "number" ||
-		!Number.isFinite(parsed.rates.CNY)
+		!Number.isFinite(parsed.rates.CNY) ||
+		parsed.rates.CNY <= 0
 	) {
 		return null;
 	}
@@ -70,27 +71,40 @@ export function getFallbackUsdCnyExchangeRate(): ExchangeRateSnapshot {
 	return { ...FALLBACK_RATE };
 }
 
-function createTimeoutSignal(timeoutMs: number): AbortSignal {
+function createTimeoutSignal(timeoutMs: number): {
+	signal: AbortSignal;
+	cleanup: () => void;
+} {
 	if (typeof AbortSignal.timeout === "function") {
-		return AbortSignal.timeout(timeoutMs);
+		return {
+			signal: AbortSignal.timeout(timeoutMs),
+			cleanup: () => {},
+		};
 	}
 
 	const controller = new AbortController();
-	setTimeout(() => controller.abort(new Error("Exchange rate request timed out")), timeoutMs);
-	return controller.signal;
+	const timer = setTimeout(
+		() => controller.abort(new Error("Exchange rate request timed out")),
+		timeoutMs,
+	);
+	return {
+		signal: controller.signal,
+		cleanup: () => clearTimeout(timer),
+	};
 }
 
 export async function getUsdCnyExchangeRate(
 	options: ExchangeRateFetchOptions = {},
 ): Promise<ExchangeRateSnapshot> {
 	const { timeoutMs = EXCHANGE_RATE_TIMEOUT_MS, fetchImpl = globalThis.fetch } = options;
+	const { signal, cleanup } = createTimeoutSignal(timeoutMs);
 
 	try {
 		const response = await fetchImpl(FRANKFURTER_USD_CNY_URL, {
 			headers: {
 				accept: "application/json",
 			},
-			signal: createTimeoutSignal(timeoutMs),
+			signal,
 			next: {
 				revalidate: 3600,
 			},
@@ -109,6 +123,8 @@ export async function getUsdCnyExchangeRate(
 		return parsed;
 	} catch {
 		return getFallbackUsdCnyExchangeRate();
+	} finally {
+		cleanup();
 	}
 }
 

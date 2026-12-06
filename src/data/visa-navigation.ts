@@ -1,5 +1,4 @@
 import { countries, countryList, normalizeCountryCode } from "@/data/countries";
-import { getBestEntryMethod } from "@/data/rules";
 
 export type VisaPolicyClusterId =
 	| "unilateral"
@@ -65,42 +64,16 @@ export const coreGuideLinks = [
 	},
 ] as const;
 
+const visaHubGuideLink = {
+	href: "/visa",
+	label: "Visa guide",
+	description: "Passport-specific China entry rules and policy types",
+} as const;
+
 export const homepageCoreGuideLinks = [
-	{
-		href: "/payment",
-		label: "Payment guide",
-		description: "Cards, Alipay, WeChat Pay, and cash backup",
-	},
-	{
-		href: "/internet",
-		label: "Internet guide",
-		description: "eSIM, blocked apps, and roaming setup",
-	},
-	{
-		href: "/flights",
-		label: "Flights guide",
-		description: "How to compare and book flights to China",
-	},
-	{
-		href: "/hotels",
-		label: "Hotels guide",
-		description: "Foreign guest check-in and booking tips",
-	},
-	{
-		href: "/transport",
-		label: "Transport guide",
-		description: "Trains, metro, DiDi, and airport transfers",
-	},
-	{
-		href: "/visa",
-		label: "Visa guide",
-		description: "Passport-specific China entry rules and policy types",
-	},
-	{
-		href: "/updates",
-		label: "Travel updates",
-		description: "Policy and service changes that affect trips",
-	},
+	...coreGuideLinks.slice(0, 5),
+	visaHubGuideLink,
+	coreGuideLinks[5],
 ] as const;
 
 export const homepageSeoGuideLinks = homepageCoreGuideLinks.filter(
@@ -137,6 +110,9 @@ export function getCountryGuideHref(code: string): string {
 
 export function getCountryGuideLink(code: string): CountryGuideLink {
 	const country = countries[normalizeCountryCode(code)];
+	if (!country) {
+		throw new Error(`Unsupported country code: ${code}`);
+	}
 	return {
 		code: country.code,
 		name: country.name,
@@ -147,6 +123,9 @@ export function getCountryGuideLink(code: string): CountryGuideLink {
 
 export function getVisaPolicyClusterId(code: string): VisaPolicyClusterId {
 	const country = countries[normalizeCountryCode(code)];
+	if (!country) {
+		throw new Error(`Unsupported country code: ${code}`);
+	}
 	if (country.visaFree.eligible && country.visaFree.type === "unilateral") {
 		return "unilateral";
 	}
@@ -219,30 +198,24 @@ export function getRelatedCountryGuides(
 	}
 
 	const currentClusterId = getVisaPolicyClusterId(currentCountry.code);
-	const currentBestMethodPriority = getBestEntryMethod(currentCountry).priority;
 	const availableGuides = getAllCountryGuideLinks().filter(
 		(country) => normalizeCountryCode(country.code) !== normalized,
 	);
 
-	const sameClusterGuides = availableGuides.filter(
-		(country) => getVisaPolicyClusterId(country.code) === currentClusterId,
+	const sameClusterGuides = availableGuides
+		.filter((country) => getVisaPolicyClusterId(country.code) === currentClusterId)
+		.sort(compareCountryGuideLinksByCanonicalKey);
+
+	if (sameClusterGuides.length >= limit) {
+		return sameClusterGuides.slice(0, limit);
+	}
+
+	const selectedCodes = new Set(
+		sameClusterGuides.map((country) => normalizeCountryCode(country.code)),
 	);
+	const fallbackGuides = availableGuides
+		.filter((country) => !selectedCodes.has(normalizeCountryCode(country.code)))
+		.sort(compareCountryGuideLinksByCanonicalKey);
 
-	const fallbackGuides =
-		sameClusterGuides.length >= limit
-			? []
-			: availableGuides.filter(
-					(country) =>
-						!sameClusterGuides.some(
-							(candidate) =>
-								normalizeCountryCode(candidate.code) ===
-								normalizeCountryCode(country.code),
-						) &&
-						getBestEntryMethod(countries[normalizeCountryCode(country.code)]).priority ===
-							currentBestMethodPriority,
-				);
-
-	return [...sameClusterGuides, ...fallbackGuides]
-		.sort(compareCountryGuideLinksByCanonicalKey)
-		.slice(0, limit);
+	return [...sameClusterGuides, ...fallbackGuides].slice(0, limit);
 }

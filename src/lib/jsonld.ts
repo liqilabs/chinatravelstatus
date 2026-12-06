@@ -1,5 +1,9 @@
 import { getAbsoluteSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
+function serializeJsonLd(data: unknown): string {
+	return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export function faqPageJsonLd(
 	faq: { question: string; answer: string }[],
 ): string {
@@ -15,11 +19,11 @@ export function faqPageJsonLd(
 			},
 		})),
 	};
-	return JSON.stringify(jsonLd);
+	return serializeJsonLd(jsonLd);
 }
 
 export function webSiteJsonLd(): string {
-	return JSON.stringify({
+	return serializeJsonLd({
 		"@context": "https://schema.org",
 		"@type": "WebSite",
 		name: SITE_NAME,
@@ -29,7 +33,7 @@ export function webSiteJsonLd(): string {
 }
 
 export function organizationJsonLd(): string {
-	return JSON.stringify({
+	return serializeJsonLd({
 		"@context": "https://schema.org",
 		"@type": "Organization",
 		name: SITE_NAME,
@@ -41,7 +45,7 @@ export function organizationJsonLd(): string {
 export function breadcrumbJsonLd(
 	items: { name: string; path: string }[],
 ): string {
-	return JSON.stringify({
+	return serializeJsonLd({
 		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
 		itemListElement: items.map((item, index) => ({
@@ -56,7 +60,7 @@ export function breadcrumbJsonLd(
 export function itemListJsonLd(
 	items: { name: string; path: string }[],
 ): string {
-	return JSON.stringify({
+	return serializeJsonLd({
 		"@context": "https://schema.org",
 		"@type": "ItemList",
 		itemListOrder: "https://schema.org/ItemListUnordered",

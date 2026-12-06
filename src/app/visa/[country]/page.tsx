@@ -104,7 +104,7 @@ export default async function VisaCountryPage({ params }: PageProps) {
 					<div className="mt-2 hidden h-px flex-1 bg-border sm:mt-0 sm:block" />
 				</div>
 				<p className="mt-4 type-body text-text-secondary">
-					Nearby passport guides grouped by the same policy type, with deterministic fallback when needed.
+					Other passport guides with similar China entry rules.
 				</p>
 				<div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
 					<Link href="/visa" className="type-body font-medium text-primary-600 hover:underline">
@@ -135,6 +135,9 @@ export default async function VisaCountryPage({ params }: PageProps) {
 					</Link>
 					<Link href="/internet" className="text-primary-600 hover:underline">
 						Internet Guide →
+					</Link>
+					<Link href="/transport" className="text-primary-600 hover:underline">
+						Transport Guide →
 					</Link>
 					<Link href="/flights" className="text-primary-600 hover:underline">
 						Flights →

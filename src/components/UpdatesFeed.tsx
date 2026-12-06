@@ -1,22 +1,16 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/ExternalLink";
-import type { TravelUpdate, TravelUpdateCategory } from "@/data/updates-content";
-
-const categoryStyles: Record<TravelUpdateCategory, string> = {
-	Visa: "border border-border bg-bg-page text-text-secondary",
-	Payment: "border border-border bg-bg-page text-text-secondary",
-	Internet: "border border-border bg-bg-page text-text-secondary",
-	Transport: "border border-border bg-bg-page text-text-secondary",
-};
+import type { TravelUpdate } from "@/data/updates-content";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
 	month: "short",
 	day: "numeric",
 	year: "numeric",
+	timeZone: "UTC",
 });
 
 function formatDate(date: string): string {
-	return dateFormatter.format(new Date(`${date}T00:00:00`));
+	return dateFormatter.format(new Date(`${date}T00:00:00Z`));
 }
 
 export function UpdatesFeed({
@@ -44,10 +38,10 @@ export function UpdatesFeed({
 					className="rounded-xl border border-border bg-bg-card p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
 				>
 					<div className="flex flex-wrap items-center gap-2">
-						<time className="type-caption text-text-secondary">{formatDate(item.date)}</time>
-						<span
-							className={`type-badge rounded px-2 py-0.5 ${categoryStyles[item.category]}`}
-						>
+						<time dateTime={item.date} className="type-caption text-text-secondary">
+							{formatDate(item.date)}
+						</time>
+						<span className="type-badge rounded border border-border bg-bg-page px-2 py-0.5 text-text-secondary">
 							{item.category}
 						</span>
 					</div>

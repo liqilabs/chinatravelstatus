@@ -11,8 +11,12 @@ export interface TravelUpdate {
 	relatedLabel: string;
 }
 
+function parseUtcDate(date: string): number {
+	return Date.parse(`${date}T00:00:00Z`);
+}
+
 function compareUpdatesByDateDesc(a: TravelUpdate, b: TravelUpdate): number {
-	return new Date(`${b.date}T00:00:00`).getTime() - new Date(`${a.date}T00:00:00`).getTime();
+	return parseUtcDate(b.date) - parseUtcDate(a.date);
 }
 
 const rawTravelUpdates: TravelUpdate[] = [
@@ -148,14 +152,15 @@ export function getRecentUpdates(
 	days: number,
 	referenceDate: Date = new Date(),
 ): TravelUpdate[] {
-	const cutoff = new Date(referenceDate);
-	cutoff.setHours(0, 0, 0, 0);
-	cutoff.setDate(cutoff.getDate() - days);
+	const cutoffUtc =
+		Date.UTC(
+			referenceDate.getUTCFullYear(),
+			referenceDate.getUTCMonth(),
+			referenceDate.getUTCDate(),
+		) -
+		days * 86_400_000;
 
-	return travelUpdates.filter((item) => {
-		const itemDate = new Date(`${item.date}T00:00:00`);
-		return itemDate >= cutoff;
-	});
+	return travelUpdates.filter((item) => parseUtcDate(item.date) >= cutoffUtc);
 }
 
 export const updatesFaq = [
