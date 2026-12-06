@@ -2,7 +2,7 @@ import type { CountryVisaData } from "./types";
 
 type Source = CountryVisaData["sources"][number];
 
-const LAST_VERIFIED = "2026-06-13";
+const LAST_VERIFIED = "2026-12-07";
 
 const transitSamplePorts = [
   "Beijing",
@@ -29,9 +29,9 @@ const standardVisaTypes = [
   { code: "F", name: "Exchange", description: "For exchange visits" },
 ];
 
-const sourceUnilateral2025Faq: Source = {
-  authority: "Chinese MFA visa-free FAQ for ordinary passports",
-  url: "https://cs.mfa.gov.cn/wgrlh/lhqz/wd/202511/t20251110_11749822.shtml",
+const sourceUnilateral2026Extension: Source = {
+  authority: "Chinese MFA briefing extending unilateral visa-free policy through 2028",
+  url: "https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261201_12070867.html",
 };
 const sourceUnilateral2024Group: Source = {
   authority: "Chinese MFA briefing on the 38-country visa-free expansion",
@@ -63,23 +63,23 @@ const sourceUnilateralCanadaUk: Source = {
 };
 const sourceMutualVisaExemption: Source = {
   authority: "China Consular Service mutual visa exemption agreements list",
-  url: "https://cs.mfa.gov.cn/wgrlh/lhqz/lhqzjjs/202510/t20251023_11739051.shtml",
+  url: "https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html",
+};
+const sourceNiaMutualAgreements: Source = {
+  authority: "National Immigration Administration details of mutual visa exemption agreements",
+  url: "https://en.nia.gov.cn/n147418/n147463/c181470/content.html",
+};
+const sourceNiaMutualFaq: Source = {
+  authority: "National Immigration Administration Q&A on mutual visa exemption agreements",
+  url: "https://en.nia.gov.cn/n147418/n147463/c183401/content.html",
 };
 const sourceSingaporeVisaFree: Source = {
   authority: "Chinese Embassy in Singapore visa-free entry notice",
   url: "https://sg.china-embassy.gov.cn/eng/fyrth/202405/t20240530_11347687.htm",
 };
-const sourceThailandVisaFree: Source = {
-  authority: "Chinese Embassy in Thailand mutual visa exemption notice",
-  url: "https://th.china-embassy.gov.cn/eng/zgqz/va/202305/t20230521_11080898.htm",
-};
 const sourceMalaysiaVisaFree: Source = {
   authority: "Chinese Embassy in Malaysia mutual visa exemption FAQ",
   url: "https://my.china-embassy.gov.cn/eng/fwzc/lsyw/qz/202508/t20250801_11681401.htm",
-};
-const sourceUaeVisaFree: Source = {
-  authority: "Chinese Embassy in the UAE ordinary-passport visa exemption notice",
-  url: "https://ae.china-embassy.gov.cn/eng/ggl/201801/t20180103_1051310.htm",
 };
 const sourceTransitPolicy: Source = {
   authority: "National Immigration Administration 240-hour transit policy",
@@ -90,8 +90,8 @@ const sourceTransitPorts: Source = {
   url: "https://en.nia.gov.cn/n147418/n147468/c187308/content.html",
 };
 const sourceRegularVisaGuide: Source = {
-  authority: "China Consular Service visa application guidance",
-  url: "https://cs.mfa.gov.cn/wgrlh/lhqz/",
+  authority: "China Consular Service visa application instructions",
+  url: "https://cs.mfa.gov.cn/lh/lhqz_149493/qzxz/202608/t20260806_11999100.html",
 };
 
 function makeTransitVisaFree(eligible: boolean): CountryVisaData["transitVisaFree"] {
@@ -272,7 +272,7 @@ function makeVisaRequiredCountry({
     },
     transitVisaFree: makeTransitVisaFree(false),
     regularVisa: makeRegularVisa(null, standardVisaTypes),
-    sources: [sourceUnilateral2025Faq, sourceMutualVisaExemption, sourceTransitPolicy, sourceRegularVisaGuide],
+    sources: [sourceUnilateralCurrentFaq, sourceMutualVisaExemption, sourceTransitPolicy, sourceRegularVisaGuide],
     lastVerified: LAST_VERIFIED,
     notes: null,
   };
@@ -303,9 +303,9 @@ const gb = makeUnilateralCountry({
   name: "United Kingdom",
   emoji: "\u{1F1EC}\u{1F1E7}",
   policyStart: "2026-02-17",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateralCanadaUk, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Added to China's unilateral visa-free scheme on February 17, 2026.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateralCanadaUk, sourceTransitPolicy],
+  notes: "Added to China's unilateral visa-free scheme on February 17, 2026; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -314,9 +314,9 @@ const jp = makeUnilateralCountry({
   name: "Japan",
   emoji: "\u{1F1EF}\u{1F1F5}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -335,7 +335,7 @@ const th = makeBilateralCountry({
   name: "Thailand",
   emoji: "\u{1F1F9}\u{1F1ED}",
   policyStart: "2024-03-01",
-  sources: [sourceMutualVisaExemption, sourceThailandVisaFree, sourceTransitPolicy],
+  sources: [sourceMutualVisaExemption, sourceNiaMutualAgreements, sourceNiaMutualFaq, sourceTransitPolicy],
   notes: "Mutual visa-free arrangement for ordinary passport holders.",
   transitEligible: false,
   stayLimitNote: "Visa-free stays are limited to 30 days per trip and may not exceed 90 days within any 180-day period.",
@@ -346,9 +346,9 @@ const au = makeUnilateralCountry({
   name: "Australia",
   emoji: "\u{1F1E6}\u{1F1FA}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -357,9 +357,9 @@ const kr = makeUnilateralCountry({
   name: "South Korea",
   emoji: "\u{1F1F0}\u{1F1F7}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -368,9 +368,9 @@ const de = makeUnilateralCountry({
   name: "Germany",
   emoji: "\u{1F1E9}\u{1F1EA}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -379,9 +379,9 @@ const fr = makeUnilateralCountry({
   name: "France",
   emoji: "\u{1F1EB}\u{1F1F7}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -390,9 +390,9 @@ const ca = makeUnilateralCountry({
   name: "Canada",
   emoji: "\u{1F1E8}\u{1F1E6}",
   policyStart: "2026-02-17",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateralCanadaUk, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Added to China's unilateral visa-free scheme on February 17, 2026.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateralCanadaUk, sourceTransitPolicy],
+  notes: "Added to China's unilateral visa-free scheme on February 17, 2026; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -431,10 +431,9 @@ const ru = makeUnilateralCountry({
   name: "Russia",
   emoji: "\u{1F1F7}\u{1F1FA}",
   policyStart: "2025-09-15",
-  policyEnd: "2027-12-31",
-  sources: [sourceUnilateralRussia, sourceUnilateralCurrentFaq, sourceTransitPolicy],
-  lastVerified: "2026-11-20",
-  notes: "Temporary unilateral visa-free arrangement for ordinary passport holders.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateralRussia, sourceTransitPolicy],
+  notes: "Temporary unilateral visa-free arrangement for ordinary passport holders; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -443,9 +442,9 @@ const it = makeUnilateralCountry({
   name: "Italy",
   emoji: "\u{1F1EE}\u{1F1F9}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -454,9 +453,9 @@ const es = makeUnilateralCountry({
   name: "Spain",
   emoji: "\u{1F1EA}\u{1F1F8}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -465,9 +464,9 @@ const nl = makeUnilateralCountry({
   name: "Netherlands",
   emoji: "\u{1F1F3}\u{1F1F1}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -476,9 +475,9 @@ const ch = makeUnilateralCountry({
   name: "Switzerland",
   emoji: "\u{1F1E8}\u{1F1ED}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -487,9 +486,9 @@ const se = makeUnilateralCountry({
   name: "Sweden",
   emoji: "\u{1F1F8}\u{1F1EA}",
   policyStart: "2025-11-10",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateralSweden, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Added to China's unilateral visa-free scheme on November 10, 2025.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateralSweden, sourceTransitPolicy],
+  notes: "Added to China's unilateral visa-free scheme on November 10, 2025; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -498,9 +497,9 @@ const nz = makeUnilateralCountry({
   name: "New Zealand",
   emoji: "\u{1F1F3}\u{1F1FF}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -509,9 +508,9 @@ const br = makeUnilateralCountry({
   name: "Brazil",
   emoji: "\u{1F1E7}\u{1F1F7}",
   policyStart: "2025-06-01",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateralLatam, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's unilateral visa-free scheme from June 1, 2025.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateralLatam, sourceTransitPolicy],
+  notes: "Included in China's unilateral visa-free scheme from June 1, 2025; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -520,7 +519,7 @@ const ae = makeBilateralCountry({
   name: "United Arab Emirates",
   emoji: "\u{1F1E6}\u{1F1EA}",
   policyStart: "2018-01-16",
-  sources: [sourceMutualVisaExemption, sourceUaeVisaFree, sourceTransitPolicy],
+  sources: [sourceMutualVisaExemption, sourceNiaMutualAgreements, sourceTransitPolicy],
   notes: "Mutual visa-free arrangement for ordinary passport holders.",
   transitEligible: true,
 });
@@ -530,9 +529,9 @@ const sa = makeUnilateralCountry({
   name: "Saudi Arabia",
   emoji: "\u{1F1F8}\u{1F1E6}",
   policyStart: "2025-06-09",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateralGcc, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's unilateral visa-free scheme from June 9, 2025.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateralGcc, sourceTransitPolicy],
+  notes: "Included in China's unilateral visa-free scheme from June 9, 2025; extended through December 31, 2028.",
   transitEligible: false,
 });
 
@@ -553,9 +552,9 @@ const pl = makeUnilateralCountry({
   name: "Poland",
   emoji: "\u{1F1F5}\u{1F1F1}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -564,9 +563,9 @@ const ie = makeUnilateralCountry({
   name: "Ireland",
   emoji: "\u{1F1EE}\u{1F1EA}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 
@@ -575,9 +574,9 @@ const at = makeUnilateralCountry({
   name: "Austria",
   emoji: "\u{1F1E6}\u{1F1F9}",
   policyStart: "2024-11-30",
-  policyEnd: "2026-12-31",
-  sources: [sourceUnilateral2024Group, sourceUnilateral2025Faq, sourceTransitPolicy],
-  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024.",
+  policyEnd: "2028-12-31",
+  sources: [sourceUnilateral2026Extension, sourceUnilateralCurrentFaq, sourceUnilateral2024Group, sourceTransitPolicy],
+  notes: "Included in China's 30-day unilateral visa-free scheme from November 30, 2024; extended through December 31, 2028.",
   transitEligible: true,
 });
 

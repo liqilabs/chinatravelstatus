@@ -83,13 +83,31 @@ describe("data facts", () => {
 		const country = countries.ru;
 		const detail = generateVisaDetail(country);
 		assert.strictEqual(country.visaFree.policyStart, "2025-09-15");
-		assert.strictEqual(country.visaFree.policyEnd, "2027-12-31");
+		assert.strictEqual(country.visaFree.policyEnd, "2028-12-31");
 		assert.strictEqual(detail.bestMethod.priority, 1);
-		assert.ok(detail.bestMethod.restrictions.includes("Policy valid until 2027-12-31"));
+		assert.ok(detail.bestMethod.restrictions.includes("Policy valid until 2028-12-31"));
 		const recommended = detail.allOptions.find((option) => option.recommendation);
 		assert.strictEqual(recommended?.maxStay, "30 days");
-		assert.strictEqual(recommended?.conditions, "Valid until 2027-12-31");
-		assert.strictEqual(detail.lastVerified, "2026-11-20");
+		assert.strictEqual(recommended?.conditions, "Valid until 2028-12-31");
+		assert.strictEqual(detail.lastVerified, "2026-12-07");
+	});
+
+	test("all supported temporary unilateral visa-free countries reflect the 2028-12-31 extension", () => {
+		const unilateralCountries = Object.values(countries).filter(
+			(country) => country.visaFree.eligible && country.visaFree.type === "unilateral",
+		);
+		assert.strictEqual(unilateralCountries.length, 19);
+		for (const country of unilateralCountries) {
+			assert.strictEqual(
+				country.visaFree.policyEnd,
+				"2028-12-31",
+				`${country.code}: expected policyEnd 2028-12-31`,
+			);
+			assert.ok(
+				country.sources.every((source) => !source.url?.includes("cs.mfa.gov.cn/wgrlh/")),
+				`${country.code}: must not use retired cs.mfa.gov.cn/wgrlh/ URLs`,
+			);
+		}
 	});
 
 	test("transit policy stores total ports separately from sample ports", () => {
