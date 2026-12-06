@@ -48,7 +48,6 @@ Use these docs as the primary project references:
 - `docs/wireframe-homepage.md`
 - `docs/ui-design-system.md`
 - `docs/visa-schema.md`
-- `tasks/todo.md` when current implementation phase matters
 
 Interpret them like this:
 
@@ -128,14 +127,12 @@ When proposing or implementing a new feature, use this doc workflow:
 - Update the relevant docs first so the intended additions and modifications are explicitly documented
 - Do not start feature implementation until the user has explicitly confirmed those doc updates in the current thread
 - Implement against the newly added or modified doc instructions, not unstated assumptions
-- Use `docs/proposals/` for exploratory or under-review changes, and add or update the relevant wireframe when page structure or visible UX flow changes
 - Update the source-of-truth docs once decisions are accepted:
   `docs/PRD.md` for product behavior, routes, scope, and phase changes;
   `docs/wireframe-homepage.md` for accepted homepage first-screen changes;
   `docs/ui-design-system.md` for reusable visual or component-rule changes;
   `docs/visa-schema.md` for visa data shape or decision rule changes
-- Use `tasks/todo.md` or `docs/implementation/` for implementation-only changes that do not alter product behavior, information architecture, UI rules, or data rules
-- Once a feature becomes accepted default behavior, fold durable decisions back into the source-of-truth docs and then simplify, archive, or delete the supporting proposal
+- Keep exploratory design discussions in GitHub Issues or pull requests rather than leaving superseded planning notes in the repository
 
 ## Skills
 

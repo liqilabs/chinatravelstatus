@@ -15,8 +15,8 @@
 - Use this file for current code layout, common task entry points, and verification commands.
 - Do not treat this file as the source of truth for product scope, frozen UI behavior, or visa decision rules.
 - Prefer stable rules from `AGENTS.md` and the docs when this file becomes stale.
-- See `docs/README.md` for the current doc-role split between source-of-truth docs, implementation briefs, proposals, and archive notes.
-- For new features: use `docs/proposals/` while the change is under review, attach wireframes only for user-facing page-structure or UX-flow changes, use `docs/implementation/` for larger implementation briefs, use `tasks/todo.md` for smaller execution notes, and fold accepted decisions back into `docs/PRD.md` and the relevant source-of-truth docs before implementation becomes the default expectation.
+- See `docs/README.md` for the source-of-truth documentation overview.
+- For new features: discuss exploratory changes in issues or PRs and fold accepted decisions into `docs/PRD.md` and the relevant source-of-truth docs.
 
 ## Project Overview
 
@@ -109,7 +109,7 @@ These docs should be treated as frozen or strong constraints unless the user exp
 - CTA safety: all CTAs must point to existing routes and use `resolvedCode` rather than raw input
 - Brand logo:
   - Uses the Brandfetch Logo API (`cdn.brandfetch.io`)
-  - Client ID is defined in `BrandLogo.tsx`
+  - Client ID is configured via `NEXT_PUBLIC_BRANDFETCH_CLIENT_ID` (omits icons gracefully when unset)
   - URL format: `https://cdn.brandfetch.io/{domain}/fallback/404/{type}?c={CLIENT_ID}`
   - Default `type=icon`; some brands may use `logo` or `symbol` instead
   - The data layer supplies the brand `domain`; the component builds the CDN URL
@@ -159,7 +159,6 @@ npm run dev     # Start local development server
 - Visa schema: `docs/visa-schema.md`
 - UI design system: `docs/ui-design-system.md`
 - Wireframe: `docs/wireframe-homepage.md`
-- Implementation log: `tasks/todo.md`
 
 ## Stale-Risk Notes
 
