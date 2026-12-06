@@ -31,7 +31,7 @@ ChinaTravelStatus replaces long-form travel articles with a **data-first, rules-
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
 - **Styling:** Tailwind CSS 4
 - **Runtime & Deployment:** OpenNext + Cloudflare Workers
-- **Testing:** Node built-in test runner (`tsx --test`) — 62 automated regression tests covering visa rules, country facts, trust metadata, sitemap contracts, and shell navigation
+- **Testing:** Node built-in test runner (`tsx --test`) — automated regression suites covering visa rules, country facts, trust metadata, JSON-LD safety, sitemap contracts, shell navigation, and UI components
 
 ## Project Structure
 
