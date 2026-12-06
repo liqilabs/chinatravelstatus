@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a layout, navigation, or functional issue in the web app.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: page_url
+    attributes:
+      label: Page URL
+      placeholder: "https://chinatravelstatus.com/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Observe ...
+
+  - type: input
+    id: environment
+    attributes:
+      label: Device & Browser
+      placeholder: "e.g. iPhone Safari 18, macOS Chrome 134"

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Site
+    url: https://chinatravelstatus.com
+    about: Visit China Travel Status live dashboard
+  - name: Direct Corrections Email
+    url: https://chinatravelstatus.com/contact
+    about: Prefer email for private or general feedback

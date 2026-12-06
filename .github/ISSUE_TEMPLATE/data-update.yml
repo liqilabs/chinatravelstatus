@@ -1,0 +1,51 @@
+name: Policy or Data Update
+description: Report an outdated visa rule, travel status detail, or request a new country guide.
+title: "[Data]: "
+labels: ["data-update"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Area
+      options:
+        - Visa / Entry
+        - Payment
+        - Internet / eSIM
+        - Transport
+        - Flights
+        - Hotels
+        - Updates Feed
+        - New Country Request
+    validations:
+      required: true
+
+  - type: input
+    id: page_url
+    attributes:
+      label: Page URL or Country
+      placeholder: "e.g. https://chinatravelstatus.com/visa/fr or France (FR)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What changed or looks outdated?
+      description: Briefly describe the current text and what it should say instead.
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Source URL
+      description: Prefer MFA, NIA, embassy/consulate, railway, or official platform documentation.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context (optional)
+      description: Effective date, city/port scope, or other helpful notes.
