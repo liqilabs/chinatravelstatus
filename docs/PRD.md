@@ -58,6 +58,7 @@ Detail Pages (SEO)
 │   ├── Header navigation
 │   └── Footer trust block
 ├── /visa                            ← visa hub route
+├── /visa/hainan                     ← regional visa-free reference
 ├── /visa/:country-slug              ← per-country visa info
 ├── /flights                         ← flight info for foreigners
 ├── /hotels                          ← hotel booking guide
@@ -184,7 +185,7 @@ The PRD, homepage wireframe, and UI design-system docs together define the shell
 
 #### Visa Policy Categories
 
-China currently has 4 distinct entry pathways. The dashboard must clearly distinguish between them:
+The nationwide entry dashboard distinguishes four pathways. For the separate, itinerary-specific Hainan waiver, see the regional reference described below.
 
 | Category | Duration | Countries | Policy Type |
 |----------|----------|-----------|-------------|
@@ -410,6 +411,10 @@ Source: Ministry of Foreign Affairs | Verified: 2026-03-01
 - `do [country] citizens need a visa for china`
 - `china visa free policy [year]`
 - `china 240 hour transit visa free`
+
+#### Regional Reference: `/visa/hainan`
+
+Publish one sourced Hainan guide with the 81 eligible nationalities, ordinary-passport and permitted-purpose limits, and the two separate effective dates: December 18, 2026 for the expanded direct-port policy; February 1, 2027 for the Guangzhou Baiyun connection. List it in the sitemap and link to it from the visa hub, the dated update feed, and the US and Mexico guides. On those two guides, label the existing verdict, comparison and FAQ as nationwide where applicable, and show Hainan as a separate regional alternative. This does not add a rule to the nationwide recommendation engine or change 240-hour transit eligibility.
 
 ---
 

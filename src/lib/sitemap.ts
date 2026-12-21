@@ -5,6 +5,7 @@ import { HOTELS_CONTENT_UPDATED_AT } from "@/data/hotels-content";
 import { INTERNET_CONTENT_UPDATED_AT } from "@/data/internet-content";
 import { PAYMENT_CONTENT_UPDATED_AT } from "@/data/payment-content";
 import { TRANSPORT_CONTENT_UPDATED_AT } from "@/data/transport-content";
+import { HAINAN_ANNOUNCED, HAINAN_PATH } from "@/data/hainan";
 import { getLatestUpdateDate } from "@/data/updates-content";
 import { getCountryGuideHref } from "@/data/visa-navigation";
 import { getAbsoluteSiteUrl, SITE_CONTENT_UPDATED_AT } from "@/lib/seo";
@@ -84,6 +85,12 @@ export function buildStaticSitemapEntries({
 			lastModified: latestCountryVerified,
 			changeFrequency: "weekly",
 			priority: 0.95,
+		}),
+		createSitemapEntry({
+			path: HAINAN_PATH,
+			lastModified: HAINAN_ANNOUNCED,
+			changeFrequency: "monthly",
+			priority: 0.8,
 		}),
 		createSitemapEntry({
 			path: "/payment",
