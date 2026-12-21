@@ -1,3 +1,5 @@
+import { HAINAN_ANNOUNCED, HAINAN_ANNOUNCEMENT, HAINAN_PATH } from "./hainan";
+
 export type TravelUpdateCategory = "Visa" | "Payment" | "Internet" | "Transport";
 
 export interface TravelUpdate {
@@ -20,6 +22,17 @@ function compareUpdatesByDateDesc(a: TravelUpdate, b: TravelUpdate): number {
 }
 
 const rawTravelUpdates: TravelUpdate[] = [
+	{
+		date: HAINAN_ANNOUNCED,
+		category: "Visa",
+		title: "Hainan expanded its 30-day visa-free list to 81 countries.",
+		description:
+			"Since December 18, 2026, eligible ordinary-passport holders can enter through open Hainan ports for permitted short visits limited to Hainan. A separate Guangzhou Baiyun connection option starts February 1, 2027, with a 24-hour connection limit and activity limited to Guangzhou Municipality during the connection.",
+		sourceName: "National Immigration Administration",
+		sourceUrl: HAINAN_ANNOUNCEMENT,
+		relatedHref: HAINAN_PATH,
+		relatedLabel: "Hainan visa-free guide",
+	},
 	{
 		date: "2026-12-01",
 		category: "Visa",

@@ -122,7 +122,7 @@ describe("UI regression contracts", () => {
 	test("UpdatesFeed renders UTC date and machine-readable dateTime attribute", () => {
 		const html = renderToStaticMarkup(
 			createElement(UpdatesFeed, {
-				items: [travelUpdates[0]],
+				items: [travelUpdates.find((item) => item.date === "2026-12-01")!],
 			}),
 		);
 

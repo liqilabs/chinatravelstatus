@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { countries, countryList, normalizeCountryCode } from "@/data/countries";
 import { generateVisaDetail } from "@/data/rules";
+import { HAINAN_MAX_DAYS, HAINAN_PATH, hasHainanGuideCallout } from "@/data/hainan";
 import { DetailPageLayout } from "@/components/DetailPageLayout";
 import { EntrySection } from "@/components/visa/EntrySection";
 import { BestMethodSection } from "@/components/visa/BestMethodSection";
@@ -51,6 +52,33 @@ export default async function VisaCountryPage({ params }: PageProps) {
 
 	const detail = generateVisaDetail(countryData);
 	const relatedCountryGuides = getRelatedCountryGuides(countryData.code);
+	const showHainan = hasHainanGuideCallout(countryData.code);
+	const dashboard = showHainan
+		? { ...detail.dashboard, verdict: "Nationwide: 240-hour transit visa-free" }
+		: detail.dashboard;
+	const faq = showHainan
+		? [
+			{
+				question: `Can ${detail.countryName} passport holders visit China without a visa?`,
+				answer: `For a regular visit outside Hainan, you generally need a visa. The 240-hour transit scheme is available separately for eligible itineraries. For eligible short visits limited to Hainan, ordinary-passport holders may use the separate Hainan waiver for up to ${HAINAN_MAX_DAYS} days.`,
+			},
+			...detail.faq.slice(1),
+		]
+		: detail.faq;
+	const options = showHainan
+		? [
+			...detail.allOptions.map((option) => option.method === "Visa-free entry"
+				? { ...option, method: "Nationwide visa-free entry" }
+				: option),
+			{
+				method: "Hainan regional visa-free entry",
+				eligible: true,
+				maxStay: `${HAINAN_MAX_DAYS} days`,
+				conditions: "Ordinary passport, eligible short visit limited to Hainan, and an eligible entry route",
+				recommendation: false,
+			},
+		]
+		: detail.allOptions;
 
 	return (
 		<DetailPageLayout>
@@ -69,19 +97,30 @@ export default async function VisaCountryPage({ params }: PageProps) {
 			/>
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(detail.faq) }}
+				dangerouslySetInnerHTML={{ __html: faqPageJsonLd(faq) }}
 			/>
 			<EntrySection
-				dashboard={detail.dashboard}
+				dashboard={dashboard}
 				countryName={detail.countryName}
 				countryEmoji={detail.countryEmoji}
 				lastVerified={detail.lastVerified}
 				sources={detail.sources}
 			/>
 
+			{showHainan && (
+				<aside className="rounded-xl border border-border bg-bg-card p-4" aria-label="Regional Hainan option">
+					<p className="type-body text-text-primary">
+						<strong>Visiting only Hainan?</strong> Eligible ordinary-passport holders can use a separate regional waiver for up to {HAINAN_MAX_DAYS} days.
+					</p>
+					<Link href={HAINAN_PATH} className="mt-2 inline-block type-body font-medium text-primary-600 hover:underline">
+						Check Hainan eligibility and entry routes →
+					</Link>
+				</aside>
+			)}
+
 			<BestMethodSection bestMethod={detail.bestMethod} />
 
-			<AllOptionsTable options={detail.allOptions} />
+			<AllOptionsTable options={options} />
 
 			<RequirementsSection requirements={detail.requirements} />
 
@@ -89,7 +128,7 @@ export default async function VisaCountryPage({ params }: PageProps) {
 
 			<ApplicationGuideSection guide={detail.applicationGuide} />
 
-			<FaqSection faq={detail.faq} />
+			<FaqSection faq={faq} />
 
 			<SourceAttribution
 				sources={detail.sources}

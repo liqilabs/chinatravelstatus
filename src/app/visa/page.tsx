@@ -8,6 +8,7 @@ import {
 	getTopCountryGuides,
 	getVisaPolicyClusters,
 } from "@/data/visa-navigation";
+import { HAINAN_PATH } from "@/data/hainan";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -56,6 +57,15 @@ export default function VisaHubPage() {
 					"Helps you jump directly to the most relevant country guide before booking flights or hotels.",
 				]}
 			/>
+
+			<SectionCard title="Regional Visa-Free Entry">
+				<p className="type-body text-text-secondary">
+					Visiting Hainan only? Check the separate regional waiver before using the nationwide passport guides below.
+				</p>
+				<Link href={HAINAN_PATH} className="mt-2 inline-block type-body font-medium text-primary-600 hover:underline">
+					Hainan 30-day visa-free guide →
+				</Link>
+			</SectionCard>
 
 			<SectionCard title="Top Country Guides">
 				<p className="type-body text-text-secondary">
