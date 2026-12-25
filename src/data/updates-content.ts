@@ -1,4 +1,5 @@
 import { HAINAN_ANNOUNCED, HAINAN_ANNOUNCEMENT, HAINAN_PATH } from "./hainan";
+import { RAIL_TIMETABLE_REPORT_URL } from "./transport-content";
 
 export type TravelUpdateCategory = "Visa" | "Payment" | "Internet" | "Transport";
 
@@ -32,6 +33,17 @@ const rawTravelUpdates: TravelUpdate[] = [
 		sourceUrl: HAINAN_ANNOUNCEMENT,
 		relatedHref: HAINAN_PATH,
 		relatedLabel: "Hainan visa-free guide",
+	},
+	{
+		date: "2026-12-10",
+		category: "Transport",
+		title: "China's nationwide rail timetable and high-speed train numbers change on December 28, 2026.",
+		description:
+			"At midnight China time on December 28, the first-quarter 2027 timetable introduces the second phase of train renumbering. High-speed passenger trains use G, T and K prefixes under the new scheme. Search for your actual travel date and compare stations and journey times; check existing bookings for any changes.",
+		sourceName: "Suzhou Municipal Government (China government announcement)",
+		sourceUrl: RAIL_TIMETABLE_REPORT_URL,
+		relatedHref: "/transport",
+		relatedLabel: "Transport guide",
 	},
 	{
 		date: "2026-12-01",
