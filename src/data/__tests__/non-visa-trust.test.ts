@@ -98,10 +98,12 @@ describe("non-visa trust metadata", () => {
 	test("transport content keeps trust metadata only for the visible transport claims", () => {
 		assert.deepEqual(Object.keys(transportContent.trust), [
 			"railBooking",
+			"railNumbering",
 			"metroAccess",
 			"domesticFlights",
 		]);
 		assertTrustItem(transportContent.trust.railBooking);
+		assertTrustItem(transportContent.trust.railNumbering);
 		assertTrustItem(transportContent.trust.metroAccess);
 		assertTrustItem(transportContent.trust.domesticFlights);
 	});

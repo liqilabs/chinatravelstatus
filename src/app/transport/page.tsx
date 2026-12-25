@@ -43,6 +43,18 @@ export default function TransportPage() {
 					metadata={transportContent.trust.railBooking.metadata}
 					claimLabel={transportContent.trust.railBooking.label}
 				/>
+				<h3 className="mt-4 type-body font-medium text-text-primary">
+					Train numbers change December 28, 2026
+				</h3>
+				<div className="mt-2 space-y-2 type-body text-text-secondary">
+					{transportContent.railNumberingGuide.map((tip) => (
+						<p key={tip}>{tip}</p>
+					))}
+				</div>
+				<TrustMetadata
+					metadata={transportContent.trust.railNumbering.metadata}
+					claimLabel={transportContent.trust.railNumbering.label}
+				/>
 			</SectionCard>
 
 			<SectionCard title="Metro in Major Cities">

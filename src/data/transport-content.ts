@@ -8,7 +8,11 @@ import {
 	urlBackedSource,
 } from "@/data/non-visa-trust";
 
-export const TRANSPORT_CONTENT_UPDATED_AT = "2026-12-07";
+const BASE_TRANSPORT_VERIFIED_AT = "2026-12-07";
+const RAIL_NUMBERING_VERIFIED_AT = "2026-12-25";
+export const TRANSPORT_CONTENT_UPDATED_AT = RAIL_NUMBERING_VERIFIED_AT;
+export const RAIL_NUMBERING_NOTICE_URL = "https://www.12306.cn/mormhweb/zxdt/202611/t20261105_46591.html?tab=t2";
+export const RAIL_TIMETABLE_REPORT_URL = "https://www.suzhou.gov.cn/szsrmzf/mszx/202612/bbbbb9a1434241f8b5d04bd45537a9c0.shtml";
 
 const railwaySources: TrustSource[] = [
 	urlBackedSource("China Railway 12306 English booking channels", "https://www.12306.cn/en/index.html"),
@@ -33,7 +37,7 @@ const maintained = (
 ): MaintainedTrustMetadata => ({
 	kind: "maintained",
 	sources,
-	lastVerified: TRANSPORT_CONTENT_UPDATED_AT,
+	lastVerified: BASE_TRANSPORT_VERIFIED_AT,
 	verificationScope,
 	covers,
 	note,
@@ -47,6 +51,19 @@ const transportTrust = {
 			railwaySources,
 			"Foreign-passport ticket booking and passport matching requirements",
 		),
+	} satisfies TrustVerificationItem,
+	railNumbering: {
+		label: "December 28 railway timetable and train-number changes",
+		metadata: {
+			kind: "maintained",
+			sources: [
+				urlBackedSource("China Railway 12306 train-number reform notice", RAIL_NUMBERING_NOTICE_URL),
+				urlBackedSource("Suzhou government: nationwide railway timetable from December 28", RAIL_TIMETABLE_REPORT_URL),
+			],
+			lastVerified: RAIL_NUMBERING_VERIFIED_AT,
+			verificationScope: "official_policy",
+			covers: "New train-number prefixes and effective date for the nationwide timetable",
+		},
 	} satisfies TrustVerificationItem,
 	metroAccess: {
 		label: "Metro access in major cities",
@@ -85,9 +102,13 @@ export const transportContent = {
 	railBookingSteps: [
 		"Create an account on the 12306 English website / app or book through Trip.com if you want simpler support.",
 		"Enter your passport details exactly as shown on your document and complete identity verification early.",
-		"Search by city pair, then compare G trains (fastest high-speed), D trains, and regular overnight options.",
+		"Search for your exact travel date and city or station pair. Compare departure and arrival stations, travel time, train type, and fare, rather than relying on the train-number prefix alone.",
 		"Pay with an international card where supported, or use Alipay / WeChat Pay if already set up.",
 		"At the station, use your passport as your travel document and arrive early for security and platform checks.",
+	],
+	railNumberingGuide: [
+		"From December 28, 2026 (00:00 China time), the new nationwide timetable uses G, T and K prefixes for high-speed passenger trains under the new numbering system: G for up to 350 km/h, T for up to 300 km/h, and K for 200–250 km/h. D identifies power-concentrated EMU services, C intercity services, and S suburban services.",
+		"Train numbers and schedules may change on the transition date. If you have already booked, check your order and current station notices for the actual train and departure time. Do not cancel or rebook just because the train number changes.",
 	],
 	metroCities: [
 		{
